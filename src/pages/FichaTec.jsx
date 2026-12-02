@@ -1,19 +1,15 @@
 
 import { useEffect, useState } from "react";
-
 import Header from "../components/Header";
 import UserProfileButton from "../components/UserProfileButton";
 import Profile from "../components/Profile";
 import CardsDashboard from "../components/CardsDashboard";
 import Footer from "../components/Footer";
-
 import "../styles/Manuals.css";
 import "../styles/FichaTecHero.css";
-
 // ==========================================
 // IMAGENS — PRODUTOS DIGITAIS
 // ==========================================
-
 import VENUSS2 from "../assets/venuss2pro.png";
 import VENUS3 from "../assets/venuss3.png";
 import VEGAFACEID from "../assets/vegafaceid.png";
@@ -33,11 +29,9 @@ import SYRIUSS2MAX from "../assets/syriuss2max.png";
 import DALASS2PRO from "../assets/dallas2pro.png";
 import DALASS3PRO from "../assets/dallass3pro.png";
 import DOMOUSS1 from "../assets/domuss1.png";
-
 // ==========================================
 // IMAGENS — PRODUTOS MECÂNICOS
 // ==========================================
-
 import STILLUS from "../assets/stillus.png";
 import STARMAX from "../assets/starmax.png";
 import STAR from "../assets/star.png";
@@ -60,11 +54,9 @@ import FECIPCORRER from "../assets/fecipcorrer.png";
 import FECPC from "../assets/fecpc.png";
 import CHAVED from "../assets/chaved.png";
 import FECROLETE from "../assets/fecrolete.png";
-
 // ==========================================
 // IMAGENS — FERRAGENS
 // ==========================================
-
 import F1 from "../assets/f1.png";
 import F2 from "../assets/f2.png";
 import F3 from "../assets/f3.png";
@@ -93,143 +85,110 @@ import F25 from "../assets/f25.png";
 import F26 from "../assets/f26.png";
 import F27 from "../assets/f27.png";
 import F28 from "../assets/f28.png";
-
 // ==========================================
 // PDFS — NAVIS
 // ==========================================
-
 import navisPdf0155 from "../assets/fichas-tecnicas/navis/FT_Navis_Roseta_01_55mm.pdf";
 import navisPdf0440 from "../assets/fichas-tecnicas/navis/FT_Navis_Roseta_04_40mm.pdf";
 import navisPdf0455 from "../assets/fichas-tecnicas/navis/FT_Navis_Roseta_04_55mm.pdf";
 import navisPdf0740 from "../assets/fichas-tecnicas/navis/FT_Navis_Roseta_07_40mm.pdf";
 import navisPdf0755 from "../assets/fichas-tecnicas/navis/FT_Navis_Roseta_07_55mm.pdf";
 import navisPdf0955 from "../assets/fichas-tecnicas/navis/FT_Navis_Roseta_09_55mm.pdf";
-
 // ==========================================
 // PDFS — GLORIAN
 // ==========================================
-
 import glorianPdf0155 from "../assets/fichas-tecnicas/glorian/FT_Glorian_Roseta_01_55mm.pdf";
 import glorianPdf0440 from "../assets/fichas-tecnicas/glorian/FT_Glorian_Roseta_04_40mm.pdf";
 import glorianPdf0455 from "../assets/fichas-tecnicas/glorian/FT_Glorian_Roseta_04_55mm.pdf";
-
 // ==========================================
 // PDFS — GOL
 // ==========================================
-
 import golEspelho0540 from "../assets/fichas-tecnicas/gol/FT_Gol_Espelho_05_40mm.pdf";
 import golRoseta0440 from "../assets/fichas-tecnicas/gol/FT_Gol_Roseta_04_40mm.pdf";
 import golRoseta0640 from "../assets/fichas-tecnicas/gol/FT_Gol_Roseta_06_40mm.pdf";
-
 // ==========================================
 // PDFS — STILLUS
 // ==========================================
-
 import stillusEspelho0540 from "../assets/fichas-tecnicas/stillus/FT_Stillus_Espelho_05_40mm.pdf";
-
 import stillusRoseta0440 from "../assets/fichas-tecnicas/stillus/FT_Stillus_Roseta_04_40mm.pdf";
-
 import stillusRoseta0455 from "../assets/fichas-tecnicas/stillus/FT_Stillus_Roseta_04_55mm.pdf";
-
 import stillusRoseta0740 from "../assets/fichas-tecnicas/stillus/FT_Stillus_Roseta_07_40mm.pdf";
-
 import stillusRoseta0755 from "../assets/fichas-tecnicas/stillus/FT_Stillus_Roseta_07_55mm.pdf";
-
 // ==========================================
 // PDFS — ACQUA MAX
 // ==========================================
-
 import acquaMaxRoseta0855 from "../assets/fichas-tecnicas/acquamax/FT_Acqua_Max_Roseta_08_55mm.pdf";
-
 // ==========================================
 // PDFS — CECI
 // ==========================================
-
 import ceciRoseta0155 from "../assets/fichas-tecnicas/ceci/FT_Ceci_Roseta_01_55mm.pdf";
 import ceciRoseta1055 from "../assets/fichas-tecnicas/ceci/FT_Ceci_Roseta_10_55mm.pdf";
-
 // ==========================================
 // MAPEAMENTO DE FICHAS
 // ==========================================
-
 import luckRoseta0155 from "../assets/fichas-tecnicas/luck/FT_Luck_Roseta_01_55mm.pdf";
 import luckRoseta0955 from "../assets/fichas-tecnicas/luck/FT_Luck_Roseta_09_55mm.pdf";
-
 import marineRoseta0155 from "../assets/fichas-tecnicas/marine/FT_Marine_Roseta_01_55mm.pdf";
 import marineRoseta0440 from "../assets/fichas-tecnicas/marine/FT_Marine_Roseta_04_40mm.pdf";
 import marineRoseta0455 from "../assets/fichas-tecnicas/marine/FT_Marine_Roseta_04_55mm.pdf";
 import marineRoseta0740 from "../assets/fichas-tecnicas/marine/FT_Marine_Roseta_07_40mm.pdf";
 import marineRoseta0755 from "../assets/fichas-tecnicas/marine/FT_Marine_Roseta_07_55mm.pdf";
 import marineRoseta0955 from "../assets/fichas-tecnicas/marine/FT_Marine_Roseta_09_55mm.pdf";
-
 import marineIIRoseta0155 from "../assets/fichas-tecnicas/marineii/FT_Marine_II_Roseta_01_55mm.pdf";
 import marineIIRoseta0440 from "../assets/fichas-tecnicas/marineii/FT_Marine_II_Roseta_04_40mm.pdf";
 import marineIIRoseta0455 from "../assets/fichas-tecnicas/marineii/FT_Marine_II_Roseta_04_55mm.pdf";
 import marineIIRoseta0740 from "../assets/fichas-tecnicas/marineii/FT_Marine_II_Roseta_07_40mm.pdf";
 import marineIIRoseta0755 from "../assets/fichas-tecnicas/marineii/FT_Marine_II_Roseta_07_55mm.pdf";
 import marineIIRoseta0955 from "../assets/fichas-tecnicas/marineii/FT_Marine_II_Roseta_09_55mm.pdf";
-
 const FICHAS_MARINEII = {
   "Roseta 01": { "55": marineIIRoseta0155 },
   "Roseta 04": { "40": marineIIRoseta0440, "55": marineIIRoseta0455 },
   "Roseta 07": { "40": marineIIRoseta0740, "55": marineIIRoseta0755 },
   "Roseta 09": { "55": marineIIRoseta0955 },
 };
-
 import navisIIRoseta0155 from "../assets/fichas-tecnicas/navisii/FT_Navis_II_Roseta_01_55mm.pdf";
 import navisIIRoseta0440 from "../assets/fichas-tecnicas/navisii/FT_Navis_II_Roseta_04_40mm.pdf";
 import navisIIRoseta0455 from "../assets/fichas-tecnicas/navisii/FT_Navis_II_Roseta_04_55mm.pdf";
 import navisIIRoseta0740 from "../assets/fichas-tecnicas/navisii/FT_Navis_II_Roseta_07_40mm.pdf";
 import navisIIRoseta0755 from "../assets/fichas-tecnicas/navisii/FT_Navis_II_Roseta_07_55mm.pdf";
 import navisIIRoseta0955 from "../assets/fichas-tecnicas/navisii/FT_Navis_II_Roseta_09_55mm.pdf";
-
 const FICHAS_NAVISII = {
   "Roseta 01": { "55": navisIIRoseta0155 },
   "Roseta 04": { "40": navisIIRoseta0440, "55": navisIIRoseta0455 },
   "Roseta 07": { "40": navisIIRoseta0740, "55": navisIIRoseta0755 },
   "Roseta 09": { "55": navisIIRoseta0955 },
 };
-
 import poloMaxRoseta1555 from "../assets/fichas-tecnicas/polomax/FT_Polo_Max_Roseta_15_55mm.pdf";
 import olympiaRoseta0740 from "../assets/fichas-tecnicas/olympia/FT_Olympia_Roseta_07_40mm.pdf";
 import olympiaRoseta0955 from "../assets/fichas-tecnicas/olympia/FT_Olympia_Roseta_09_55mm.pdf";
-
 import starRoseta0740 from "../assets/fichas-tecnicas/star/FT_Star_Roseta_07_40mm.pdf";
 import starRoseta0755 from "../assets/fichas-tecnicas/star/FT_Star_Roseta_07_55mm.pdf";
 import starRoseta0955 from "../assets/fichas-tecnicas/star/FT_Star_Roseta_09_55mm.pdf";
-
 import starMaxRoseta1455 from "../assets/fichas-tecnicas/starmax/FT_Star_Max_Roseta_14_55mm.pdf";
-
 const FICHAS_STARMAX = {
   "Roseta 14": { "55": starMaxRoseta1455 },
 };
-
 const FICHAS_STAR = {
   "Roseta 07": { "40": starRoseta0740, "55": starRoseta0755 },
   "Roseta 09": { "55": starRoseta0955 },
 };
-
 const FICHAS_POLOMAX = {
   "Roseta 15": { "55": poloMaxRoseta1555 },
 };
-
 const FICHAS_OLYMPIA = {
   "Roseta 07": { "40": olympiaRoseta0740 },
   "Roseta 09": { "55": olympiaRoseta0955 },
 };
-
 const FICHAS_MARINE = {
   "Roseta 01": { "55": marineRoseta0155 },
   "Roseta 04": { "40": marineRoseta0440, "55": marineRoseta0455 },
   "Roseta 07": { "40": marineRoseta0740, "55": marineRoseta0755 },
   "Roseta 09": { "55": marineRoseta0955 },
 };
-
 const FICHAS_LUCK = {
   "Roseta 01": { "55": luckRoseta0155 },
   "Roseta 09": { "55": luckRoseta0955 },
 };
-
 const FICHAS_NAVIS = {
   "Roseta 01": {
     "55": navisPdf0155,
@@ -246,7 +205,6 @@ const FICHAS_NAVIS = {
     "55": navisPdf0955,
   },
 };
-
 const FICHAS_GLORIAN = {
   "Roseta 01": {
     "55": glorianPdf0155,
@@ -256,7 +214,6 @@ const FICHAS_GLORIAN = {
     "55": glorianPdf0455,
   },
 };
-
 const FICHAS_GOL = {
   "Espelho 05": {
     "40": golEspelho0540,
@@ -268,7 +225,6 @@ const FICHAS_GOL = {
     "40": golRoseta0640,
   },
 };
-
 const FICHAS_STILLUS = {
   "Espelho 05": {
     "40": stillusEspelho0540,
@@ -282,28 +238,22 @@ const FICHAS_STILLUS = {
     "55": stillusRoseta0755,
   },
 };
-
 const FICHAS_ACQUAMAX = {
   "Roseta 08": {
     "55": acquaMaxRoseta0855,
   },
 };
-
 import championRoseta0740 from "../assets/fichas-tecnicas/champion/FT_Champion_Roseta_07_40mm.pdf";
 import championRoseta0755 from "../assets/fichas-tecnicas/champion/FT_Champion_Roseta_07_55mm.pdf";
 import championRoseta0955 from "../assets/fichas-tecnicas/champion/FT_Champion_Roseta_09_55mm.pdf";
-
 import crispusMaxRoseta1355 from "../assets/fichas-tecnicas/crispusmax/FT_Crispus_Max_Roseta_13_55mm.pdf";
-
 const FICHAS_CRISPUSMAX = {
   "Roseta 13": { "55": crispusMaxRoseta1355 },
 };
-
 const FICHAS_CHAMPION = {
   "Roseta 07": { "40": championRoseta0740, "55": championRoseta0755 },
   "Roseta 09": { "55": championRoseta0955 },
 };
-
 const FICHAS_CECI = {
   "Roseta 01": {
     "55": ceciRoseta0155,
@@ -312,11 +262,9 @@ const FICHAS_CECI = {
     "55": ceciRoseta1055,
   },
 };
-
 // ==========================================
 // PRODUTOS DIGITAIS
 // ==========================================
-
 const PRODUTOS_DIGITAIS = [
   { image: VENUS3, title: "Venus S3 PRO" },
   { image: VENUSS2, title: "Venus S2 PRO" },
@@ -353,11 +301,9 @@ const PRODUTOS_DIGITAIS = [
     title: "Controladora de Acesso S2 Face Id",
   },
 ];
-
 // ==========================================
 // PRODUTOS MECÂNICOS
 // ==========================================
-
 const PRODUTOS_MECANICOS = [
   {
     image: STILLUS,
@@ -410,11 +356,9 @@ const PRODUTOS_MECANICOS = [
   },
   { image: FECROLETE, title: "Fechadura Rolete" },
 ];
-
 // ==========================================
 // FERRAGENS
 // ==========================================
-
 const FERRAGENS = [
   {
     image: F1,
@@ -454,14 +398,11 @@ const FERRAGENS = [
   { image: F27, title: "Tarjeta" },
   { image: F28, title: "Prendedor para Veneziana" },
 ];
-
 // ==========================================
 // AGRUPAR PRODUTOS
 // ==========================================
-
 function agruparEmLinhas(produtos, quantidade = 4) {
   const linhas = [];
-
   for (
     let indice = 0;
     indice < produtos.length;
@@ -471,14 +412,11 @@ function agruparEmLinhas(produtos, quantidade = 4) {
       produtos.slice(indice, indice + quantidade)
     );
   }
-
   return linhas;
 }
-
 // ==========================================
 // ÍCONE DE SETA
 // ==========================================
-
 function IconeSeta() {
   return (
     <svg
@@ -498,11 +436,9 @@ function IconeSeta() {
     </svg>
   );
 }
-
 // ==========================================
 // CARTÃO COM FICHA DISPONÍVEL
 // ==========================================
-
 function CartaoFichaDisponivel({
   produto,
   onClick,
@@ -521,12 +457,10 @@ function CartaoFichaDisponivel({
           loading="lazy"
         />
       </div>
-
       <div className="content-text-cards">
         <h3>{produto.title}</h3>
         <p>Selecione a ficha técnica desejada</p>
       </div>
-
       <span
         className="card-arrow"
         aria-hidden="true"
@@ -536,11 +470,9 @@ function CartaoFichaDisponivel({
     </button>
   );
 }
-
 // ==========================================
 // SEÇÃO DE PRODUTOS
 // ==========================================
-
 function SecaoProdutos({
   titulo,
   classe,
@@ -548,15 +480,12 @@ function SecaoProdutos({
   abrirFicha,
 }) {
   const linhas = agruparEmLinhas(produtos);
-
   return (
     <div className={classe}>
       <div className="title">
         <h4>{titulo}</h4>
       </div>
-
       <div className="line" />
-
       <div className="cards-manuals">
         {linhas.map((linha, indiceLinha) => (
           <div
@@ -587,11 +516,9 @@ function SecaoProdutos({
     </div>
   );
 }
-
 // ==========================================
 // MODAL DE SELEÇÃO DE FICHA
 // ==========================================
-
 function ModalFichaTecnica({
   modelo,
   fichas,
@@ -599,55 +526,43 @@ function ModalFichaTecnica({
 }) {
   const [acabamento, setAcabamento] =
     useState("");
-
   const [maquina, setMaquina] =
     useState("");
-
   const pdfSelecionado =
     fichas[acabamento]?.[maquina] || null;
-
   const nomeArquivo =
     `FT_${modelo}_${acabamento}_${maquina}mm.pdf`
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-zA-Z0-9._-]/g, "_");
-
   // ========================================
   // FECHAR COM ESC
   // ========================================
-
   useEffect(() => {
     function fecharComEsc(evento) {
       if (evento.key === "Escape") {
         onClose();
       }
     }
-
     const overflowAnterior =
       document.body.style.overflow;
-
     document.body.style.overflow = "hidden";
-
     window.addEventListener(
       "keydown",
       fecharComEsc
     );
-
     return () => {
       window.removeEventListener(
         "keydown",
         fecharComEsc
       );
-
       document.body.style.overflow =
         overflowAnterior;
     };
   }, [onClose]);
-
   // ========================================
   // ESTILOS DO MODAL
   // ========================================
-
   const estiloCampo = {
     display: "block",
     width: "100%",
@@ -660,7 +575,6 @@ function ModalFichaTecnica({
     fontFamily: "inherit",
     boxSizing: "border-box",
   };
-
   const estiloBotao = {
     display: "flex",
     alignItems: "center",
@@ -675,11 +589,9 @@ function ModalFichaTecnica({
     boxSizing: "border-box",
     cursor: "pointer",
   };
-
   // ========================================
   // INTERFACE DO MODAL
   // ========================================
-
   return (
     <div
       role="presentation"
@@ -725,8 +637,7 @@ function ModalFichaTecnica({
           boxSizing: "border-box",
         }}
       >
-        {/* CABEÇALHO */}
-
+        
         <div
           style={{
             display: "flex",
@@ -746,7 +657,6 @@ function ModalFichaTecnica({
             >
               UNIVERSIDADE SYNTER
             </span>
-
             <h2
               style={{
                 margin: "9px 0 0",
@@ -758,7 +668,6 @@ function ModalFichaTecnica({
               Ficha Técnica — {modelo}
             </h2>
           </div>
-
           <button
             type="button"
             onClick={onClose}
@@ -778,7 +687,6 @@ function ModalFichaTecnica({
             ×
           </button>
         </div>
-
         <p
           style={{
             margin: "16px 0 24px",
@@ -791,9 +699,7 @@ function ModalFichaTecnica({
           para visualizar ou baixar a ficha
           técnica em PDF.
         </p>
-
-        {/* ACABAMENTO */}
-
+        
         <label
           htmlFor="ficha-acabamento"
           style={{
@@ -805,7 +711,6 @@ function ModalFichaTecnica({
         >
           Tipo de roseta ou espelho
         </label>
-
         <select
           id="ficha-acabamento"
           value={acabamento}
@@ -813,7 +718,6 @@ function ModalFichaTecnica({
             setAcabamento(
               evento.target.value
             );
-
             setMaquina("");
           }}
           style={{
@@ -824,7 +728,6 @@ function ModalFichaTecnica({
           <option value="">
             Selecione uma opção
           </option>
-
           {Object.keys(fichas).map(
             (tipo) => (
               <option
@@ -836,9 +739,7 @@ function ModalFichaTecnica({
             )
           )}
         </select>
-
-        {/* MÁQUINA */}
-
+        
         <label
           htmlFor="ficha-maquina"
           style={{
@@ -850,7 +751,6 @@ function ModalFichaTecnica({
         >
           Tamanho da máquina
         </label>
-
         <select
           id="ficha-maquina"
           value={maquina}
@@ -872,7 +772,6 @@ function ModalFichaTecnica({
           <option value="">
             Selecione o tamanho
           </option>
-
           {Object.keys(
             fichas[acabamento] || {}
           ).map((tamanho) => (
@@ -884,9 +783,7 @@ function ModalFichaTecnica({
             </option>
           ))}
         </select>
-
-        {/* VISUALIZAÇÃO E DOWNLOAD */}
-
+        
         {pdfSelecionado ? (
           <div
             style={{
@@ -908,7 +805,6 @@ function ModalFichaTecnica({
             >
               Visualizar ficha técnica
             </a>
-
             <a
               href={pdfSelecionado}
               download={nomeArquivo}
@@ -921,7 +817,6 @@ function ModalFichaTecnica({
             >
               Baixar ficha técnica (PDF)
             </a>
-
             <p
               style={{
                 margin: "4px 0 0",
@@ -953,11 +848,9 @@ function ModalFichaTecnica({
     </div>
   );
 }
-
 // ==========================================
 // ÍCONE DO HERO
 // ==========================================
-
 function IconeSynter() {
   return (
     <svg
@@ -977,24 +870,20 @@ function IconeSynter() {
     </svg>
   );
 }
-
 // ==========================================
 // CATÁLOGO MOBILE — FILTROS E RESULTADOS
 // ==========================================
-
 const CATALOGO_FICHAS = [
   ...PRODUTOS_DIGITAIS.map((produto) => ({ ...produto, categoria: "digitais" })),
   ...PRODUTOS_MECANICOS.map((produto) => ({ ...produto, categoria: "mecanicos" })),
   ...FERRAGENS.map((produto) => ({ ...produto, categoria: "ferragens" })),
 ];
-
 function normalizarFiltro(valor) {
   return String(valor || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 }
-
 function descobrirLinha(produto) {
   if (produto.categoria === "ferragens") return "Ferragens";
   const nome = produto.title;
@@ -1003,21 +892,17 @@ function descobrirLinha(produto) {
   if (/^Barra/i.test(nome)) return "Barras de apoio";
   return nome.split(" ")[0];
 }
-
 function FiltroFichasMobile({ abrirFicha }) {
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("todas");
   const [linha, setLinha] = useState("todas");
   const [disponibilidade, setDisponibilidade] = useState("todas");
   const [quantidadeVisivel, setQuantidadeVisivel] = useState(3);
-
   const listaCategoria = CATALOGO_FICHAS.filter(
     (produto) => categoria === "todas" || produto.categoria === categoria
   );
-
   const linhas = [...new Set(listaCategoria.map(descobrirLinha))]
     .sort((a, b) => a.localeCompare(b, "pt-BR"));
-
   const produtosFiltrados = listaCategoria.filter((produto) => {
     if (linha !== "todas" && descobrirLinha(produto) !== linha) return false;
     if (disponibilidade === "pdf" && !produto.ficha) return false;
@@ -1025,9 +910,7 @@ function FiltroFichasMobile({ abrirFicha }) {
     if (busca.trim() && !normalizarFiltro(produto.title).includes(normalizarFiltro(busca.trim()))) return false;
     return true;
   });
-
   function reiniciarResultados() { setQuantidadeVisivel(3); }
-
   function limparFiltros() {
     setBusca("");
     setCategoria("todas");
@@ -1035,7 +918,6 @@ function FiltroFichasMobile({ abrirFicha }) {
     setDisponibilidade("todas");
     reiniciarResultados();
   }
-
   return (
     <section className="ficha-mobile" aria-label="Pesquisar fichas técnicas">
       <div className="ficha-mobile-cabecalho">
@@ -1045,7 +927,6 @@ function FiltroFichasMobile({ abrirFicha }) {
           <p>Filtre por modelo, categoria, linha ou disponibilidade.</p>
         </div>
       </div>
-
       <label className="ficha-mobile-busca">
         <span className="ficha-mobile-sr">Pesquisar por nome</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
@@ -1058,7 +939,6 @@ function FiltroFichasMobile({ abrirFicha }) {
           placeholder="Pesquisar produto ou modelo..."
         />
       </label>
-
       <div className="ficha-mobile-categorias" aria-label="Categoria de produtos">
         {[
           ["todas", "Todas"],
@@ -1081,7 +961,6 @@ function FiltroFichasMobile({ abrirFicha }) {
           </button>
         ))}
       </div>
-
       <div className="ficha-mobile-filtros">
         <label>
           <span>Linha ou família</span>
@@ -1099,12 +978,21 @@ function FiltroFichasMobile({ abrirFicha }) {
           </select>
         </label>
       </div>
-
-      <div className="ficha-mobile-contador">
+      <div className="ficha-mobile-contador" aria-live="polite">
         <span>{produtosFiltrados.length} {produtosFiltrados.length === 1 ? "resultado" : "resultados"}</span>
         <button type="button" onClick={limparFiltros}>Limpar filtros</button>
       </div>
-
+      <div className="ficha-desktop-lista">
+        {[
+          ["digitais", "Produtos Digitais", "digials-products"],
+          ["mecanicos", "Produtos Mecânicos", "mechanical-products"],
+          ["ferragens", "Ferragens", "ironwork"],
+        ].map(([id, titulo, classe]) => {
+          const produtos = produtosFiltrados.filter(p => p.categoria === id);
+          return produtos.length ? <SecaoProdutos key={id} titulo={titulo} classe={classe} produtos={produtos} abrirFicha={abrirFicha} /> : null;
+        })}
+        {!produtosFiltrados.length && <p className="ficha-mobile-vazio">Nenhum produto encontrado. Tente alterar os filtros.</p>}
+      </div>
       <div className="ficha-mobile-lista">
         {produtosFiltrados.slice(0, quantidadeVisivel).map((produto) => {
           const disponivel = Boolean(produto.ficha);
@@ -1130,7 +1018,6 @@ function FiltroFichasMobile({ abrirFicha }) {
           </div>
         )}
       </div>
-
       {quantidadeVisivel < produtosFiltrados.length && (
         <button type="button" className="ficha-mobile-ver-mais" onClick={() => setQuantidadeVisivel((atual) => atual + 3)}>
           Ver mais produtos ({produtosFiltrados.length - quantidadeVisivel} restantes)
@@ -1144,20 +1031,16 @@ function FiltroFichasMobile({ abrirFicha }) {
     </section>
   );
 }
-
 // ==========================================
 // PÁGINA FICHAS TÉCNICAS
 // ==========================================
-
 function FichaTec() {
   const [profileOpen, setProfileOpen] =
     useState(false);
-
   const [
     modalSelecionado,
     setModalSelecionado,
   ] = useState(null);
-
   const configuracoes = {
     marineii: { modelo: "Marine II", fichas: FICHAS_MARINEII },
     starmax: { modelo: "Star Max", fichas: FICHAS_STARMAX },
@@ -1181,41 +1064,30 @@ function FichaTec() {
       modelo: "Navis",
       fichas: FICHAS_NAVIS,
     },
-
     glorian: {
       modelo: "Glorian",
       fichas: FICHAS_GLORIAN,
     },
-
     gol: {
       modelo: "Gol",
       fichas: FICHAS_GOL,
     },
-
     stillus: {
       modelo: "Stillus",
       fichas: FICHAS_STILLUS,
     },
   };
-
   const configuracaoAtiva =
     configuracoes[modalSelecionado] || null;
-
   function fecharFicha() {
     setModalSelecionado(null);
   }
-
   return (
     <div className="ficha-tec-page">
       <Header />
-
-      {/* =====================================
-          HERO — PADRÃO SYNTER
-      ===================================== */}
-
+      
       <section className="ficha-tec-hero">
         <div className="ficha-tec-hero-container">
-
           <div className="ficha-tec-profile">
             <UserProfileButton
               onClick={() =>
@@ -1223,77 +1095,33 @@ function FichaTec() {
               }
             />
           </div>
-
           <div className="ficha-tec-hero-content">
-
             <div className="ficha-tec-eyebrow">
               <IconeSynter />
-
               <span>
                 CENTRAL DE DOCUMENTAÇÃO
               </span>
             </div>
-
             <h1 className="ficha-tec-title">
               Fichas Técnicas
             </h1>
-
             <p className="ficha-tec-description">
               Consulte e baixe as fichas
               técnicas e especificações
               dos produtos Synter.
             </p>
-
           </div>
         </div>
       </section>
-
-      {/* =====================================
-          PRODUTOS
-      ===================================== */}
-
+      
       <main>
         <div className="manuals-container">
           <FiltroFichasMobile abrirFicha={setModalSelecionado} />
 
-          <div className="ficha-desktop-lista">
-          <SecaoProdutos
-            titulo="Produtos Digitais"
-            classe="digials-products"
-            produtos={PRODUTOS_DIGITAIS}
-            abrirFicha={
-              setModalSelecionado
-            }
-          />
-
-          <SecaoProdutos
-            titulo="Produtos Mecânicos"
-            classe="mechanical-products"
-            produtos={PRODUTOS_MECANICOS}
-            abrirFicha={
-              setModalSelecionado
-            }
-          />
-
-          <SecaoProdutos
-            titulo="Ferragens"
-            classe="ironwork"
-            produtos={FERRAGENS}
-            abrirFicha={
-              setModalSelecionado
-            }
-          />
-
-          </div>
         </div>
       </main>
-
       <Footer />
-
-      {/* =====================================
-          MODAL DA FICHA
-      ===================================== */}
-
+      
       {configuracaoAtiva && (
         <ModalFichaTecnica
           key={modalSelecionado}
@@ -1306,9 +1134,7 @@ function FichaTec() {
           onClose={fecharFicha}
         />
       )}
-
-      {/* PERFIL */}
-
+      
       {profileOpen && (
         <Profile
           onClose={() =>
@@ -1319,5 +1145,4 @@ function FichaTec() {
     </div>
   );
 }
-
 export default FichaTec;
