@@ -1,4 +1,3 @@
-
 /* ==============================================
    UNIVERSIDADE SYNTER
    TREINAMENTO COMERCIAL
@@ -11,10 +10,8 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-
   background: #080808;
   color: #ffffff;
-
   font-family: inherit;
 }
 
@@ -38,7 +35,6 @@
 .tc-page .tc-hero {
   width: 100%;
   min-height: 320px;
-
   background: #080808;
   border-bottom: 1px solid #242428;
 }
@@ -63,16 +59,12 @@
   display: flex;
   align-items: center;
   gap: 16px;
-
   margin: 0 0 20px;
-
   color: #b7b7bf;
-
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
   line-height: 1.5;
-
   text-transform: uppercase;
 }
 
@@ -86,15 +78,11 @@
 
 .tc-page .tc-hero h1 {
   max-width: 1100px;
-
   margin: 0 0 22px;
-
   color: #ffffff;
-
   font-family: inherit;
   font-size: clamp(42px, 5vw, 68px);
   font-weight: 800;
-
   letter-spacing: -2px;
   line-height: 1.1;
 }
@@ -103,11 +91,8 @@
 
 .tc-page .tc-hero p {
   max-width: 810px;
-
   margin: 0;
-
   color: #b7b7c0;
-
   font-size: 16px;
   line-height: 1.75;
 }
@@ -128,28 +113,22 @@
 .tc-page .tc-section-heading {
   display: flex;
   align-items: flex-start;
-
   gap: 12px;
   margin-bottom: 26px;
 }
 
 .tc-page .tc-section-bar {
   display: block;
-
   flex: 0 0 3px;
-
   width: 3px;
   height: 20px;
-
   background: #ffffff;
   border-radius: 3px;
 }
 
 .tc-page .tc-section-heading h2 {
   margin: 0;
-
   color: #ffffff;
-
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -158,9 +137,7 @@
 
 .tc-page .tc-section-heading p {
   margin: 8px 0 0;
-
   color: #93939c;
-
   font-size: 13px;
   line-height: 1.6;
 }
@@ -168,14 +145,159 @@
 .tc-page .tc-total {
   margin-left: auto;
   padding: 6px 12px;
-
   border: 1px solid #38383b;
   border-radius: 999px;
-
   white-space: nowrap;
-
   color: #b3b3bb;
   font-size: 11px;
+}
+
+/* ==========================================
+   FILTROS — PADRÃO UNIVERSIDADE SYNTER
+========================================== */
+
+.tc-page .tc-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 26px;
+}
+
+/* BARRA DE PESQUISA COMPACTA */
+
+.tc-page .tc-filtros .tc-pesquisa {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 480px;
+  width: 480px;
+  max-width: 100%;
+  min-width: 0;
+  gap: 6px;
+}
+
+/* LABELS */
+
+.tc-page .tc-pesquisa label,
+.tc-page .tc-categoria label {
+  color: #a5a5af;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* CAMPO DE PESQUISA */
+
+.tc-page .tc-pesquisa input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0 20px;
+
+  background: #0e0e0e;
+  color: #ffffff;
+
+  border: 1px solid #383838;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+
+  transition: border-color 0.2s ease;
+}
+
+.tc-page .tc-pesquisa input::placeholder {
+  color: #85858f;
+  opacity: 1;
+}
+
+.tc-page .tc-pesquisa input:focus {
+  border-color: #777780;
+}
+
+.tc-page .tc-pesquisa input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+/* FILTRO DE CATEGORIA */
+
+.tc-page .tc-filtros .tc-categoria {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 250px;
+  width: 250px;
+  max-width: 100%;
+  min-width: 0;
+  gap: 6px;
+}
+
+.tc-page .tc-categoria select {
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0 14px;
+
+  background: #0e0e0e;
+  color: #ffffff;
+
+  border: 1px solid #383838;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  color-scheme: dark;
+  outline: none;
+  cursor: pointer;
+
+  transition: border-color 0.2s ease;
+}
+
+.tc-page .tc-categoria select:focus {
+  border-color: #777780;
+}
+
+.tc-page .tc-categoria select option {
+  background: #151517;
+  color: #ffffff;
+}
+
+/* BOTÃO LIMPAR */
+
+.tc-page .tc-filtros .tc-limpar-filtros {
+  flex: 0 0 auto;
+  width: auto;
+  height: 50px;
+  padding: 0 20px;
+
+  background: #1b1b1d;
+  color: #ffffff;
+
+  border: 1px solid #383838;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.tc-page .tc-limpar-filtros:hover {
+  background: #29292d;
+  border-color: #65656b;
 }
 
 /* ==========================================
@@ -184,10 +306,7 @@
 
 .tc-page .tc-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(4, minmax(0, 1fr));
-
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
 }
@@ -199,10 +318,8 @@
 .tc-page .tc-material-card {
   display: flex;
   flex-direction: column;
-
   min-width: 0;
   min-height: 310px;
-
   padding: 23px;
 
   background: linear-gradient(
@@ -220,15 +337,10 @@
     box-shadow 0.2s ease;
 }
 
-/* HOVER */
-
 .tc-page .tc-material-card:hover {
   border-color: #65656b;
-
   transform: translateY(-3px);
-
-  box-shadow:
-    0 12px 26px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
 }
 
 /* ==========================================
@@ -239,7 +351,6 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-
   gap: 12px;
   margin-bottom: 26px;
 }
@@ -250,13 +361,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 64px;
   height: 64px;
   flex: 0 0 64px;
-
   background: #1b1b1d;
-
   border: 1px solid #3c3c42;
   border-radius: 12px;
 }
@@ -264,7 +372,6 @@
 .tc-page .tc-material-icon svg {
   width: 34px;
   height: 34px;
-
   color: #ffffff;
 }
 
@@ -273,15 +380,11 @@
 .tc-page .tc-file-type {
   display: inline-flex;
   align-items: center;
-
   gap: 6px;
   padding: 6px 8px;
-
   border: 1px solid #38383d;
   border-radius: 7px;
-
   color: #babac2;
-
   font-size: 10px;
   font-weight: 700;
 }
@@ -292,19 +395,15 @@
 
 .tc-page .tc-material-category {
   color: #92929c;
-
   font-size: 9px;
   font-weight: 800;
-
   letter-spacing: 1.5px;
   line-height: 1.5;
 }
 
 .tc-page .tc-material-card h3 {
   margin: 11px 0 10px;
-
   color: #ffffff;
-
   font-size: 17px;
   font-weight: 750;
   line-height: 1.3;
@@ -312,9 +411,7 @@
 
 .tc-page .tc-material-description {
   margin: 0 0 20px;
-
   color: #a5a5af;
-
   font-size: 12px;
   line-height: 1.7;
 }
@@ -326,14 +423,10 @@
 .tc-page .tc-material-meta {
   display: flex;
   flex-wrap: wrap;
-
   gap: 8px 12px;
-
   margin-top: auto;
   padding-top: 17px;
-
   border-top: 1px solid #2c2c30;
-
   color: #92929c;
   font-size: 11px;
 }
@@ -344,10 +437,7 @@
 
 .tc-page .tc-material-actions {
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 9px;
   margin-top: 17px;
 }
@@ -356,16 +446,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   gap: 7px;
-
   min-width: 0;
   min-height: 43px;
-
   padding: 9px 8px;
-
   border-radius: 9px;
-
   font-size: 11px;
   font-weight: 750;
   text-decoration: none;
@@ -379,7 +464,6 @@
 
 .tc-page .tc-action-view {
   border: 1px solid #414148;
-
   background: #1c1c20;
   color: #ffffff;
 }
@@ -393,7 +477,6 @@
 
 .tc-page .tc-action-download {
   border: 1px solid #ffffff;
-
   background: #ffffff;
   color: #111111;
 }
@@ -408,9 +491,26 @@
   flex: 0 0 auto;
 }
 
-/* ACESSIBILIDADE */
+.tc-page button.tc-action {
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
 
-.tc-page .tc-action:focus-visible {
+.tc-page button.tc-action:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+.tc-page .tc-action:focus-visible,
+.tc-page .tc-limpar-filtros:focus-visible,
+.tc-page .tc-pesquisa input:focus-visible,
+.tc-page .tc-categoria select:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
@@ -422,19 +522,13 @@
 .tc-page .tc-info {
   display: flex;
   align-items: flex-start;
-
   gap: 12px;
-
   margin-top: 26px;
   padding: 16px 18px;
-
   background: #111113;
-
   border: 1px solid #2b2b30;
   border-radius: 12px;
-
   color: #9999a2;
-
   font-size: 12px;
   line-height: 1.7;
 }
@@ -450,8 +544,7 @@
 
 @media (max-width: 1150px) {
   .tc-page .tc-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -478,7 +571,6 @@
 
   .tc-page .tc-eyebrow {
     gap: 12px;
-
     font-size: 10px;
     letter-spacing: 1.4px;
   }
@@ -494,6 +586,21 @@
 
   .tc-page .tc-main {
     padding: 35px 0 65px;
+  }
+
+  .tc-page .tc-filtros {
+    gap: 10px;
+  }
+
+  .tc-page .tc-filtros .tc-pesquisa {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .tc-page .tc-filtros .tc-categoria {
+    flex: 0 1 250px;
+    width: 250px;
   }
 }
 
@@ -522,6 +629,46 @@
   .tc-page .tc-total {
     display: none;
   }
+
+  /* PESQUISA MOBILE */
+
+  .tc-page .tc-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .tc-page .tc-filtros .tc-pesquisa {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .tc-page .tc-pesquisa input {
+    height: 46px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .tc-page .tc-filtros .tc-categoria {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .tc-page .tc-categoria select {
+    height: 44px;
+    font-size: 12px;
+  }
+
+  .tc-page .tc-filtros .tc-limpar-filtros {
+    flex: 0 0 auto;
+    width: auto;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 11px;
+  }
 }
 
 /* ==========================================
@@ -530,26 +677,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tc-page .tc-material-card,
-  .tc-page .tc-action {
+  .tc-page .tc-action,
+  .tc-page .tc-pesquisa input,
+  .tc-page .tc-categoria select,
+  .tc-page .tc-limpar-filtros {
     transition: none;
   }
 
   .tc-page .tc-material-card:hover {
     transform: none;
   }
-}
-/* ==========================================
-   BOTÕES VISUALIZAR E BAIXAR PDF
-========================================== */
-
-.tc-page button.tc-action {
-  font-family: inherit;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.tc-page button.tc-action:disabled {
-  opacity: 0.6;
-  cursor: wait;
 }
