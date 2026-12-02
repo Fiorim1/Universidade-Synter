@@ -719,3 +719,264 @@
     }
 
 }
+/* ==========================================
+   UNIVERSIDADE SYNTER
+   BARRA DE PESQUISA — MANUAIS TÉCNICOS
+========================================== */
+
+.manuals-page .manuals-desktop-search {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  width: 100%;
+  max-width: 490px;
+  min-width: 0;
+  min-height: 52px;
+
+  margin: 0 0 30px;
+  padding: 0 20px;
+
+  background: #0d0d0d;
+
+  border: 1px solid #383838;
+  border-radius: 7px;
+
+  box-sizing: border-box;
+  box-shadow: none;
+
+  transition: border-color 0.2s ease;
+}
+
+.manuals-page .manuals-desktop-search:focus-within {
+  border-color: #88888d;
+}
+
+/* CAMPO DE PESQUISA */
+
+.manuals-page .manuals-desktop-search input {
+  display: block;
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+
+  margin: 0;
+  padding: 0;
+
+  color: #ffffff;
+  background: transparent;
+
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+
+  box-sizing: border-box;
+}
+
+.manuals-page .manuals-desktop-search input::placeholder {
+  color: #898991;
+  opacity: 1;
+}
+
+.manuals-page .manuals-desktop-search input:focus {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+}
+
+/* ==========================================
+   BOTÃO LIMPAR PESQUISA
+========================================== */
+
+.manuals-page .manuals-search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 26px;
+  height: 26px;
+
+  margin: 0;
+  padding: 0;
+
+  color: #a3a3ad;
+  background: transparent;
+
+  border: 0;
+  border-radius: 5px;
+
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.manuals-page .manuals-search-clear:hover {
+  color: #ffffff;
+  background: #242424;
+}
+
+.manuals-page .manuals-search-clear:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   NENHUM RESULTADO
+========================================== */
+
+.manuals-page .manuals-search-empty {
+  width: 100%;
+  padding: 50px 20px;
+
+  background: #101010;
+
+  border: 1px solid #303030;
+  border-radius: 12px;
+
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.manuals-page .manuals-search-empty h3 {
+  margin: 0 0 12px;
+
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.manuals-page .manuals-search-empty p {
+  margin: 0 0 22px;
+
+  color: #a3a3ad;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.manuals-page .manuals-search-empty button {
+  padding: 11px 20px;
+
+  color: #ffffff;
+  background: #191919;
+
+  border: 1px solid #383838;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.manuals-page .manuals-search-empty button:hover {
+  background: #252525;
+  border-color: #666666;
+}
+
+/* ==========================================
+   PADRONIZAÇÃO DA PESQUISA MOBILE
+========================================== */
+
+.manuals-page .manual-mobile-search {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  max-width: 490px;
+  min-height: 44px;
+
+  padding: 0 13px;
+
+  background: #0d0d0d;
+
+  border: 1px solid #383838;
+  border-radius: 7px;
+
+  box-sizing: border-box;
+}
+
+.manuals-page .manual-mobile-search > span {
+  display: none;
+}
+
+.manuals-page .manual-mobile-search input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+
+  margin: 0;
+  padding: 0;
+
+  color: #ffffff;
+  background: transparent;
+
+  border: 0;
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.manuals-page .manual-mobile-search input::placeholder {
+  color: #898991;
+  opacity: 1;
+}
+
+.manuals-page .manual-mobile-search:focus-within {
+  border-color: #88888d;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 768px) {
+  .manuals-page .manuals-desktop-search {
+    min-height: 44px;
+    padding: 0 13px;
+  }
+
+  .manuals-page .manuals-desktop-search input {
+    height: 42px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .manuals-page .manual-mobile-search {
+    max-width: 100%;
+  }
+
+  .manuals-page .manual-mobile-search input {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manuals-page .manuals-desktop-search,
+  .manuals-page .manuals-search-clear {
+    transition: none;
+  }
+}
