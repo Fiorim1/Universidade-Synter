@@ -1,5 +1,6 @@
 /* ========================================
-   PÁGINA DE VÍDEOS
+   UNIVERSIDADE SYNTER
+   PÁGINA DE VÍDEOS EDUCATIVOS
 ======================================== */
 
 .videos-page {
@@ -24,7 +25,14 @@
   min-width: 0;
   min-height: 430px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(90deg, #050505 0%, #080808 45%, #0b0b0b 100%);
+
+  background: linear-gradient(
+    90deg,
+    #050505 0%,
+    #080808 45%,
+    #0b0b0b 100%
+  );
+
   overflow: hidden;
 }
 
@@ -32,7 +40,13 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.22));
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.05),
+    rgba(0, 0, 0, 0.22)
+  );
+
   pointer-events: none;
   z-index: 0;
 }
@@ -56,11 +70,14 @@
 .videos-hero-content {
   position: relative;
   z-index: 2;
+
   width: 100%;
   max-width: 1400px;
   min-width: 0;
+
   margin: 0 auto;
   padding: 75px 60px 70px;
+
   box-sizing: border-box;
 }
 
@@ -70,11 +87,14 @@
 
 .videos-content {
   position: relative;
+
   width: 100%;
   max-width: 1400px;
   min-width: 0;
+
   margin: 0 auto;
   padding: 38px 60px 70px;
+
   box-sizing: border-box;
 }
 
@@ -86,8 +106,10 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
+
   display: flex;
   align-items: center;
+
   gap: 12px;
   margin-bottom: 26px;
 }
@@ -95,20 +117,298 @@
 .videos-section-title h4 {
   min-width: 0;
   margin: 0;
+
   color: #ffffff;
+
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 3px;
+
   overflow-wrap: anywhere;
 }
 
 .videos-section-bar {
   width: 3px;
   height: 20px;
+
   flex-shrink: 0;
+
   border-radius: 10px;
   background: #ffffff;
+
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.18);
+}
+
+/* ========================================
+   BARRA DE PESQUISA — PADRÃO SYNTER
+======================================== */
+
+.videos-page .pesquisa-videos,
+.videos-page .pesquisa-videos.synter-videos-search {
+  display: block;
+
+  width: 480px;
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0 0 18px;
+}
+
+/* CONTAINER DA PESQUISA */
+
+.videos-page .synter-videos-search
+.synter-videos-search-field {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+
+  height: 50px;
+  gap: 12px;
+
+  padding: 0 16px;
+
+  background: #0e0e0e;
+
+  border: 1px solid #383838;
+  border-radius: 7px;
+
+  box-sizing: border-box;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.videos-page .synter-videos-search
+.synter-videos-search-field:hover {
+  border-color: #555555;
+}
+
+.videos-page .synter-videos-search
+.synter-videos-search-field:focus-within {
+  border-color: #777780;
+  background: #111111;
+}
+
+/* ÍCONE DE PESQUISA */
+
+.videos-page .synter-videos-search-field > svg {
+  width: 18px;
+  height: 18px;
+
+  flex: 0 0 18px;
+
+  color: #92929c;
+}
+
+/* CAMPO DE PESQUISA */
+
+.videos-page .pesquisa-videos input {
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+
+  height: 50px;
+
+  padding: 0 18px;
+
+  border: 1px solid #383838;
+  border-radius: 7px;
+
+  background: #0e0e0e;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-family: inherit;
+
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* INPUT INTERNO — SEM BORDA DUPLICADA */
+
+.videos-page .synter-videos-search
+.synter-videos-search-field input {
+  flex: 1 1 0;
+
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  height: 100%;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+  box-shadow: none;
+
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.videos-page .pesquisa-videos input::placeholder {
+  color: #85858f;
+  opacity: 1;
+}
+
+.videos-page .synter-videos-search-field
+input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* ========================================
+   BOTÃO LIMPAR PESQUISA
+======================================== */
+
+.videos-page .synter-videos-search-field
+.synter-videos-clear {
+  flex: 0 0 auto;
+
+  width: auto;
+
+  padding: 6px 9px;
+
+  border: 1px solid #383838;
+  border-radius: 5px;
+
+  background: #1b1b1d;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.videos-page .synter-videos-clear:hover {
+  background: #303030;
+}
+
+/* ========================================
+   FILTROS — COMPACTOS
+======================================== */
+
+.videos-page .videos-content
+.synter-videos-filters {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: end;
+
+  width: 480px;
+  max-width: 100%;
+  min-width: 0;
+
+  gap: 12px;
+
+  margin: 0 0 18px;
+}
+
+.videos-page .synter-videos-filters
+.synter-videos-filter {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 230px;
+  min-width: 0;
+
+  gap: 7px;
+
+  margin: 0;
+}
+
+.videos-page .synter-videos-filter > span {
+  color: #a5a5af;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+
+  line-height: 1.5;
+}
+
+/* SELECTS */
+
+.videos-page .synter-videos-filters
+.synter-videos-filter select {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  height: 44px;
+
+  padding: 0 13px;
+
+  background: #0e0e0e;
+  color: #ffffff;
+
+  border: 1px solid #383838;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 12px;
+
+  color-scheme: dark;
+
+  outline: none;
+  cursor: pointer;
+
+  box-sizing: border-box;
+
+  transition: border-color 0.2s ease;
+}
+
+.videos-page .synter-videos-filter select:hover {
+  border-color: #555555;
+}
+
+.videos-page .synter-videos-filter select:focus {
+  border-color: #777780;
+}
+
+.videos-page .synter-videos-filter select option {
+  background: #151515;
+  color: #ffffff;
+}
+
+/* ========================================
+   CONTAGEM DOS RESULTADOS
+======================================== */
+
+.videos-page .synter-videos-results {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  width: 100%;
+
+  margin: 0 0 20px;
+
+  color: #92929c;
+
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 /* ========================================
@@ -119,8 +419,12 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
+
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
   gap: 22px;
   align-items: start;
 }
@@ -131,58 +435,96 @@
 }
 
 /* ========================================
-   BARRA DE PESQUISA
-======================================== */
-
-.pesquisa-videos {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin-bottom: 30px;
-}
-
-.pesquisa-videos input {
-  width: 100%;
-  max-width: 420px;
-  min-width: 0;
-  height: 46px;
-  padding: 0 18px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-  background: #0d0d0d;
-  color: #ffffff;
-  font-size: 14px;
-  font-family: inherit;
-  outline: none;
-  box-sizing: border-box;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.pesquisa-videos input::placeholder {
-  color: #777777;
-}
-
-.pesquisa-videos input:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.pesquisa-videos input:focus {
-  border-color: rgba(255, 255, 255, 0.5);
-  background: #111111;
-}
-
-/* ========================================
    NENHUM RESULTADO
 ======================================== */
 
 .nenhum-video {
   grid-column: 1 / -1;
+
   min-width: 0;
   max-width: 100%;
+
   color: #8d8d8d;
+
   font-size: 14px;
+
   padding: 30px 0;
+
   overflow-wrap: anywhere;
+}
+
+.videos-page .synter-videos-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+
+  padding: 45px 20px;
+
+  background: #101010;
+
+  border: 1px solid #303030;
+  border-radius: 12px;
+
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.videos-page .synter-videos-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+
+  background: #191919;
+
+  border: 1px solid #383838;
+  border-radius: 12px;
+
+  color: #b7b7bf;
+}
+
+.videos-page .synter-videos-empty h3 {
+  margin: 18px 0 8px;
+
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.videos-page .synter-videos-empty p {
+  max-width: 440px;
+
+  margin: 0 0 20px;
+
+  color: #a5a5af;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.videos-page .synter-videos-empty button {
+  padding: 10px 20px;
+
+  background: #1b1b1d;
+  color: #ffffff;
+
+  border: 1px solid #383838;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.videos-page .synter-videos-empty button:hover {
+  background: #303030;
 }
 
 /* ========================================
@@ -193,9 +535,11 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
+
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+
   gap: 10px;
 }
 
@@ -205,21 +549,31 @@
 
 .botao-download {
   min-width: 0;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   gap: 9px;
   padding: 11px 18px;
+
   background: #252525;
   color: #ffffff;
+
   border: 1px solid #494949;
   border-radius: 8px;
+
   font-size: 14px;
   font-weight: 600;
   font-family: inherit;
+
   cursor: pointer;
   box-sizing: border-box;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .botao-download:hover:not(:disabled) {
@@ -246,10 +600,12 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
+
   gap: 12px;
 }
 
@@ -261,15 +617,39 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
+
   margin-top: 10px;
+
   color: #ffb3b3;
+
   font-size: 13px;
   line-height: 1.5;
+
   overflow-wrap: anywhere;
 }
 
 /* ========================================
-   RESPONSIVO - TABLET
+   BOTÃO VER MAIS — MOBILE
+======================================== */
+
+.videos-page .synter-videos-show-more {
+  display: none;
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+.videos-page .synter-videos-clear:focus-visible,
+.videos-page .synter-videos-filter select:focus-visible,
+.videos-page .synter-videos-show-more:focus-visible,
+.videos-page .synter-videos-empty button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVO — TABLET
 ======================================== */
 
 @media (max-width: 1150px) {
@@ -284,12 +664,13 @@
   }
 
   .videos-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
   }
 }
 
 /* ========================================
-   RESPONSIVO - MOBILE
+   RESPONSIVO — MOBILE
 ======================================== */
 
 @media (max-width: 750px) {
@@ -307,18 +688,28 @@
 
   .videos-profile {
     position: relative;
+
     top: auto;
     right: auto;
+
     width: 100%;
     max-width: 100%;
     min-width: 0;
+
     display: flex;
     align-items: center;
     justify-content: flex-end;
+
     padding-top: 18px;
-    padding-left: max(16px, env(safe-area-inset-left));
-    padding-right: max(16px, env(safe-area-inset-right));
+
+    padding-left:
+      max(16px, env(safe-area-inset-left));
+
+    padding-right:
+      max(16px, env(safe-area-inset-right));
+
     box-sizing: border-box;
+
     z-index: 5;
   }
 
@@ -326,20 +717,30 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
+
     padding-top: 32px;
     padding-bottom: 48px;
-    padding-left: max(18px, env(safe-area-inset-left));
-    padding-right: max(18px, env(safe-area-inset-right));
+
+    padding-left:
+      max(18px, env(safe-area-inset-left));
+
+    padding-right:
+      max(18px, env(safe-area-inset-right));
   }
 
   .videos-content {
     width: 100%;
     max-width: 100%;
     min-width: 0;
+
     padding-top: 28px;
     padding-bottom: 48px;
-    padding-left: max(18px, env(safe-area-inset-left));
-    padding-right: max(18px, env(safe-area-inset-right));
+
+    padding-left:
+      max(18px, env(safe-area-inset-left));
+
+    padding-right:
+      max(18px, env(safe-area-inset-right));
   }
 
   .videos-section-title {
@@ -357,14 +758,69 @@
     height: 18px;
   }
 
-  .pesquisa-videos {
-    margin-bottom: 24px;
+  /* PESQUISA MOBILE */
+
+  .videos-page .pesquisa-videos,
+  .videos-page .pesquisa-videos.synter-videos-search {
+    width: 100%;
+    max-width: 480px;
+
+    margin-bottom: 16px;
   }
 
-  .pesquisa-videos input {
+  .videos-page .synter-videos-search
+  .synter-videos-search-field {
+    width: 100%;
     max-width: 100%;
+
+    height: 46px;
+
+    gap: 9px;
+    padding: 0 12px;
+  }
+
+  .videos-page .synter-videos-search
+  .synter-videos-search-field input {
     font-size: 16px;
   }
+
+  /* FILTROS MOBILE */
+
+  .videos-page .videos-content
+  .synter-videos-filters {
+    width: 100%;
+    max-width: 480px;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-bottom: 16px;
+  }
+
+  .videos-page .synter-videos-filters
+  .synter-videos-filter {
+    max-width: 100%;
+  }
+
+  .videos-page .synter-videos-filters
+  .synter-videos-filter select {
+    height: 44px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .videos-page .synter-videos-filter > span {
+    font-size: 10px;
+  }
+
+  .videos-page .synter-videos-results {
+    margin-bottom: 16px;
+    font-size: 11px;
+  }
+
+  /* GRID MOBILE */
 
   .videos-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -373,6 +829,34 @@
 
   .nenhum-video {
     padding: 24px 0;
+  }
+
+  /* VER MAIS */
+
+  .videos-page .synter-videos-show-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 46px;
+
+    margin-top: 22px;
+    padding: 12px 18px;
+
+    background: #151515;
+    color: #ffffff;
+
+    border: 1px solid #383838;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    box-sizing: border-box;
   }
 }
 
@@ -383,22 +867,34 @@
 @media (max-width: 500px) {
   .videos-profile {
     padding-top: 14px;
-    padding-left: max(14px, env(safe-area-inset-left));
-    padding-right: max(14px, env(safe-area-inset-right));
+
+    padding-left:
+      max(14px, env(safe-area-inset-left));
+
+    padding-right:
+      max(14px, env(safe-area-inset-right));
   }
 
   .videos-hero-content {
     padding-top: 26px;
     padding-bottom: 40px;
-    padding-left: max(14px, env(safe-area-inset-left));
-    padding-right: max(14px, env(safe-area-inset-right));
+
+    padding-left:
+      max(14px, env(safe-area-inset-left));
+
+    padding-right:
+      max(14px, env(safe-area-inset-right));
   }
 
   .videos-content {
     padding-top: 24px;
     padding-bottom: 42px;
-    padding-left: max(14px, env(safe-area-inset-left));
-    padding-right: max(14px, env(safe-area-inset-right));
+
+    padding-left:
+      max(14px, env(safe-area-inset-left));
+
+    padding-right:
+      max(14px, env(safe-area-inset-right));
   }
 
   .video-card-botoes {
@@ -436,8 +932,11 @@
   .videos-profile,
   .videos-hero-content,
   .videos-content {
-    padding-left: max(12px, env(safe-area-inset-left));
-    padding-right: max(12px, env(safe-area-inset-right));
+    padding-left:
+      max(12px, env(safe-area-inset-left));
+
+    padding-right:
+      max(12px, env(safe-area-inset-right));
   }
 
   .videos-section-title h4 {
@@ -445,12 +944,35 @@
     letter-spacing: 1.6px;
   }
 
-  .pesquisa-videos input {
+  .videos-page .synter-videos-search
+  .synter-videos-search-field {
     height: 44px;
-    padding: 0 14px;
+    padding: 0 10px;
+  }
+
+  .videos-page .videos-content
+  .synter-videos-filters {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .videos-grid {
     gap: 14px;
+  }
+}
+
+/* ========================================
+   MOVIMENTO REDUZIDO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .videos-page .synter-videos-search-field,
+  .videos-page .synter-videos-clear,
+  .videos-page .synter-videos-filter select,
+  .videos-page .botao-download {
+    transition: none;
+  }
+
+  .botao-download:hover:not(:disabled) {
+    transform: none;
   }
 }
