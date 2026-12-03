@@ -35,6 +35,22 @@ import x1CadUser from "../assets/x1cadastrouser.png";
 import x1CadAdm from "../assets/x1cadadm.png";
 
 // ========================================
+// NOVA CAPA — CARREGAMENTO OPCIONAL
+// ========================================
+
+const capasOpcionais = import.meta.glob(
+  "../assets/capa-video-21.png",
+  {
+    eager: true,
+    import: "default",
+  }
+);
+
+const capaVideo21 =
+  capasOpcionais["../assets/capa-video-21.png"] ||
+  "https://i.ytimg.com/vi/HvjKmcLNaWI/hqdefault.jpg";
+
+// ========================================
 // ESTILOS
 // ========================================
 
@@ -71,11 +87,6 @@ const videos = [
     video: "https://youtube.com/shorts/YtlF1Tv08sk",
     capa: capaResetS2,
   },
-
-  // ========================================
-  // NOVO VÍDEO — SYRIUS S2 PRO NEO
-  // ========================================
-
   {
     id: 20,
     titulo: "Syrius S2 Pro Neo - Como realizar o reset",
@@ -84,7 +95,6 @@ const videos = [
     video: "https://youtube.com/shorts/mhr5Qkbd-5c",
     capa: capaResetS2,
   },
-
   {
     id: 4,
     titulo: "Syrius S2 - Retirada da Porta",
@@ -212,6 +222,19 @@ const videos = [
       "Aprenda como realizar corretamente o cadastro de administrador na fechadura X1.",
     video: "https://youtube.com/shorts/s67_jfqKYHs",
     capa: x1CadAdm,
+  },
+
+  // ========================================
+  // NOVO VÍDEO — ID 21
+  // ========================================
+
+  {
+    id: 21,
+    titulo: "Synter - Vídeo Educativo",
+    descricao:
+      "Confira o novo vídeo educativo da Universidade Synter.",
+    video: "https://youtube.com/shorts/HvjKmcLNaWI",
+    capa: capaVideo21,
   },
 ];
 
