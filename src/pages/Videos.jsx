@@ -96,6 +96,14 @@ const videos = [
     capa: capaResetS2,
   },
   {
+    id: 21,
+    titulo: "Syrius S2 Pro Neo - Como realizar o reset pela placa",
+    descricao:
+      "Aprenda como realizar o reset pela placa da fechadura digital Syrius S2 Pro Neo.",
+    video: "https://www.youtube.com/embed/HvjKmcLNaWI",
+    capa: capaVideo21,
+  },
+  {
     id: 4,
     titulo: "Syrius S2 - Retirada da Porta",
     descricao:
@@ -224,18 +232,7 @@ const videos = [
     capa: x1CadAdm,
   },
 
-  // ========================================
-  // NOVO VÍDEO — ID 21
-  // ========================================
 
-  {
-    id: 21,
-    titulo: "Synter - Vídeo Educativo",
-    descricao:
-      "Confira o novo vídeo educativo da Universidade Synter.",
-    video: "https://youtube.com/shorts/HvjKmcLNaWI",
-    capa: capaVideo21,
-  },
 ];
 
 // ========================================
