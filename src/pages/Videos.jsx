@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 
 // ========================================
@@ -72,6 +71,20 @@ const videos = [
     video: "https://youtube.com/shorts/YtlF1Tv08sk",
     capa: capaResetS2,
   },
+
+  // ========================================
+  // NOVO VÍDEO — SYRIUS S2 PRO NEO
+  // ========================================
+
+  {
+    id: 20,
+    titulo: "Syrius S2 Pro Neo - Como realizar o reset",
+    descricao:
+      "Aprenda o passo a passo para realizar corretamente o reset da fechadura digital Syrius S2 Pro Neo.",
+    video: "https://youtube.com/shorts/mhr5Qkbd-5c",
+    capa: capaResetS2,
+  },
+
   {
     id: 4,
     titulo: "Syrius S2 - Retirada da Porta",
@@ -215,38 +228,57 @@ function normalizarTexto(valor) {
 }
 
 // ========================================
-// LINHA E PROCEDIMENTO DE CADA VÍDEO
-// Derivados dos títulos já cadastrados.
+// LINHA DE CADA VÍDEO
 // ========================================
 
 function obterLinha(titulo) {
   const nome = normalizarTexto(titulo);
+
   if (nome.startsWith("syrius")) return "Syrius";
   if (nome.startsWith("venus")) return "Venus";
   if (nome.startsWith("mars")) return "Mars";
   if (nome.startsWith("x1")) return "X1";
+
   return "Outros";
 }
 
+// ========================================
+// PROCEDIMENTO DE CADA VÍDEO
+// ========================================
+
 function obterProcedimento(titulo) {
   const nome = normalizarTexto(titulo);
+
   if (nome.includes("instalacao")) return "Instalação";
   if (nome.includes("reset")) return "Reset";
   if (nome.includes("retirada")) return "Retirada da porta";
   if (nome.includes("cadastro")) return "Cadastro";
   if (nome.includes("troca de placa")) return "Manutenção";
   if (nome.includes("erro")) return "Diagnóstico";
-  if (nome.includes("configuracao") || nome.includes("idioma")) {
+
+  if (
+    nome.includes("configuracao") ||
+    nome.includes("idioma")
+  ) {
     return "Configuração";
   }
+
   if (nome.includes("exclusao")) return "Exclusão";
   if (nome.includes("reversao")) return "Reversão";
+
   return "Outros";
 }
 
-const LINHAS = [...new Set(videos.map((item) => obterLinha(item.titulo)))];
+const LINHAS = [
+  ...new Set(
+    videos.map((item) => obterLinha(item.titulo))
+  ),
+];
+
 const PROCEDIMENTOS = [
-  ...new Set(videos.map((item) => obterProcedimento(item.titulo))),
+  ...new Set(
+    videos.map((item) => obterProcedimento(item.titulo))
+  ),
 ];
 
 // ========================================
@@ -279,43 +311,80 @@ function IconeSynter() {
 
 function Videos() {
   const [profileOpen, setProfileOpen] = useState(false);
+
   const [pesquisa, setPesquisa] = useState("");
+
   const [linha, setLinha] = useState("todas");
+
   const [procedimento, setProcedimento] = useState("todos");
+
   const [mostrarTodos, setMostrarTodos] = useState(false);
+
   const [mobile, setMobile] = useState(
-    () => typeof window !== "undefined" &&
+    () =>
+      typeof window !== "undefined" &&
       window.matchMedia("(max-width: 750px)").matches
   );
 
-  // Reage também quando o DevTools muda entre desktop e celular.
+  // ========================================
+  // DETECTAR DESKTOP E MOBILE
+  // ========================================
+
   useEffect(() => {
     const media = window.matchMedia("(max-width: 750px)");
+
     const atualizar = () => setMobile(media.matches);
+
     atualizar();
+
     media.addEventListener("change", atualizar);
-    return () => media.removeEventListener("change", atualizar);
+
+    return () => {
+      media.removeEventListener("change", atualizar);
+    };
   }, []);
+
+  // ========================================
+  // FILTRAR VÍDEOS
+  // ========================================
 
   const videosFiltrados = useMemo(() => {
     const termo = normalizarTexto(pesquisa);
+
     return videos.filter((item) => {
-      const texto = normalizarTexto(`${item.titulo} ${item.descricao}`);
+      const texto = normalizarTexto(
+        `${item.titulo} ${item.descricao}`
+      );
+
       return (
         (!termo || texto.includes(termo)) &&
-        (linha === "todas" || obterLinha(item.titulo) === linha) &&
-        (procedimento === "todos" ||
-          obterProcedimento(item.titulo) === procedimento)
+        (
+          linha === "todas" ||
+          obterLinha(item.titulo) === linha
+        ) &&
+        (
+          procedimento === "todos" ||
+          obterProcedimento(item.titulo) === procedimento
+        )
       );
     });
   }, [pesquisa, linha, procedimento]);
 
-  // Desktop mostra todos os resultados. Mobile mostra só 3 inicialmente.
-  const videosVisiveis = mobile && !mostrarTodos
-    ? videosFiltrados.slice(0, 3)
-    : videosFiltrados;
+  // ========================================
+  // QUANTIDADE DE VÍDEOS VISÍVEIS
+  // ========================================
 
-  const existemMais = mobile && videosFiltrados.length > 3;
+  const videosVisiveis =
+    mobile && !mostrarTodos
+      ? videosFiltrados.slice(0, 3)
+      : videosFiltrados;
+
+  const existemMais =
+    mobile && videosFiltrados.length > 3;
+
+  // ========================================
+  // LIMPAR FILTROS
+  // ========================================
 
   function limparFiltros() {
     setPesquisa("");
@@ -326,6 +395,7 @@ function Videos() {
 
   return (
     <div className="videos-page synter-videos-page">
+
       {/* HEADER */}
 
       <Header />
@@ -336,6 +406,7 @@ function Videos() {
 
       <section className="synter-videos-hero">
         <div className="synter-videos-hero-container">
+
           {/* PERFIL */}
 
           <div className="synter-videos-profile">
@@ -365,6 +436,7 @@ function Videos() {
             sobre instalação, configuração e
             utilização dos produtos Synter.
           </p>
+
         </div>
       </section>
 
@@ -373,6 +445,7 @@ function Videos() {
       ===================================== */}
 
       <main className="videos-content">
+
         {/* TÍTULO DA SEÇÃO */}
 
         <div className="videos-section-title">
@@ -386,7 +459,9 @@ function Videos() {
         ===================================== */}
 
         <div className="pesquisa-videos synter-videos-search">
+
           <div className="synter-videos-search-field">
+
             <svg
               width="20"
               height="20"
@@ -422,13 +497,23 @@ function Videos() {
                 Limpar
               </button>
             )}
+
           </div>
+
         </div>
 
-        {/* FILTROS DE LINHA E PROCEDIMENTO */}
+        {/* =====================================
+            FILTROS
+        ===================================== */}
+
         <div className="synter-videos-filters">
+
+          {/* LINHA DE FECHADURAS */}
+
           <label className="synter-videos-filter">
+
             <span>Linha de fechaduras</span>
+
             <select
               value={linha}
               onChange={(evento) => {
@@ -436,15 +521,30 @@ function Videos() {
                 setMostrarTodos(false);
               }}
             >
-              <option value="todas">Todas as linhas</option>
+
+              <option value="todas">
+                Todas as linhas
+              </option>
+
               {LINHAS.map((nome) => (
-                <option key={nome} value={nome}>{nome}</option>
+                <option
+                  key={nome}
+                  value={nome}
+                >
+                  {nome}
+                </option>
               ))}
+
             </select>
+
           </label>
 
+          {/* TIPO DE PROCEDIMENTO */}
+
           <label className="synter-videos-filter">
+
             <span>Tipo de procedimento</span>
+
             <select
               value={procedimento}
               onChange={(evento) => {
@@ -452,12 +552,24 @@ function Videos() {
                 setMostrarTodos(false);
               }}
             >
-              <option value="todos">Todos os procedimentos</option>
+
+              <option value="todos">
+                Todos os procedimentos
+              </option>
+
               {PROCEDIMENTOS.map((nome) => (
-                <option key={nome} value={nome}>{nome}</option>
+                <option
+                  key={nome}
+                  value={nome}
+                >
+                  {nome}
+                </option>
               ))}
+
             </select>
+
           </label>
+
         </div>
 
         {/* =====================================
@@ -465,11 +577,13 @@ function Videos() {
         ===================================== */}
 
         <div className="synter-videos-results">
+
           <span>
             {videosFiltrados.length === 1
               ? "1 vídeo encontrado"
               : `${videosFiltrados.length} vídeos encontrados`}
           </span>
+
         </div>
 
         {/* =====================================
@@ -477,8 +591,11 @@ function Videos() {
         ===================================== */}
 
         {videosFiltrados.length > 0 ? (
+
           <div className="videos-grid">
+
             {videosVisiveis.map((item) => (
+
               <VideoCard
                 key={item.id}
                 titulo={item.titulo}
@@ -486,14 +603,20 @@ function Videos() {
                 video={item.video}
                 capa={item.capa}
               />
+
             ))}
+
           </div>
+
         ) : (
+
           <div
             className="synter-videos-empty"
             role="status"
           >
+
             <div className="synter-videos-empty-icon">
+
               <svg
                 width="26"
                 height="26"
@@ -507,6 +630,7 @@ function Videos() {
                 <circle cx="11" cy="11" r="7" />
                 <path d="m16 16 5 5" />
               </svg>
+
             </div>
 
             <h3>Nenhum vídeo encontrado</h3>
@@ -523,20 +647,33 @@ function Videos() {
             >
               Limpar pesquisa
             </button>
+
           </div>
+
         )}
 
+        {/* =====================================
+            VER MAIS VÍDEOS — MOBILE
+        ===================================== */}
+
         {existemMais && (
+
           <button
             type="button"
             className="synter-videos-show-more"
-            onClick={() => setMostrarTodos((atual) => !atual)}
+            onClick={() => {
+              setMostrarTodos((atual) => !atual);
+            }}
           >
+
             {mostrarTodos
               ? "Mostrar somente 3 vídeos"
               : `Ver mais ${videosFiltrados.length - 3} vídeos`}
+
           </button>
+
         )}
+
       </main>
 
       {/* FOOTER */}
@@ -550,6 +687,7 @@ function Videos() {
           onClose={() => setProfileOpen(false)}
         />
       )}
+
     </div>
   );
 }
