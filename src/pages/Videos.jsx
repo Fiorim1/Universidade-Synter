@@ -93,7 +93,7 @@ const videos = [
     descricao:
       "Aprenda o passo a passo para realizar corretamente o reset da fechadura digital Syrius S2 Pro Neo.",
     video: "https://youtube.com/shorts/mhr5Qkbd-5c",
-    capa: capaResetS2ProNeo,
+    capa: capaResetS2,
   },
   {
     id: 21,
