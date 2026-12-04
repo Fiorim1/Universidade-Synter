@@ -14,21 +14,23 @@
   box-sizing: border-box;
 }
 
+/* CABEÇALHO */
+
 .crmp-heading {
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .crmp-heading h3 {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.6px;
-  margin: 0 0 7px;
+  margin: 0 0 8px;
 }
 
 .crmp-heading p {
   color: #999;
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.6;
   margin: 0;
 }
 
@@ -36,37 +38,46 @@
 
 .crmp-filtros {
   display: grid;
-  gap: 12px;
-  margin-bottom: 22px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
 }
 
-.crmp-container label {
+.synter-crm .crmp-container label {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  color: #aaa;
-  font-size: 11px;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  gap: 9px;
+  margin: 0;
+  color: #b5b5b5;
+  font-size: 12px;
   font-weight: 500;
 }
 
-.crmp-container input,
-.crmp-container select {
+.synter-crm .crmp-container input,
+.synter-crm .crmp-container select {
+  display: block;
   width: 100%;
   min-width: 0;
-  min-height: 39px;
-  padding: 10px 12px;
+  max-width: none;
+  min-height: 44px;
+  padding: 12px 14px;
+  margin: 0;
   background: #1b1b1b;
-  border: 1px solid #333;
+  border: 1px solid #363636;
   border-radius: 7px;
-  color: #eee;
+  color: #f1f1f1;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 13px;
   outline: none;
   color-scheme: dark;
 }
 
-.crmp-container input:focus,
-.crmp-container select:focus {
+.synter-crm .crmp-container input:focus,
+.synter-crm .crmp-container select:focus {
   border-color: #999;
 }
 
@@ -77,31 +88,31 @@
 /* CATÁLOGO */
 
 .crmp-catalogo {
-  margin-bottom: 25px;
+  margin-bottom: 30px;
 }
 
 .crmp-resultados-titulo {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 12px;
-  font-size: 11px;
+  gap: 12px;
+  padding-bottom: 15px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.4px;
 }
 
 .crmp-resultados-titulo small {
   color: #888;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 400;
 }
 
 .crmp-resultados {
-  max-height: 340px;
+  max-height: 380px;
   overflow-y: auto;
   border: 1px solid #2c2c2c;
-  border-radius: 8px;
+  border-radius: 9px;
   scrollbar-width: thin;
   scrollbar-color: #444 transparent;
 }
@@ -109,8 +120,8 @@
 .crmp-resultado {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px;
+  gap: 14px;
+  padding: 16px;
   border-bottom: 1px solid #292929;
   transition: background 0.2s;
 }
@@ -127,13 +138,13 @@
 
 .crmp-imagem,
 .crmp-sem-imagem {
-  width: 58px;
-  height: 58px;
-  flex: 0 0 58px;
+  width: 65px;
+  height: 65px;
+  flex: 0 0 65px;
   object-fit: contain;
-  border-radius: 6px;
+  border-radius: 7px;
   background: #f1f1f1;
-  padding: 5px;
+  padding: 6px;
 }
 
 .crmp-sem-imagem {
@@ -145,37 +156,37 @@
   font-size: 25px;
 }
 
-/* INFORMAÇÕES */
+/* INFORMAÇÕES DO PRODUTO */
 
 .crmp-produto-info {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
   overflow-wrap: anywhere;
 }
 
 .crmp-produto-info strong {
   color: #eee;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .crmp-produto-info span {
-  font-size: 11px;
+  font-size: 12px;
   color: #bcbcbc;
   line-height: 1.5;
 }
 
 .crmp-produto-info small {
-  font-size: 10px;
+  font-size: 11px;
   color: #858585;
   line-height: 1.4;
 }
 
 .crmp-produto-info b {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #a3e4cf;
 }
@@ -183,16 +194,17 @@
 /* BOTÕES */
 
 .crmp-container .crmp-adicionar {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
   padding: 0;
   border: 1px solid #414141;
-  border-radius: 6px;
+  border-radius: 7px;
   background: #242424;
   color: #fff;
-  font-size: 20px;
+  font-size: 22px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 .crmp-container .crmp-adicionar:hover {
@@ -202,26 +214,26 @@
 
 .crmp-container .crmp-ver-mais {
   width: 100%;
-  margin-top: 10px;
-  padding: 10px;
+  margin-top: 12px;
+  padding: 12px;
   background: transparent;
   color: #bbb;
   border: 1px solid #333;
-  border-radius: 6px;
+  border-radius: 7px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .crmp-container .crmp-remover {
   background: transparent;
   border: 1px solid #493333;
-  border-radius: 5px;
+  border-radius: 6px;
   color: #ef9292;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   flex-shrink: 0;
-  font-size: 19px;
+  font-size: 20px;
   cursor: pointer;
 }
 
@@ -232,112 +244,204 @@
 /* PRODUTOS SELECIONADOS */
 
 .crmp-selecionados {
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 
 .crmp-item {
+  width: 100%;
+  min-width: 0;
   border: 1px solid #303030;
   background: #171717;
-  border-radius: 9px;
-  padding: 13px;
-  margin-bottom: 12px;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
 }
 
 .crmp-item-header {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
 .crmp-item-tabela {
-  font-size: 11px;
-  color: #888;
-  margin-bottom: 12px;
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 20px;
 }
+
+/* ==========================================
+   CAMPOS DE QUANTIDADE, VALOR E DESCONTO
+========================================== */
 
 .crmp-item-campos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.4fr)
+    minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+  gap: 12px;
+  margin-top: 16px;
+  margin-bottom: 20px;
 }
 
-.crmp-item-campos input {
-  padding: 8px;
+/* Sobrescreve o layout horizontal do CRM */
+
+.synter-crm .crmp-container .crmp-item-campos label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  grid-template-columns: none;
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #bcbcbc;
 }
+
+/* Inputs mais amplos */
+
+.synter-crm .crmp-container .crmp-item-campos input {
+  display: block;
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 48px;
+  padding: 12px;
+  margin: 0;
+  border: 1px solid #3a3a3a;
+  border-radius: 7px;
+  background: #202020;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  outline: none;
+}
+
+.synter-crm .crmp-container .crmp-item-campos input:focus {
+  border-color: #aaa;
+  background: #252525;
+}
+
+/* Remove as setas dos campos numéricos */
+
+.crmp-item-campos input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.crmp-item-campos input::-webkit-inner-spin-button,
+.crmp-item-campos input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* SUBTOTAL */
 
 .crmp-subtotal {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 15px;
   border-top: 1px solid #303030;
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  padding-bottom: 3px;
 }
 
 .crmp-subtotal span {
-  font-size: 12px;
+  font-size: 13px;
   color: #aaa;
 }
 
 .crmp-subtotal strong {
-  font-size: 14px;
-  color: #eee;
+  font-size: 19px;
+  font-weight: 700;
+  color: #f5f5f5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* VALOR TOTAL */
 
 .crmp-total {
-  padding: 19px;
+  padding: 24px;
   border: 1px solid #3b3b3b;
-  border-radius: 9px;
+  border-radius: 10px;
   background: #1d1d1d;
 }
 
 .crmp-total > div {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .crmp-total small {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.7px;
   color: #aaa;
 }
 
 .crmp-total strong {
-  font-size: 27px;
-  font-weight: 600;
+  font-size: 30px;
+  font-weight: 700;
   color: #fff;
   font-variant-numeric: tabular-nums;
 }
 
 .crmp-atualizacao {
-  font-size: 10px;
+  font-size: 11px;
   color: #777;
-  margin-top: 10px;
+  margin-top: 12px;
   text-align: right;
 }
 
 .crmp-vazio {
-  padding: 20px 12px;
+  padding: 24px 15px;
   text-align: center;
   border: 1px dashed #333;
-  border-radius: 7px;
+  border-radius: 8px;
   color: #888;
-  font-size: 12px;
+  font-size: 13px;
 }
 
-/* RESPONSIVIDADE */
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 1100px) {
+  .crmp-item {
+    padding: 15px;
+  }
+
+  .crmp-item-campos {
+    gap: 9px;
+  }
+
+  .synter-crm .crmp-container .crmp-item-campos input {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
 
 @media (max-width: 750px) {
   .crmp-resultados {
-    max-height: 300px;
+    max-height: 320px;
   }
 
   .crmp-item-campos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .crmp-item-campos label:last-child {
@@ -346,12 +450,30 @@
 
   .crmp-imagem,
   .crmp-sem-imagem {
-    width: 45px;
-    height: 45px;
-    flex-basis: 45px;
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
+  }
+
+  .crmp-resultado {
+    padding: 12px;
   }
 
   .crmp-total strong {
-    font-size: 23px;
+    font-size: 25px;
+  }
+
+  .crmp-subtotal strong {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 380px) {
+  .crmp-item-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crmp-item {
+    padding: 12px;
   }
 }
