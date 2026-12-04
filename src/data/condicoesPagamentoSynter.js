@@ -1,6 +1,8 @@
+
 // Condições oficiais SIGA/MATA410 — 22/10/2026.
 // Códigos são strings para preservar zeros à esquerda.
 // Formato: [codigo, descricao, tipo].
+
 export const CONDICOES_PAGAMENTO_SYNTER = [
   ["001", "42 (28,42,56)", "1"],
   ["002", "42 (28,35,42,49,56)", "1"],

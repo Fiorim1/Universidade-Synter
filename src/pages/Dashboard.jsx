@@ -394,7 +394,7 @@ function Dashboard() {
 
           <CardsDashboard
             image={TcIcon}
-            title="Treinamento Comercial"
+            title="Ferramentas Comerciais"
             desc="Acesse nossos treinamentos comerciais"
             route="/treinamento-comercial"
             enabled={true}
