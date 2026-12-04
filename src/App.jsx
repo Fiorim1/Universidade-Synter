@@ -1,4 +1,6 @@
+
 import { useEffect } from "react";
+
 import {
   Routes,
   Route,
@@ -56,6 +58,7 @@ import TreinamentoComercial from "./pages/TreinamentoComercial.jsx";
 // GESTÃO COMERCIAL
 // ========================================
 
+import CRMComercial from "./pages/CRMComercial.jsx";
 import Orcamentos from "./pages/Orcamentos.jsx";
 import SeletorFechaduras from "./pages/SeletorFechaduras.jsx";
 
@@ -323,6 +326,19 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <TreinamentoComercial />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* ====================================
+              CRM COMERCIAL - NOVA ROTA
+          ==================================== */}
+
+          <Route
+            path="/crm-comercial"
+            element={
+              <ProtectedRoute>
+                <CRMComercial />
               </ProtectedRoute>
             }
           />
