@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import UserProfileButton from "../components/UserProfileButton";
@@ -40,7 +39,6 @@ export default function CRMComercial() {
       <section className="crm-hero">
         <div className="crm-container crm-hero-inner">
           <div className="crm-profile"><UserProfileButton onClick={() => setProfileOpen(true)} /></div>
-          <Link className="crm-back" to="/treinamento-comercial">← Treinamento Comercial</Link>
           <div className="crm-eyebrow">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="M3 7v10l9 5 9-5V7M12 12v10"/></svg>
             GESTÃO E DESENVOLVIMENTO COMERCIAL

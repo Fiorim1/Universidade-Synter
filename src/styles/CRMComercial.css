@@ -3,8 +3,6 @@
 .synter-crm .crm-hero { border-bottom:1px solid #252525; }
 .synter-crm .crm-hero-inner { position:relative; padding:64px 0 56px; }
 .synter-crm .crm-profile { position:absolute; top:24px; right:0; }
-.synter-crm .crm-back { display:inline-block; color:#aaa; font-size:13px; text-decoration:none; margin-bottom:24px; }
-.synter-crm .crm-back:hover { color:#fff; }
 .synter-crm .crm-eyebrow { display:flex; align-items:center; gap:12px; color:#b8b8b8; font-size:11px; font-weight:700; letter-spacing:1.7px; }
 .synter-crm .crm-hero h1 { font-size:clamp(32px,4vw,64px); font-weight:750; letter-spacing:-2px; line-height:1.1; margin:20px 0; }
 .synter-crm .crm-hero p { color:#b5b5b5; font-size:15px; line-height:1.7; max-width:760px; margin:0; }
