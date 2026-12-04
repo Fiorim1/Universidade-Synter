@@ -18,6 +18,15 @@ export default function CRMComercial() {
   });
   const [error, setError] = useState("");
   const [active, setActive] = useState(null);
+  const [view, setView] = useState("funil");
+  const [search, setSearch] = useState("");
+  const visible = items.filter(n =>
+    (view !== "fechados" || n.status === "concluido") &&
+    String(n.titulo || "").toLocaleLowerCase("pt-BR").includes(search.trim().toLocaleLowerCase("pt-BR"))
+  );
+  function changeView(next) {
+    setView(next); setSearch("");
+  }
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify(items)); setError(""); }
     catch { setError("Não foi possível salvar os dados."); }
@@ -48,20 +57,28 @@ export default function CRMComercial() {
         </div>
       </section>
       <main className="crm-container crm-main">
+        <nav className="crm-tabs" aria-label="Áreas do CRM">
+          <button aria-pressed={view === "funil"} onClick={() => changeView("funil")}>Funil de vendas</button>
+          <button aria-pressed={view === "fechados"} onClick={() => changeView("fechados")}>Negócios fechados</button>
+        </nav>
         <div className="crm-section-heading">
-          <div className="crm-heading-text"><h2>FUNIL DE VENDAS</h2><p>Gerencie suas oportunidades comerciais.</p></div>
-          <button className="crm-primary" onClick={() => add("aberto")}>+ Novo negócio</button>
+          <div className="crm-heading-text"><h2>{view === "fechados" ? "NEGÓCIOS FECHADOS" : "FUNIL DE VENDAS"}</h2><p>{view === "fechados" ? "Consulte os negócios concluídos." : "Gerencie suas oportunidades comerciais."}</p></div>
+          {view === "funil" && <button className="crm-primary" onClick={() => { setSearch(""); add("aberto"); }}>+ Novo negócio</button>}
         </div>
         {error && <p className="crm-error" role="alert">{error}</p>}
-        <div className="crm-summary">Total de negócios: <strong>{items.length}</strong></div>
-        <div className="crm-board">
-          {columns.map(([status, label]) => {
-            const negocios = items.filter(n => n.status === status);
+        <div className="crm-toolbar">
+          <label className="crm-search">Filtro<input type="search" placeholder="Pesquisar negócio..." value={search} onChange={e => setSearch(e.target.value)} /></label>
+        </div>
+        <div className="crm-summary">Total de negócios: <strong>{visible.length}</strong>{visible.length !== items.length && <span> de {items.length} cadastrados</span>}</div>
+        <div className={`crm-board ${view === "fechados" ? "crm-single" : ""}`}>
+          {columns.filter(([id]) => view !== "fechados" || id === "concluido").map(([status, label]) => {
+            const negocios = visible.filter(n => n.status === status);
             return (
               <section key={status} className={`crm-column ${active === status ? "crm-active" : ""}`} onDragOver={e => { e.preventDefault(); setActive(status); }} onDrop={e => { e.preventDefault(); move(e.dataTransfer.getData("text/plain"), status); setActive(null); }}>
-                <div className="crm-column-heading"><h3 className={`crm-status ${status}`}>{label}</h3><button className="crm-plus" aria-label={`Adicionar em ${label}`} onClick={() => add(status)}>+</button></div>
+                <div className="crm-column-heading"><h3 className={`crm-status ${status}`}>{label}</h3>{view === "funil" && <button className="crm-plus" aria-label={`Adicionar em ${label}`} onClick={() => add(status)}>+</button>}</div>
                 <p className="crm-count">{negocios.length} {negocios.length === 1 ? "negócio" : "negócios"}</p>
-                <button className="crm-add" onClick={() => add(status)}>+ Adicionar negócio rápido</button>
+                {view === "funil" && <button className="crm-add" onClick={() => add(status)}>+ Adicionar negócio rápido</button>}
+                {view === "fechados" && !negocios.length && <p className="crm-empty">Nenhum negócio fechado encontrado.</p>}
                 {negocios.map(n => (
                   <article className="crm-card" key={n.id} draggable onDragStart={e => { e.dataTransfer.setData("text/plain", n.id); e.dataTransfer.effectAllowed = "move"; }} onDragEnd={() => setActive(null)}>
                     <strong>{n.titulo}</strong>
