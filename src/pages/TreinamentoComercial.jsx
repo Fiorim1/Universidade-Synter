@@ -1,26 +1,20 @@
-
+import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
-
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import UserProfileButton from "../components/UserProfileButton";
 import Profile from "../components/Profile";
-
 import "../styles/TreinamentoComercial.css";
 import "../styles/TreinamentoComercialMobile.css";
-
 // ==========================================
 // CONFIGURAÇÃO DOS DOCUMENTOS
 // ==========================================
-
 const BASE = `${
   import.meta.env.BASE_URL || "/"
 }treinamento-comercial/`;
-
 // ==========================================
 // MATERIAIS ORIGINAIS SYNTER
 // ==========================================
-
 const materiais = [
   {
     id: "inteligentes",
@@ -71,11 +65,9 @@ const materiais = [
     icone: "playbook",
   },
 ];
-
 // ==========================================
 // CONFIGURAÇÕES DE FILTRO
 // ==========================================
-
 const CATEGORIAS = [
   {
     valor: "todos",
@@ -90,9 +82,7 @@ const CATEGORIAS = [
     nome: "Conhecimento Comercial",
   },
 ];
-
 const LIMITE_MOBILE = 2;
-
 function normalizarTexto(valor) {
   return String(valor ?? "")
     .normalize("NFD")
@@ -100,53 +90,42 @@ function normalizarTexto(valor) {
     .toLowerCase()
     .trim();
 }
-
 // ==========================================
 // CARREGAR E VALIDAR PDF
 // ==========================================
-
 async function carregarPdf(material) {
   const url = `${BASE}${material.arquivo}`;
-
   const resposta = await fetch(url, {
     method: "GET",
     cache: "no-store",
     credentials: "same-origin",
   });
-
   if (!resposta.ok) {
     throw new Error(
       `O documento não está disponível (${resposta.status}).`
     );
   }
-
   const dados = await resposta.arrayBuffer();
-
   if (dados.byteLength < 5) {
     throw new Error(
       "O arquivo recebido está vazio ou incompleto."
     );
   }
-
   const cabecalho = new TextDecoder("ascii").decode(
     dados.slice(0, 5)
   );
-
   if (cabecalho !== "%PDF-") {
     throw new Error(
       "O endereço não retornou um PDF válido. Verifique se o arquivo foi publicado na pasta correta."
     );
   }
-
   return new Blob([dados], {
     type: "application/pdf",
   });
 }
-
 // ==========================================
 // VISUALIZAR PDF
 // ==========================================
-
 async function visualizarPdf(
   material,
   definirErro
@@ -155,18 +134,15 @@ async function visualizarPdf(
     "about:blank",
     "_blank"
   );
-
   if (!aba) {
     definirErro(
       "O navegador bloqueou a abertura do PDF. Permita pop-ups e tente novamente."
     );
     return;
   }
-
   try {
     aba.document.title =
       `Abrindo ${material.titulo}`;
-
     aba.document.body.style.cssText = [
       "margin:0",
       "background:#111",
@@ -177,15 +153,11 @@ async function visualizarPdf(
       "justify-content:center",
       "min-height:100vh",
     ].join(";");
-
     aba.document.body.textContent =
       "Carregando documento PDF...";
-
     const arquivo = await carregarPdf(material);
-
     const urlTemporaria =
       URL.createObjectURL(arquivo);
-
     if (!aba.closed) {
       aba.location.replace(urlTemporaria);
     } else {
@@ -195,37 +167,29 @@ async function visualizarPdf(
     if (!aba.closed) {
       aba.close();
     }
-
     definirErro(
       erro.message ||
         "Não foi possível abrir o documento."
     );
   }
 }
-
 // ==========================================
 // BAIXAR PDF
 // ==========================================
-
 async function baixarPdf(
   material,
   definirErro
 ) {
   try {
     const arquivo = await carregarPdf(material);
-
     const urlTemporaria =
       URL.createObjectURL(arquivo);
-
     const link = document.createElement("a");
-
     link.href = urlTemporaria;
     link.download = material.nomeDownload;
-
     document.body.appendChild(link);
     link.click();
     link.remove();
-
     window.setTimeout(() => {
       URL.revokeObjectURL(urlTemporaria);
     }, 60000);
@@ -236,11 +200,9 @@ async function baixarPdf(
     );
   }
 }
-
 // ==========================================
 // ÍCONE PADRÃO SYNTER
 // ==========================================
-
 function IconeCubo() {
   return (
     <svg
@@ -260,11 +222,9 @@ function IconeCubo() {
     </svg>
   );
 }
-
 // ==========================================
 // ÍCONES DOS MATERIAIS
 // ==========================================
-
 function IconeMaterial({ tipo }) {
   const props = {
     viewBox: "0 0 24 24",
@@ -275,7 +235,6 @@ function IconeMaterial({ tipo }) {
     strokeLinejoin: "round",
     "aria-hidden": "true",
   };
-
   if (tipo === "digital") {
     return (
       <svg {...props}>
@@ -290,7 +249,6 @@ function IconeMaterial({ tipo }) {
       </svg>
     );
   }
-
   if (tipo === "mecanica") {
     return (
       <svg {...props}>
@@ -306,7 +264,6 @@ function IconeMaterial({ tipo }) {
       </svg>
     );
   }
-
   if (tipo === "dobradica") {
     return (
       <svg {...props}>
@@ -315,7 +272,6 @@ function IconeMaterial({ tipo }) {
       </svg>
     );
   }
-
   return (
     <svg {...props}>
       <path d="M4 5.5C7 4 10 4 12 6c2-2 5-2 8-.5V19c-3-1.5-6-1.5-8 .5-2-2-5-2-8-.5V5.5Z" />
@@ -323,7 +279,6 @@ function IconeMaterial({ tipo }) {
     </svg>
   );
 }
-
 function IconeDocumento() {
   return (
     <svg
@@ -342,7 +297,6 @@ function IconeDocumento() {
     </svg>
   );
 }
-
 function IconeDownload() {
   return (
     <svg
@@ -360,7 +314,6 @@ function IconeDownload() {
     </svg>
   );
 }
-
 function IconeVisualizar() {
   return (
     <svg
@@ -379,11 +332,9 @@ function IconeVisualizar() {
     </svg>
   );
 }
-
 // ==========================================
 // CARD DE MATERIAL
 // ==========================================
-
 function CardMaterial({
   material,
   definirErro,
@@ -391,25 +342,20 @@ function CardMaterial({
 }) {
   const [processando, setProcessando] =
     useState(false);
-
   async function handleDownload() {
     if (processando) return;
-
     setProcessando(true);
     definirErro("");
-
     try {
       await baixarPdf(material, definirErro);
     } finally {
       setProcessando(false);
     }
   }
-
   function handleVisualizar() {
     definirErro("");
     visualizarPdf(material, definirErro);
   }
-
   return (
     <article
       className={[
@@ -421,48 +367,36 @@ function CardMaterial({
         .filter(Boolean)
         .join(" ")}
     >
-      {/* ÍCONE E IDENTIFICAÇÃO PDF */}
-
+      
       <div className="tc-card-top">
         <div className="tc-material-icon">
           <IconeMaterial
             tipo={material.icone}
           />
         </div>
-
         <span className="tc-file-type">
           <IconeDocumento />
           PDF
         </span>
       </div>
-
-      {/* CATEGORIA */}
-
+      
       <span className="tc-material-category">
         {material.categoria}
       </span>
-
-      {/* TÍTULO */}
-
+      
       <h3>{material.titulo}</h3>
-
-      {/* DESCRIÇÃO */}
-
+      
       <p className="tc-material-description">
         {material.descricao}
       </p>
-
-      {/* METADADOS */}
-
+      
       <div className="tc-material-meta">
         <span>
           {material.paginas} páginas
         </span>
         <span>Material Synter</span>
       </div>
-
-      {/* AÇÕES */}
-
+      
       <div className="tc-material-actions">
         <button
           type="button"
@@ -472,7 +406,6 @@ function CardMaterial({
           <IconeVisualizar />
           Visualizar
         </button>
-
         <button
           type="button"
           className="tc-action tc-action-download"
@@ -480,7 +413,6 @@ function CardMaterial({
           disabled={processando}
         >
           <IconeDownload />
-
           {processando
             ? "Baixando..."
             : "Baixar PDF"}
@@ -489,89 +421,67 @@ function CardMaterial({
     </article>
   );
 }
-
 // ==========================================
 // PÁGINA PRINCIPAL
 // ==========================================
-
 export default function TreinamentoComercial() {
   const [profileOpen, setProfileOpen] =
     useState(false);
-
   const [erroDocumento, setErroDocumento] =
     useState("");
-
   const [pesquisa, setPesquisa] =
     useState("");
-
   const [categoria, setCategoria] =
     useState("todos");
-
   const [mostrarTodos, setMostrarTodos] =
     useState(false);
-
   // ========================================
   // FILTRAR MATERIAIS
   // ========================================
-
   const materiaisFiltrados = useMemo(() => {
     const termo = normalizarTexto(pesquisa);
-
     return materiais.filter((material) => {
       const correspondePesquisa =
         !termo ||
         normalizarTexto(
           `${material.titulo} ${material.descricao} ${material.categoria}`
         ).includes(termo);
-
       const correspondeCategoria =
         categoria === "todos" ||
         material.categoria === categoria;
-
       return (
         correspondePesquisa &&
         correspondeCategoria
       );
     });
   }, [pesquisa, categoria]);
-
   function alterarPesquisa(valor) {
     setPesquisa(valor);
     setMostrarTodos(false);
   }
-
   function alterarCategoria(valor) {
     setCategoria(valor);
     setMostrarTodos(false);
   }
-
   function limparFiltros() {
     setPesquisa("");
     setCategoria("todos");
     setMostrarTodos(false);
   }
-
   const quantidadeRestante = Math.max(
     0,
     materiaisFiltrados.length -
       LIMITE_MOBILE
   );
-
   // ========================================
   // INTERFACE
   // ========================================
-
   return (
     <div className="tc-page">
       <Header />
-
-      {/* =====================================
-          HERO
-      ===================================== */}
-
+      
       <section className="tc-hero">
         <div className="tc-container tc-hero-inner">
-
           <div className="tc-profile">
             <UserProfileButton
               onClick={() =>
@@ -579,18 +489,15 @@ export default function TreinamentoComercial() {
               }
             />
           </div>
-
           <div className="tc-eyebrow">
             <IconeCubo />
             <span>
               CAPACITAÇÃO E DESENVOLVIMENTO
             </span>
           </div>
-
           <h1>
             Treinamento Comercial
           </h1>
-
           <p>
             Consulte os materiais oficiais de
             capacitação da Synter e aprofunde seus
@@ -599,28 +506,37 @@ export default function TreinamentoComercial() {
           </p>
         </div>
       </section>
-
-      {/* =====================================
-          CONTEÚDO PRINCIPAL
-      ===================================== */}
-
+      
       <main className="tc-container tc-main">
+        <section className="tc-crm-section" style={{ marginBottom: 32 }}>
+          <div className="tc-section-heading">
+            <span className="tc-section-bar" />
+            <div><h2>FERRAMENTAS COMERCIAIS</h2><p>Gerencie suas atividades comerciais.</p></div>
+          </div>
+          <article className="tc-material-card" style={{ width: "100%", maxWidth: 380, boxSizing: "border-box" }}>
+            <div className="tc-card-top">
+              <div className="tc-material-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M5 7h2M11 7h2M17 7h2"/></svg></div>
+              <span className="tc-file-type">CRM</span>
+            </div>
+            <span className="tc-material-category">GESTÃO COMERCIAL</span>
+            <h3>CRM Comercial</h3>
+            <p className="tc-material-description">Organize suas oportunidades e acompanhe seus negócios.</p>
+            <div className="tc-material-actions"><Link to="/crm-comercial" className="tc-action tc-action-view" style={{ flex: 1, textDecoration: "none", textAlign: "center" }}>Acessar CRM <IconeVisualizar /></Link></div>
+          </article>
+        </section>
 
         <div className="tc-section-heading">
           <span className="tc-section-bar" />
-
           <div>
             <h2>
               MATERIAIS DE TREINAMENTO
             </h2>
-
             <p>
               Selecione um conteúdo para
               visualizar ou baixar o
               material completo.
             </p>
           </div>
-
           <span className="tc-total">
             {materiaisFiltrados.length}
             {materiaisFiltrados.length === 1
@@ -628,17 +544,12 @@ export default function TreinamentoComercial() {
               : " documentos"}
           </span>
         </div>
-
-        {/* =====================================
-            FILTROS
-        ===================================== */}
-
+        
         <div className="tc-filtros">
           <div className="tc-pesquisa">
             <label htmlFor="tc-pesquisar">
               Pesquisar treinamento
             </label>
-
             <input
               id="tc-pesquisar"
               type="search"
@@ -651,12 +562,10 @@ export default function TreinamentoComercial() {
               placeholder="Pesquisar material..."
             />
           </div>
-
           <div className="tc-categoria">
             <label htmlFor="tc-categoria">
               Categoria
             </label>
-
             <select
               id="tc-categoria"
               value={categoria}
@@ -676,7 +585,6 @@ export default function TreinamentoComercial() {
               ))}
             </select>
           </div>
-
           <button
             type="button"
             className="tc-limpar-filtros"
@@ -685,11 +593,7 @@ export default function TreinamentoComercial() {
             Limpar
           </button>
         </div>
-
-        {/* =====================================
-            MENSAGEM DE ERRO
-        ===================================== */}
-
+        
         {erroDocumento && (
           <div
             className="tc-erro-documento"
@@ -698,15 +602,10 @@ export default function TreinamentoComercial() {
             <strong>
               Não foi possível acessar o material.
             </strong>
-
             <p>{erroDocumento}</p>
           </div>
         )}
-
-        {/* =====================================
-            RESULTADOS
-        ===================================== */}
-
+        
         {materiaisFiltrados.length > 0 ? (
           <>
             <div
@@ -727,7 +626,6 @@ export default function TreinamentoComercial() {
                 )
               )}
             </div>
-
             {materiaisFiltrados.length >
               LIMITE_MOBILE && (
               <div className="tc-mobile-pagination">
@@ -753,12 +651,10 @@ export default function TreinamentoComercial() {
             <strong>
               Nenhum material encontrado
             </strong>
-
             <p>
               Tente pesquisar outro termo
               ou selecionar uma categoria diferente.
             </p>
-
             <button
               type="button"
               onClick={limparFiltros}
@@ -767,25 +663,17 @@ export default function TreinamentoComercial() {
             </button>
           </div>
         )}
-
-        {/* =====================================
-            ORIENTAÇÃO FINAL
-        ===================================== */}
-
+        
         <div className="tc-info">
           <IconeDocumento />
-
           <span>
             Clique em “Visualizar” para abrir
             o PDF em uma nova aba. Para salvar
             uma cópia, utilize “Baixar PDF”.
           </span>
         </div>
-
       </main>
-
       <Footer />
-
       {profileOpen && (
         <Profile
           onClose={() =>
