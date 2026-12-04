@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import UserProfileButton from "../components/UserProfileButton";
@@ -8,6 +9,8 @@ import Profile from "../components/Profile";
 import CRMProdutos, {
   calcularTotalProdutos,
 } from "../components/CRMProdutos";
+
+import CRMPagamentos from "../components/CRMPagamentos";
 
 import "../styles/CRMComercial.css";
 
@@ -112,9 +115,18 @@ export default function CRMComercial() {
   function open(n) {
     setDraft({
       ...n,
+
       produtos: Array.isArray(n.produtos)
         ? n.produtos.map((produto) => ({ ...produto }))
         : [],
+
+      pagamento: {
+        codigo: "",
+        descricao: "",
+        tipo: "",
+        observacao: "",
+        ...(n.pagamento || {}),
+      },
     });
 
     setTab("Gerais");
@@ -132,6 +144,13 @@ export default function CRMComercial() {
       produtos: [],
       notas: [],
       historico: [],
+
+      pagamento: {
+        codigo: "",
+        descricao: "",
+        tipo: "",
+        observacao: "",
+      },
     });
   }
 
@@ -146,13 +165,26 @@ export default function CRMComercial() {
     }));
   }
 
-  // INTEGRAÇÃO COM A TABELA DE PREÇOS
+  /* ==========================================
+     INTEGRAÇÃO COM A TABELA DE PREÇOS
+  ========================================== */
 
   function atualizarProdutos(produtos) {
     setDraft((d) => ({
       ...d,
       produtos,
       valor: calcularTotalProdutos(produtos),
+    }));
+  }
+
+  /* ==========================================
+     CONDIÇÕES DE PAGAMENTO
+  ========================================== */
+
+  function atualizarPagamento(pagamento) {
+    setDraft((d) => ({
+      ...d,
+      pagamento,
     }));
   }
 
@@ -201,7 +233,11 @@ export default function CRMComercial() {
 
     if (produtoInvalido) {
       setTab("Produtos");
-      alert("Confira as quantidades e valores dos produtos.");
+
+      alert(
+        "Confira as quantidades e valores dos produtos."
+      );
+
       return;
     }
 
@@ -209,25 +245,51 @@ export default function CRMComercial() {
       (n) => n.id === draft.id
     );
 
+    const historico = [
+      ...(draft.historico || []),
+      {
+        texto: previous
+          ? `Negócio atualizado: ${
+              columns.find(
+                (c) => c[0] === draft.status
+              )?.[1]
+            }`
+          : "Negócio criado",
+
+        data: new Date().toISOString(),
+      },
+    ];
+
+    /* REGISTRA ALTERAÇÕES NO PAGAMENTO */
+
+    const codigoAnterior =
+      previous?.pagamento?.codigo || "";
+
+    const codigoAtual =
+      draft.pagamento?.codigo || "";
+
+    if (codigoAnterior !== codigoAtual) {
+      historico.push({
+        texto: codigoAtual
+          ? `Condição de pagamento definida: ${
+              draft.pagamento.codigo
+            } - ${draft.pagamento.descricao}`
+          : "Condição de pagamento removida",
+
+        data: new Date().toISOString(),
+      });
+    }
+
     const saved = {
       ...draft,
+
       titulo: draft.titulo.trim(),
+
       valor: produtos.length
         ? calcularTotalProdutos(produtos)
         : draft.valor,
-      historico: [
-        ...(draft.historico || []),
-        {
-          texto: previous
-            ? `Negócio atualizado: ${
-                columns.find(
-                  (c) => c[0] === draft.status
-                )?.[1]
-              }`
-            : "Negócio criado",
-          data: new Date().toISOString(),
-        },
-      ],
+
+      historico,
     };
 
     const nextItems = previous
@@ -257,6 +319,7 @@ export default function CRMComercial() {
 
     setDraft((d) => ({
       ...d,
+
       notas: [
         ...(d.notas || []),
         {
@@ -274,8 +337,10 @@ export default function CRMComercial() {
 
     setDraft((d) => ({
       ...d,
+
       registros: {
         ...d.registros,
+
         [tab]: [
           ...(d.registros?.[tab] || []),
           entry.trim(),
@@ -289,8 +354,10 @@ export default function CRMComercial() {
   function removerRegistro(aba, indice) {
     setDraft((d) => ({
       ...d,
+
       registros: {
         ...d.registros,
+
         [aba]: (d.registros?.[aba] || []).filter(
           (_, i) => i !== indice
         ),
@@ -305,7 +372,10 @@ export default function CRMComercial() {
 
     for (const f of files) {
       if (f.size > 1024 * 1024) {
-        alert("Limite de 1 MB por arquivo nesta versão local.");
+        alert(
+          "Limite de 1 MB por arquivo nesta versão local."
+        );
+
         continue;
       }
 
@@ -334,6 +404,7 @@ export default function CRMComercial() {
       d && d.id === negocioId
         ? {
             ...d,
+
             arquivos: [
               ...(d.arquivos || []),
               ...result,
@@ -368,12 +439,15 @@ export default function CRMComercial() {
       {/* HERO */}
 
       <section className="crm-hero">
+
         <div className="crm-container crm-hero-inner">
 
           <div className="crm-profile">
+
             <UserProfileButton
               onClick={() => setProfileOpen(true)}
             />
+
           </div>
 
           <div className="crm-eyebrow">
@@ -405,6 +479,7 @@ export default function CRMComercial() {
           </p>
 
         </div>
+
       </section>
 
       {/* CONTEÚDO PRINCIPAL */}
@@ -415,6 +490,7 @@ export default function CRMComercial() {
           className="crm-tabs"
           aria-label="Áreas do CRM"
         >
+
           <button
             aria-pressed={view === "funil"}
             onClick={() => changeView("funil")}
@@ -435,11 +511,13 @@ export default function CRMComercial() {
           >
             Negócios perdidos
           </button>
+
         </nav>
 
         <div className="crm-section-heading">
 
           <div className="crm-heading-text">
+
             <h2>
               {view === "perdidos"
                 ? "NEGÓCIOS PERDIDOS"
@@ -455,6 +533,7 @@ export default function CRMComercial() {
                 ? "Consulte os negócios concluídos."
                 : "Gerencie suas oportunidades comerciais."}
             </p>
+
           </div>
 
           {view === "funil" && (
@@ -480,27 +559,37 @@ export default function CRMComercial() {
         {/* FILTRO */}
 
         <div className="crm-toolbar">
+
           <label className="crm-search">
+
             Filtro
+
             <input
               type="search"
               placeholder="Pesquisar negócio..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) =>
+                setSearch(e.target.value)
+              }
             />
+
           </label>
+
         </div>
 
         {/* RESUMO */}
 
         <div className="crm-summary">
-          Total de negócios: <strong>{visible.length}</strong>
+
+          Total de negócios:{" "}
+          <strong>{visible.length}</strong>
 
           {visible.length !== items.length && (
             <span> de {items.length} cadastrados</span>
           )}
 
           <span> • {moeda(totalNegocios)}</span>
+
         </div>
 
         {/* FUNIL */}
@@ -510,6 +599,7 @@ export default function CRMComercial() {
             target ? "crm-single" : ""
           }`}
         >
+
           {columns
             .filter(([id]) => !target || id === target)
             .map(([status, label]) => {
@@ -565,12 +655,17 @@ export default function CRMComercial() {
                   </div>
 
                   <p className="crm-count">
+
                     {negocios.length}{" "}
+
                     {negocios.length === 1
                       ? "negócio"
                       : "negócios"}
+
                     {" • "}
+
                     {moeda(totalColuna)}
+
                   </p>
 
                   {view === "funil" && (
@@ -589,6 +684,7 @@ export default function CRMComercial() {
                   )}
 
                   {negocios.map((n) => (
+
                     <article
                       className="crm-card"
                       key={n.id}
@@ -619,6 +715,18 @@ export default function CRMComercial() {
                         <small>
                           {n.produtos.length} itens cadastrados
                         </small>
+                      )}
+
+                      {/* CONDIÇÃO NO CARD */}
+
+                      {!!n.pagamento?.codigo && (
+                        <p>
+                          <small>
+                            Pagamento: {n.pagamento.codigo}
+                            {" - "}
+                            {n.pagamento.descricao}
+                          </small>
+                        </p>
                       )}
 
                       <div className="crm-actions">
@@ -652,32 +760,38 @@ export default function CRMComercial() {
                           move(n.id, e.target.value)
                         }
                       >
+
                         {columns.map(([id, name]) => (
                           <option key={id} value={id}>
                             {name}
                           </option>
                         ))}
+
                       </select>
 
                     </article>
+
                   ))}
 
                 </section>
               );
             })}
+
         </div>
 
       </main>
 
       <Footer />
 
-      {/* PAINEL LATERAL DO NEGÓCIO */}
+      {/* PAINEL LATERAL */}
 
       {draft && (
+
         <div
           className="crm-overlay"
           onClick={() => setDraft(null)}
         >
+
           <form
             className="crm-drawer"
             role="dialog"
@@ -715,7 +829,9 @@ export default function CRMComercial() {
             {/* ETAPAS */}
 
             <div className="crm-stages">
+
               {columns.map(([id, label]) => (
+
                 <button
                   type="button"
                   key={id}
@@ -725,13 +841,17 @@ export default function CRMComercial() {
                 >
                   {label}
                 </button>
+
               ))}
+
             </div>
 
             {/* ABAS */}
 
             <nav className="crm-detail-tabs">
+
               {tabs.map((t) => (
+
                 <button
                   type="button"
                   key={t}
@@ -743,7 +863,9 @@ export default function CRMComercial() {
                 >
                   {t}
                 </button>
+
               ))}
+
             </nav>
 
             <div className="crm-drawer-body">
@@ -753,10 +875,13 @@ export default function CRMComercial() {
                 {/* ABA GERAIS */}
 
                 {tab === "Gerais" ? (
+
                   <>
+
                     <h3>SOBRE O NEGÓCIO</h3>
 
                     <label>
+
                       Valor (BRL)
 
                       <input
@@ -780,6 +905,7 @@ export default function CRMComercial() {
                     </label>
 
                     <label>
+
                       Criado
 
                       <span>
@@ -789,13 +915,31 @@ export default function CRMComercial() {
                             ).toLocaleString("pt-BR")
                           : "Não registrado"}
                       </span>
+
+                    </label>
+
+                    {/* RESUMO DO PAGAMENTO */}
+
+                    <label>
+
+                      Condição de pagamento
+
+                      <span>
+                        {draft.pagamento?.codigo
+                          ? `${draft.pagamento.codigo} - ${draft.pagamento.descricao}`
+                          : "Não definida"}
+                      </span>
+
                     </label>
 
                     {fields.map(([key, label, type]) => (
+
                       <label key={key}>
+
                         {label}
 
                         {type === "textarea" ? (
+
                           <textarea
                             rows={4}
                             value={draft[key] || ""}
@@ -803,7 +947,9 @@ export default function CRMComercial() {
                               change(key, e.target.value)
                             }
                           />
+
                         ) : (
+
                           <input
                             type={type || "text"}
                             min={
@@ -821,31 +967,40 @@ export default function CRMComercial() {
                               change(key, e.target.value)
                             }
                           />
+
                         )}
+
                       </label>
+
                     ))}
+
                   </>
 
                 ) : tab === "Produtos" ? (
 
-                  /* NOVA ABA DE PRODUTOS */
+                  /* ABA PRODUTOS */
 
                   <>
+
                     <CRMProdutos
                       produtos={draft.produtos || []}
                       onChange={atualizarProdutos}
                     />
 
                     {!!draft.registros?.Produtos?.length && (
+
                       <>
+
                         <h3>REGISTROS ANTERIORES</h3>
 
                         {draft.registros.Produtos.map(
                           (registro, indice) => (
+
                             <div
                               className="crm-record"
                               key={indice}
                             >
+
                               {registro}
 
                               <button
@@ -859,11 +1014,67 @@ export default function CRMComercial() {
                               >
                                 Excluir
                               </button>
+
                             </div>
+
                           )
                         )}
+
                       </>
+
                     )}
+
+                  </>
+
+                ) : tab === "Pagamentos" ? (
+
+                  /* NOVA ABA PAGAMENTOS */
+
+                  <>
+
+                    <CRMPagamentos
+                      pagamento={draft.pagamento}
+                      valorNegocio={draft.valor}
+                      onChange={atualizarPagamento}
+                    />
+
+                    {!!draft.registros?.Pagamentos?.length && (
+
+                      <>
+
+                        <h3>REGISTROS ANTERIORES</h3>
+
+                        {draft.registros.Pagamentos.map(
+                          (registro, indice) => (
+
+                            <div
+                              className="crm-record"
+                              key={indice}
+                            >
+
+                              {registro}
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  removerRegistro(
+                                    "Pagamentos",
+                                    indice
+                                  )
+                                }
+                              >
+                                Excluir
+                              </button>
+
+                            </div>
+
+                          )
+                        )}
+
+                      </>
+
+                    )}
+
                   </>
 
                 ) : tab === "Documentos" ? (
@@ -875,6 +1086,7 @@ export default function CRMComercial() {
                   /* DEMAIS ABAS */
 
                   <>
+
                     <h3>{tab.toUpperCase()}</h3>
 
                     <input
@@ -894,10 +1106,12 @@ export default function CRMComercial() {
 
                     {(draft.registros?.[tab] || []).map(
                       (v, i) => (
+
                         <div
                           className="crm-record"
                           key={i}
                         >
+
                           {v}
 
                           <button
@@ -910,19 +1124,24 @@ export default function CRMComercial() {
                           </button>
 
                         </div>
+
                       )
                     )}
+
                   </>
+
                 )}
 
-                {/* ARQUIVOS */}
+                {/* ARQUIVOS SOMENTE EM DOCUMENTOS */}
 
-                {(tab === "Gerais" ||
-                  tab === "Documentos") && (
+                {tab === "Documentos" && (
+
                   <>
+
                     <h3>ARQUIVOS</h3>
 
                     <label>
+
                       Adicionar arquivo
 
                       <input
@@ -930,13 +1149,16 @@ export default function CRMComercial() {
                         multiple
                         onChange={attach}
                       />
+
                     </label>
 
                     {(draft.arquivos || []).map((f, i) => (
+
                       <div
                         className="crm-record"
                         key={i}
                       >
+
                         <a
                           href={f.data}
                           download={f.nome}
@@ -957,9 +1179,13 @@ export default function CRMComercial() {
                         >
                           Excluir
                         </button>
+
                       </div>
+
                     ))}
+
                   </>
+
                 )}
 
               </section>
@@ -987,16 +1213,20 @@ export default function CRMComercial() {
                 </button>
 
                 {(draft.notas || []).map((n, i) => (
+
                   <div
                     className="crm-record"
                     key={i}
                   >
+
                     {n.texto}
 
                     <small>
                       {new Date(n.data).toLocaleString("pt-BR")}
                     </small>
+
                   </div>
+
                 ))}
 
                 <h3>HISTÓRICO</h3>
@@ -1008,10 +1238,12 @@ export default function CRMComercial() {
                 {[...(draft.historico || [])]
                   .reverse()
                   .map((n, i) => (
+
                     <div
                       className="crm-record"
                       key={i}
                     >
+
                       {n.texto}
 
                       <small>
@@ -1019,7 +1251,9 @@ export default function CRMComercial() {
                           n.data
                         ).toLocaleString("pt-BR")}
                       </small>
+
                     </div>
+
                   ))}
 
               </aside>
@@ -1047,13 +1281,17 @@ export default function CRMComercial() {
             </footer>
 
           </form>
+
         </div>
+
       )}
 
       {profileOpen && (
+
         <Profile
           onClose={() => setProfileOpen(false)}
         />
+
       )}
 
     </div>

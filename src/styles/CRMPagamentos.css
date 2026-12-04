@@ -1,0 +1,363 @@
+
+/* ==========================================
+   UNIVERSIDADE SYNTER — CRM PAGAMENTOS
+========================================== */
+
+.crmpg-container {
+  width: 100%;
+  min-width: 0;
+  color: #ededed;
+  font-family: inherit;
+}
+
+.crmpg-container * {
+  box-sizing: border-box;
+}
+
+/* CABEÇALHO */
+
+.crmpg-heading {
+  margin-bottom: 24px;
+}
+
+.synter-crm .crmpg-heading h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.crmpg-heading p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #999;
+}
+
+/* VALOR DO NEGÓCIO */
+
+.crmpg-valor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 22px;
+  margin-bottom: 25px;
+  background: linear-gradient(
+    145deg,
+    #202020,
+    #171717
+  );
+  border: 1px solid #363636;
+  border-radius: 10px;
+}
+
+.crmpg-valor span {
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.crmpg-valor strong {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* CAMPOS */
+
+.crmpg-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.synter-crm .crmpg-container label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  grid-template-columns: none;
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  color: #bcbcbc;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.synter-crm .crmpg-container input,
+.synter-crm .crmpg-container select,
+.synter-crm .crmpg-container textarea {
+  display: block;
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 46px;
+  padding: 13px 14px;
+  margin: 0;
+  border: 1px solid #383838;
+  border-radius: 7px;
+  background: #1c1c1c;
+  color: #f2f2f2;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+  color-scheme: dark;
+  transition: border-color 0.2s;
+}
+
+.synter-crm .crmpg-container input:focus,
+.synter-crm .crmpg-container select:focus,
+.synter-crm .crmpg-container textarea:focus {
+  border-color: #999;
+}
+
+.synter-crm .crmpg-container input::placeholder,
+.synter-crm .crmpg-container textarea::placeholder {
+  color: #777;
+}
+
+.synter-crm .crmpg-container select {
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.synter-crm .crmpg-container textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* PESQUISA */
+
+.crmpg-search {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.crmpg-search svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: #888;
+  pointer-events: none;
+}
+
+.synter-crm .crmpg-container .crmpg-search input {
+  padding-left: 42px;
+}
+
+.crmpg-resultados {
+  color: #858585;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* CONDIÇÃO SELECIONADA */
+
+.crmpg-selecionado {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  margin-bottom: 25px;
+  border: 1px solid #363636;
+  border-radius: 10px;
+  background: #191919;
+}
+
+.crmpg-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #303030;
+}
+
+.crmpg-card-heading h4 {
+  flex: 1;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ddd;
+}
+
+.crmpg-indicador {
+  display: block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #a3e4cf;
+}
+
+.synter-crm .crmpg-container .crmpg-remover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 1px solid #493333;
+  border-radius: 6px;
+  background: transparent;
+  color: #ef9292;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.synter-crm .crmpg-container .crmpg-remover:hover {
+  background: #442525;
+}
+
+/* INFORMAÇÕES */
+
+.crmpg-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.crmpg-info {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  border: 1px solid #303030;
+  border-radius: 7px;
+  background: #202020;
+}
+
+.crmpg-info span {
+  font-size: 11px;
+  color: #aaa;
+}
+
+.crmpg-info strong {
+  font-size: 25px;
+  font-weight: 600;
+  color: #f4f4f4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.crmpg-descricao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+}
+
+.crmpg-descricao span {
+  color: #aaa;
+  font-size: 11px;
+}
+
+.crmpg-descricao strong {
+  color: #a3e4cf;
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ESTADO VAZIO */
+
+.crmpg-vazio {
+  width: 100%;
+  padding: 25px 15px;
+  margin-bottom: 24px;
+  border: 1px dashed #383838;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+}
+
+/* BASE OFICIAL */
+
+.crmpg-base {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: #171717;
+}
+
+.crmpg-base svg {
+  color: #999;
+  flex-shrink: 0;
+}
+
+.crmpg-base > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.crmpg-base strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ccc;
+}
+
+.crmpg-base span {
+  font-size: 11px;
+  color: #888;
+}
+
+.crmpg-aviso {
+  margin: 14px 0 0;
+  font-size: 11px;
+  color: #888;
+  line-height: 1.6;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 750px) {
+  .crmpg-valor {
+    padding: 18px;
+  }
+
+  .crmpg-valor strong {
+    font-size: 26px;
+  }
+
+  .crmpg-selecionado {
+    padding: 15px;
+  }
+
+  .crmpg-info {
+    padding: 12px;
+  }
+
+  .crmpg-info strong {
+    font-size: 21px;
+  }
+
+  .crmpg-descricao strong {
+    font-size: 15px;
+  }
+
+  .synter-crm .crmpg-container input,
+  .synter-crm .crmpg-container select,
+  .synter-crm .crmpg-container textarea {
+    font-size: 16px;
+  }
+}
