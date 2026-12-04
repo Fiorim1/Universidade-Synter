@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import {
   CONDICOES_PAGAMENTO_SYNTER,
   textoCondicaoPagamento,
-} from "../data/condicoesPagamentoData.js";
+} from "../data/condicoesPagamentoSynter.js";
 
 import "../styles/CRMPagamentos.css";
 
