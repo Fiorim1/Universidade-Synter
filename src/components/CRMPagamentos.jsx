@@ -1,6 +1,4 @@
 
-import { useMemo, useState } from "react";
-
 import {
   CONDICOES_PAGAMENTO_SYNTER,
   textoCondicaoPagamento,
@@ -8,13 +6,9 @@ import {
 
 import "../styles/CRMPagamentos.css";
 
-function normalizar(valor = "") {
-  return String(valor ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
+// ========================================
+// FORMATAÇÃO MONETÁRIA
+// ========================================
 
 function moeda(valor) {
   return Number(valor || 0).toLocaleString("pt-BR", {
@@ -23,30 +17,28 @@ function moeda(valor) {
   });
 }
 
+// ========================================
+// COMPONENTE PRINCIPAL
+// ========================================
+
 export default function CRMPagamentos({
   pagamento,
   valorNegocio = 0,
   onChange,
 }) {
-  const [pesquisa, setPesquisa] = useState("");
-
   const dados = pagamento || {};
 
-  const condicoes = useMemo(() => {
-    const busca = normalizar(pesquisa);
-
-    return CONDICOES_PAGAMENTO_SYNTER.filter(
-      ([codigo, descricao]) =>
-        codigo === dados.codigo ||
-        normalizar(`${codigo} ${descricao}`).includes(busca)
-    );
-  }, [pesquisa, dados.codigo]);
+  const condicoes = CONDICOES_PAGAMENTO_SYNTER;
 
   const condicaoAntiga =
     dados.codigo &&
     !CONDICOES_PAGAMENTO_SYNTER.some(
       ([codigo]) => codigo === dados.codigo
     );
+
+  // ========================================
+  // SELECIONAR CONDIÇÃO DE PAGAMENTO
+  // ========================================
 
   function selecionarCondicao(codigo) {
     const condicao = CONDICOES_PAGAMENTO_SYNTER.find(
@@ -74,6 +66,10 @@ export default function CRMPagamentos({
     });
   }
 
+  // ========================================
+  // INTERFACE
+  // ========================================
+
   return (
     <div className="crmpg-container">
 
@@ -96,41 +92,9 @@ export default function CRMPagamentos({
         <strong>{moeda(valorNegocio)}</strong>
       </div>
 
-      {/* PESQUISA */}
+      {/* SELETOR DE CONDIÇÃO DE PAGAMENTO */}
 
       <div className="crmpg-fields">
-
-        <label>
-          Pesquisar condição de pagamento
-
-          <div className="crmpg-search">
-
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m16 16 5 5" />
-            </svg>
-
-            <input
-              type="search"
-              placeholder="Pesquisar código ou descrição..."
-              value={pesquisa}
-              onChange={(e) =>
-                setPesquisa(e.target.value)
-              }
-            />
-
-          </div>
-        </label>
-
-        {/* SELETOR */}
 
         <label>
           Condição de pagamento
