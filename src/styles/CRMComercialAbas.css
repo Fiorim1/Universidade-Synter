@@ -1,0 +1,13 @@
+/* CRM — abas com largura total */
+.crm-drawer-body.crm-drawer-body-full {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.crm-drawer-body-full .crm-detail-fields {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border-right: none;
+  padding-right: 0;
+}
