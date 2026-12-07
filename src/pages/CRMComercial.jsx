@@ -6,6 +6,7 @@ import Profile from "../components/Profile";
 import CRMProdutos, {
   calcularTotalProdutos,
 } from "../components/CRMProdutos";
+import CRMTarefas from "../components/CRMTarefas";
 import CRMPagamentos from "../components/CRMPagamentos";
 import "../styles/CRMComercial.css";
 import "../styles/CRMComercialAbas.css";
@@ -828,6 +829,12 @@ export default function CRMComercial() {
                       </>
                     )}
                   </>
+                ) : tab === "Tarefas" ? (
+                  <CRMTarefas
+                    tarefas={draft.tarefas}
+                    anteriores={draft.registros?.Tarefas}
+                    onChange={(tarefas) => change("tarefas", tarefas)}
+                  />
                 ) : tab === "Documentos" ? (
                   <h3>DOCUMENTOS</h3>
                 ) : (
