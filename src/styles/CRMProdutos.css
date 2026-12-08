@@ -477,3 +477,381 @@
     padding: 12px;
   }
 }
+
+/* ==========================================
+   UNIVERSIDADE SYNTER
+   CRM PRODUTOS — CATÁLOGO MOBILE
+   PADRÃO MANUAIS TÉCNICOS
+========================================== */
+
+.crmp-tabs {
+  display: none;
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 750px) {
+
+  .synter-crm .crmp-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* CABEÇALHO */
+
+  .crmp-heading {
+    margin-bottom: 14px;
+  }
+
+  .crmp-heading h3 {
+    padding-left: 10px;
+    border-left: 2px solid #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    margin-bottom: 6px;
+  }
+
+  .crmp-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #aaa;
+  }
+
+  /* FILTROS */
+
+  .crmp-filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 9px;
+    margin-bottom: 18px;
+  }
+
+  /* PESQUISA */
+
+  .synter-crm .crmp-container .crmp-pesquisa {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 13px;
+    background: #101010;
+    border: 1px solid #383838;
+    border-radius: 7px;
+    font-size: 16px;
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .crmp-pesquisa::placeholder {
+    color: #898991;
+    opacity: 1;
+  }
+
+  /* CATEGORIAS */
+
+  .synter-crm .crmp-container .crmp-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .synter-crm .crmp-container .crmp-tabs button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 8px 2px;
+    margin: 0;
+    border: 1px solid #383838;
+    border-radius: 7px;
+    background: #18181a;
+    color: #ededed;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: none;
+  }
+
+  .synter-crm .crmp-container
+  .crmp-tabs button[aria-pressed="true"] {
+    background: #fff;
+    border-color: #fff;
+    color: #111;
+  }
+
+  /* SELECTS */
+
+  .synter-crm .crmp-container .crmp-filtros label {
+    gap: 6px;
+    font-size: 11px;
+    color: #aaa;
+  }
+
+  .synter-crm .crmp-container .crmp-filtros select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    height: 40px;
+    padding: 8px 10px;
+    background: #18181a;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+  }
+
+  /* CONTADOR DE RESULTADOS */
+
+  .crmp-resultados-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .crmp-resultados-titulo small {
+    color: #aaa;
+    font-size: 11px;
+  }
+
+  .synter-crm .crmp-container .crmp-limpar {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    color: #eee;
+    font-size: 11px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  /* REMOVE A ROLAGEM INTERNA */
+
+  .synter-crm .crmp-container .crmp-resultados {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  /* CARDS INDIVIDUAIS */
+
+  .synter-crm .crmp-container .crmp-resultado {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 78px;
+    padding: 10px;
+    margin: 0;
+    background: #171719;
+    border: 1px solid #38383b;
+    border-radius: 11px;
+    box-shadow: none;
+  }
+
+  .synter-crm .crmp-container .crmp-resultado:last-child {
+    border-bottom: 1px solid #38383b;
+  }
+
+  .synter-crm .crmp-container .crmp-resultado:hover {
+    background: #1d1d1f;
+    border-color: #555;
+  }
+
+  /* IMAGEM DO CATÁLOGO */
+
+  .crmp-resultado .crmp-imagem,
+  .crmp-resultado .crmp-sem-imagem {
+    width: 44px;
+    height: 48px;
+    min-width: 44px;
+    flex-basis: 44px;
+    padding: 5px;
+    margin: 0;
+    object-fit: contain;
+    border: 1px solid #383838;
+    border-radius: 8px;
+  }
+
+  /* INFORMAÇÕES */
+
+  .crmp-resultado .crmp-produto-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .crmp-resultado .crmp-produto-info strong {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .crmp-resultado .crmp-produto-info span {
+    color: #c4c4c4;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .crmp-resultado .crmp-produto-info small {
+    color: #999;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .crmp-resultado .crmp-produto-info b {
+    margin-top: 2px;
+    color: #a3e4cf;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* BOTÃO ADICIONAR */
+
+  .synter-crm .crmp-container .crmp-adicionar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+    margin: 0;
+    background: #fff;
+    color: #111;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .synter-crm .crmp-container .crmp-adicionar:active {
+    background: #ccc;
+    border-color: #ccc;
+    transform: scale(0.95);
+  }
+
+  /* VER MAIS PRODUTOS */
+
+  .synter-crm .crmp-container .crmp-ver-mais {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    padding: 12px;
+    margin-top: 12px;
+    background: #1d1d20;
+    border: 1px solid #414145;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .synter-crm .crmp-container .crmp-ver-mais:hover {
+    background: #29292c;
+    border-color: #666;
+  }
+
+  /* SEPARAÇÃO DO CATÁLOGO */
+
+  .crmp-catalogo {
+    margin-bottom: 24px;
+  }
+
+  .crmp-selecionados {
+    padding-top: 18px;
+    border-top: 1px solid #303030;
+  }
+
+  /* PRODUTOS DO NEGÓCIO */
+
+  .crmp-item {
+    border-radius: 11px;
+    background: #171719;
+    border-color: #38383b;
+  }
+
+  .crmp-total {
+    padding: 18px;
+    border-radius: 11px;
+    background: #171719;
+  }
+
+  /* NENHUM RESULTADO */
+
+  .crmp-vazio {
+    padding: 22px 12px;
+    background: #111;
+    border: 1px dashed #383838;
+    border-radius: 9px;
+    font-size: 12px;
+  }
+
+}
+
+/* ==========================================
+   CELULARES MENORES
+========================================== */
+
+@media (max-width: 380px) {
+
+  .synter-crm .crmp-container .crmp-resultado {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .crmp-resultado .crmp-imagem,
+  .crmp-resultado .crmp-sem-imagem {
+    width: 40px;
+    min-width: 40px;
+    height: 44px;
+  }
+
+  .synter-crm .crmp-container .crmp-tabs button {
+    font-size: 9px;
+  }
+
+  .synter-crm .crmp-container .crmp-adicionar {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+
+}

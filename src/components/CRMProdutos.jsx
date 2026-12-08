@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import tabelaPrecosData from "../data/tabelaPrecosData";
 import synterImagensMap from "../data/synterImagensMap.json";
 import "../styles/CRMProdutos.css";
@@ -174,6 +174,28 @@ function montarCatalogo() {
 }
 
 const catalogo = montarCatalogo();
+const grupos = [
+  { id: "todos", nome: "Todos" },
+  { id: "digitais", nome: "Digitais" },
+  { id: "mecanicos", nome: "Mecânicos" },
+  { id: "ferragens", nome: "Ferragens" },
+];
+function grupoProduto(id) {
+  if (id === "digitais") return "digitais";
+  if (/fechadura|macaneta/.test(id)) return "mecanicos";
+  return "ferragens";
+}
+function useMobile() {
+  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 750px)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 750px)");
+    const atualizar = () => setMobile(mq.matches);
+    atualizar();
+    mq.addEventListener("change", atualizar);
+    return () => mq.removeEventListener("change", atualizar);
+  }, []);
+  return mobile;
+}
 
 export function calcularSubtotal(produto) {
   const quantidade = Math.max(
@@ -230,7 +252,18 @@ export default function CRMProdutos({
   const [pesquisa, setPesquisa] = useState("");
   const [categoria, setCategoria] = useState("todos");
   const [tipoPreco, setTipoPreco] = useState("todos");
+  const mobile = useMobile();
+  const [grupo, setGrupo] = useState("todos");
+  const [mostrarTodos, setMostrarTodos] = useState(false);
   const [limite, setLimite] = useState(20);
+  const categoriasDisponiveis = tabelaPrecosData.categorias.filter(item =>
+    !mobile || grupo === "todos" || grupoProduto(item.id) === grupo
+  );
+  function limparFiltros() {
+    setPesquisa(""); setCategoria("todos"); setGrupo("todos");
+    setTipoPreco("todos"); setLimite(20); setMostrarTodos(false);
+  }
+  useEffect(() => { setCategoria("todos"); setMostrarTodos(false); }, [mobile]);
 
   const resultados = useMemo(() => {
     const busca = normalizar(pesquisa);
@@ -246,6 +279,7 @@ export default function CRMProdutos({
       );
 
       return (
+        (!mobile || grupo === "todos" || grupoProduto(produto.categoriaId) === grupo) &&
         (categoria === "todos" ||
           produto.categoriaId === categoria) &&
         (
@@ -256,7 +290,7 @@ export default function CRMProdutos({
         texto.includes(busca)
       );
     });
-  }, [pesquisa, categoria, tipoPreco]);
+  }, [pesquisa, categoria, tipoPreco, grupo, mobile]);
 
   function adicionar(produto) {
     const existente = produtos.find(
@@ -340,21 +374,27 @@ export default function CRMProdutos({
       </div>
 
       <div className="crmp-filtros">
+        {mobile && <div className="crmp-tabs" role="group" aria-label="Categoria do produto">
+          {grupos.map(item => <button key={item.id} type="button" aria-pressed={grupo === item.id} onClick={() => { setGrupo(item.id); setCategoria("todos"); setMostrarTodos(false); }}>
+            {item.nome}
+          </button>)}
+        </div>}
 
         <label>
-          Categoria
+          {mobile ? "Categoria / Linha" : "Categoria"}
           <select
             value={categoria}
             onChange={(e) => {
               setCategoria(e.target.value);
               setLimite(20);
+              setMostrarTodos(false);
             }}
           >
             <option value="todos">
               Todas as categorias
             </option>
 
-            {tabelaPrecosData.categorias.map((item) => (
+            {categoriasDisponiveis.map((item) => (
               <option key={item.id} value={item.id}>
                 {item.titulo}
               </option>
@@ -363,12 +403,13 @@ export default function CRMProdutos({
         </label>
 
         <label>
-          Tipo de preço — digitais
+          {mobile ? "Tabela de preços" : "Tipo de preço — digitais"}
           <select
             value={tipoPreco}
             onChange={(e) => {
               setTipoPreco(e.target.value);
               setLimite(20);
+              setMostrarTodos(false);
             }}
           >
             <option value="todos">Todos os preços</option>
@@ -385,6 +426,8 @@ export default function CRMProdutos({
         </label>
 
         <input
+          className="crmp-pesquisa"
+          aria-label="Pesquisar produto ou referência"
           type="search"
           placeholder="Pesquisar produto ou referência..."
           value={pesquisa}
@@ -399,8 +442,7 @@ export default function CRMProdutos({
       <div className="crmp-catalogo">
 
         <div className="crmp-resultados-titulo">
-          <span>CATÁLOGO SYNTER</span>
-          <small>{resultados.length} opções</small>
+          {mobile ? <><small aria-live="polite">{resultados.length} opções encontradas</small><button type="button" className="crmp-limpar" onClick={limparFiltros}>Limpar filtros</button></> : <><span>CATÁLOGO SYNTER</span><small>{resultados.length} opções</small></>}
         </div>
 
         {resultados.length === 0 && (
@@ -410,7 +452,7 @@ export default function CRMProdutos({
         )}
 
         <div className="crmp-resultados">
-          {resultados.slice(0, limite).map((produto) => (
+          {resultados.slice(0, mobile ? (mostrarTodos ? resultados.length : 3) : limite).map((produto) => (
             <div
               className="crmp-resultado"
               key={produto.id}
@@ -442,13 +484,13 @@ export default function CRMProdutos({
           ))}
         </div>
 
-        {resultados.length > limite && (
+        {resultados.length > (mobile ? 3 : limite) && (
           <button
             type="button"
             className="crmp-ver-mais"
-            onClick={() => setLimite((atual) => atual + 20)}
+            onClick={() => mobile ? setMostrarTodos(atual => !atual) : setLimite(atual => atual + 20)}
           >
-            Mostrar mais produtos
+            {mobile ? (mostrarTodos ? "Mostrar apenas 3" : `Ver mais ${resultados.length - 3} produtos`) : "Mostrar mais produtos"}
           </button>
         )}
 
