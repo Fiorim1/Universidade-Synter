@@ -11,6 +11,18 @@ import CRMPagamentos from "../components/CRMPagamentos";
 import "../styles/CRMComercial.css";
 import "../styles/CRMComercialAbas.css";
 const KEY = "synter-crm-comercial-v1";
+const SEQUENCE_KEY = `${KEY}-sequence`;
+
+function proximoCodigo(items) {
+  const ultimo = items.reduce((max, item) => {
+    const match = /^SYN-CRM-(\d+)$/.exec(item.codigoComercial || "");
+    return match ? Math.max(max, Number(match[1])) : max;
+  }, 0);
+  const contador = Number(localStorage.getItem(SEQUENCE_KEY)) || 0;
+  const next = Math.max(ultimo, contador) + 1;
+  localStorage.setItem(SEQUENCE_KEY, String(next));
+  return `SYN-CRM-${String(next).padStart(7, "0")}`;
+}
 const fields = [
   ["responsavel", "Atribuído a"],
   ["tags", "Tags"],
@@ -48,7 +60,11 @@ export default function CRMComercial() {
       const data = JSON.parse(
         localStorage.getItem(KEY) || "[]"
       );
-      return Array.isArray(data) ? data : [];
+      if (!Array.isArray(data)) return [];
+      return data.map((item) => item.codigoComercial ? item : {
+        ...item,
+        codigoComercial: proximoCodigo(data),
+      });
     } catch {
       return [];
     }
@@ -110,7 +126,15 @@ export default function CRMComercial() {
     setNote("");
   }
   function add(status) {
+    let codigoComercial;
+    try {
+      codigoComercial = proximoCodigo(items);
+    } catch {
+      setError("Não foi possível gerar o código do negócio.");
+      return;
+    }
     open({
+      codigoComercial,
       id: crypto.randomUUID(),
       titulo: "",
       status,
@@ -627,7 +651,7 @@ export default function CRMComercial() {
                 autoFocus
                 required
               />
-              <small>ID {draft.id}</small>
+              <small>{draft.codigoComercial}</small>
               <button
                 type="button"
                 onClick={() => setDraft(null)}
