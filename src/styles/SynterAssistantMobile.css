@@ -517,3 +517,11 @@
     transition: none !important;
   }
 }
+
+/* ==========================================
+   CRM — OCULTAR ASSISTENTE DURANTE CADASTRO
+========================================== */
+
+body:has(.crm-overlay) .synter-assistant {
+    display: none !important;
+}

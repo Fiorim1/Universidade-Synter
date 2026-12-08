@@ -525,3 +525,336 @@
     padding: 12px;
   }
 }
+
+/* ==========================================
+   UNIVERSIDADE SYNTER
+   CRM COMERCIAL — PAINEL MOBILE RESPONSIVO
+========================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* OVERLAY */
+
+    .crm-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100dvh !important;
+        overflow: hidden !important;
+        z-index: 10000 !important;
+    }
+
+    /* PAINEL PRINCIPAL */
+
+    .crm-drawer {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+
+        padding: 12px !important;
+        padding-top: max(12px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+
+        border: none !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box;
+    }
+
+    /* CABEÇALHO */
+
+    .crm-drawer-head {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 42px;
+        gap: 7px !important;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .crm-drawer-head input {
+        grid-column: 1;
+        grid-row: 1;
+
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 44px;
+
+        padding: 10px 12px !important;
+        font-size: 16px !important;
+        font-weight: 700;
+    }
+
+    .crm-drawer-head small {
+        display: block !important;
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        max-width: 100% !important;
+        font-size: 10px !important;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        color: #999;
+    }
+
+    .crm-drawer-head > button {
+        grid-column: 2;
+        grid-row: 1;
+
+        width: 42px !important;
+        height: 44px !important;
+        padding: 0 !important;
+        font-size: 20px !important;
+    }
+
+    /* STATUS DO NEGÓCIO */
+
+    .crm-drawer .crm-stages {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 6px !important;
+        margin-top: 12px !important;
+        flex-shrink: 0;
+    }
+
+    .crm-drawer .crm-stage {
+        width: 100% !important;
+        min-height: 42px;
+        padding: 8px 4px !important;
+        font-size: 12px !important;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    /* ABAS DE NAVEGAÇÃO */
+
+    .crm-drawer .crm-detail-tabs {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 5px !important;
+        margin-top: 12px !important;
+        padding-bottom: 10px !important;
+
+        flex-shrink: 0;
+        overflow: visible !important;
+    }
+
+    .crm-drawer .crm-detail-tabs button {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 38px;
+
+        padding: 8px 4px !important;
+
+        background: #1b1b1d;
+        border: 1px solid #303030 !important;
+        border-radius: 6px !important;
+
+        font-size: 11px !important;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .crm-drawer .crm-detail-tabs button[aria-pressed="true"] {
+        background: #f5f5f5 !important;
+        color: #111 !important;
+        border-color: #f5f5f5 !important;
+        font-weight: 700;
+    }
+
+    /* CONTEÚDO COM ROLAGEM INDEPENDENTE */
+
+    .crm-drawer .crm-drawer-body,
+    .crm-drawer .crm-drawer-body-full {
+        display: block !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+
+        flex: 1 1 0 !important;
+
+        padding: 14px 0 !important;
+
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+
+        scrollbar-width: thin;
+        scrollbar-color: #333 transparent;
+    }
+
+    /* INFORMAÇÕES DO NEGÓCIO */
+
+    .crm-drawer .crm-detail-fields {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        align-content: start;
+        align-items: start;
+        gap: 12px 10px !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+
+        padding: 0 !important;
+        border: none !important;
+    }
+
+    .crm-drawer .crm-detail-fields > * {
+        min-width: 0;
+        grid-column: 1 / -1;
+    }
+
+    .crm-drawer .crm-detail-fields > label {
+        display: flex !important;
+        flex-direction: column !important;
+
+        grid-column: auto;
+
+        gap: 6px !important;
+        margin: 0 !important;
+
+        min-width: 0;
+        font-size: 12px !important;
+        line-height: 1.4;
+    }
+
+    .crm-drawer .crm-detail-fields > label:has(textarea) {
+        grid-column: 1 / -1;
+    }
+
+    .crm-drawer .crm-detail-fields > label:has(input[type="file"]),
+    .crm-drawer .crm-detail-fields > label:has(input[type="datetime-local"]) {
+        grid-column: 1 / -1;
+    }
+
+    /* TÍTULOS INTERNOS */
+
+    .crm-drawer h3 {
+        grid-column: 1 / -1;
+
+        margin: 4px 0 8px !important;
+        font-size: 11px !important;
+        font-weight: 750;
+        letter-spacing: 0.8px;
+    }
+
+    /* CAMPOS */
+
+    .crm-drawer input,
+    .crm-drawer select,
+    .crm-drawer textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+
+        min-height: 42px;
+        padding: 9px 10px !important;
+
+        font-size: 16px !important;
+        line-height: 1.3;
+
+        box-sizing: border-box;
+    }
+
+    .crm-drawer textarea {
+        min-height: 90px;
+        resize: vertical;
+    }
+
+    .crm-drawer input[type="date"],
+    .crm-drawer input[type="datetime-local"] {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        color-scheme: dark;
+    }
+
+    /* REGISTROS E OBSERVAÇÕES */
+
+    .crm-drawer .crm-detail-notes {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-top: 16px;
+    }
+
+    .crm-drawer .crm-record {
+        padding: 10px !important;
+        font-size: 12px !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* RODAPÉ FIXO DO PAINEL */
+
+    .crm-drawer .crm-drawer-footer {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+
+        gap: 8px !important;
+
+        flex: 0 0 auto !important;
+
+        margin: 0 !important;
+        padding: 12px 0 0 !important;
+
+        background: #111;
+        border-top: 1px solid #303030;
+    }
+
+    .crm-drawer .crm-drawer-footer button {
+        width: 100% !important;
+        min-height: 46px !important;
+
+        padding: 10px 6px !important;
+        font-size: 13px !important;
+        font-weight: 600;
+
+        white-space: nowrap;
+    }
+
+    .crm-drawer .crm-save {
+        background: #fff !important;
+        color: #111 !important;
+        font-weight: 750 !important;
+    }
+}
+
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
+@media screen and (max-width: 360px) {
+
+    .crm-drawer {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .crm-drawer .crm-detail-fields {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .crm-drawer .crm-detail-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .crm-drawer .crm-detail-tabs button {
+        font-size: 11px !important;
+    }
+}
+
+/* ==========================================
+   IMPEDIR ROLAGEM DA PÁGINA COM CRM ABERTO
+========================================== */
+
+body:has(.crm-overlay) {
+    overflow: hidden !important;
+}
