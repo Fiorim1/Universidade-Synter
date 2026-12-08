@@ -1260,3 +1260,142 @@ and (max-height: 700px) {
         height: 14px;
     }
 }
+
+/* ==========================================
+   UNIVERSIDADE SYNTER
+   CRM — NAVEGAÇÃO COM ÍCONES DESKTOP
+========================================== */
+
+@media screen and (min-width: 769px) {
+
+  /* STATUS DO NEGÓCIO */
+
+  .crm-drawer .crm-stages {
+    gap: 10px;
+    margin-top: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #303030;
+  }
+
+  /* NAVEGAÇÃO */
+
+  .crm-drawer .crm-detail-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 0;
+    padding: 20px 0;
+    border-bottom: 1px solid #303030;
+  }
+
+  .crm-drawer .crm-detail-tabs::before {
+    content: "INFORMAÇÕES DO NEGÓCIO";
+    grid-column: 1 / -1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #999;
+    margin-bottom: 4px;
+  }
+
+  /* BOTÕES */
+
+  .crm-drawer .crm-detail-tabs > button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 78px;
+
+    padding: 14px 8px;
+    background: #191919;
+    border: 1px solid #333;
+    border-radius: 9px;
+
+    color: #ccc;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: background 0.2s,
+                border-color 0.2s,
+                color 0.2s;
+  }
+
+  .crm-drawer .crm-detail-tabs > button:hover {
+    background: #242424;
+    border-color: #555;
+    color: #fff;
+  }
+
+  /* ABA SELECIONADA */
+
+  .crm-drawer .crm-detail-tabs
+  > button[aria-pressed="true"] {
+    background: #f5f5f5;
+    color: #111;
+    border: 1px solid #f5f5f5;
+    border-radius: 9px;
+    font-weight: 700;
+  }
+
+  /* CONFIGURAÇÃO DOS ÍCONES */
+
+  .crm-drawer .crm-detail-tabs > button::before {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+  }
+
+  /* GERAIS */
+
+  .crm-drawer .crm-detail-tabs
+  > button:nth-child(1)::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M7 8h10M7 12h10M7 16h6'/%3E%3C/svg%3E");
+  }
+
+  /* DOCUMENTOS */
+
+  .crm-drawer .crm-detail-tabs
+  > button:nth-child(2)::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h7'/%3E%3C/svg%3E");
+  }
+
+  /* PAGAMENTOS */
+
+  .crm-drawer .crm-detail-tabs
+  > button:nth-child(3)::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M3 10h18M7 15h4'/%3E%3C/svg%3E");
+  }
+
+  /* TAREFAS */
+
+  .crm-drawer .crm-detail-tabs
+  > button:nth-child(4)::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 2 2 4-4M12 6h9M3 12l2 2 4-4M12 12h9M3 18l2 2 4-4M12 18h9'/%3E%3C/svg%3E");
+  }
+
+  /* PRODUTOS */
+
+  .crm-drawer .crm-detail-tabs
+  > button:nth-child(5)::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8'/%3E%3C/svg%3E");
+  }
+
+}
