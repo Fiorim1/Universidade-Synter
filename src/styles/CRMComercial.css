@@ -1425,3 +1425,15 @@ and (max-height: 700px) {
   .synter-crm .crm-doc-file-icon { width: 32px; height: 36px; }
   .synter-crm .crm-drawer .crm-docs .crm-doc-action { width: 44px; height: 44px; flex-basis: 44px; }
 }
+/* TAGS E WHATSAPP */
+.synter-crm .crm-custom-field { display:grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); gap:10px; align-items:start; margin: 12px 0; font-size:13px; color:#bbb; }
+.synter-crm .crm-tag-editor, .synter-crm .crm-contact-editor { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.synter-crm .crm-tag-list { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0; }
+.synter-crm .crm-tag { display:inline-flex; align-items:center; gap:6px; border:1px solid #484848; background:#252525; color:#eee; border-radius:6px; padding:4px 8px; font-size:12px; overflow-wrap:anywhere; max-width:100%; }
+.synter-crm .crm-tag button { padding:0 4px; min-height:24px; border:0; background:transparent; color:#ddd; cursor:pointer; }
+.synter-crm .crm-tag-create { display:flex; gap:6px; align-items:center; }
+.synter-crm .crm-tag-create input { flex:1; min-width:0; width:100%; }
+.synter-crm .crm-tag-create button { flex-shrink:0; white-space:nowrap; }
+.synter-crm .crm-whatsapp { display:inline-block; color:#81d9a5; text-decoration:underline; font-size:13px; overflow-wrap:anywhere; margin:4px 0; }
+.synter-crm .crm-whatsapp:hover { color:#b1f3cc; }
+@media(max-width:768px) { .synter-crm .crm-custom-field { grid-template-columns: minmax(0,1fr); margin:0; } .synter-crm .crm-tag-create button { min-height:44px; } }

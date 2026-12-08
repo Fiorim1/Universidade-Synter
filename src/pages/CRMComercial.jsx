@@ -13,6 +13,41 @@ import "../styles/CRMComercialAbas.css";
 import CRMRelatorios, { FiltrosCRM, EncerramentoCRM, filtrarCRM, filtrosIniciais } from "../components/CRMRelatorios";
 const KEY = "synter-crm-comercial-v1";
 const SEQUENCE_KEY = `${KEY}-sequence`;
+const TAG_KEY = `${KEY}-tags`;
+
+function normalizarTags(value) {
+  const values = Array.isArray(value) ? value : String(value || "").split(/[,;]+/);
+  const unique = new Map();
+  values.forEach(v => { const t = String(v).trim(); if (t && !unique.has(t.toLocaleLowerCase("pt-BR"))) unique.set(t.toLocaleLowerCase("pt-BR"), t); });
+  return [...unique.values()];
+}
+function whatsappURL(value) {
+  const raw = String(value || "").trim();
+  if (!/^[+\d\s().-]+$/.test(raw)) return null;
+  let digits = raw.replace(/\D/g, "");
+  if (!raw.startsWith("+") && (digits.length === 10 || digits.length === 11)) digits = "55" + digits;
+  else if (!raw.startsWith("+") && !/^55\d{10,11}$/.test(digits)) return null;
+  return /^[1-9]\d{9,14}$/.test(digits) ? `https://wa.me/${digits}` : null;
+}
+function ContatoLink({ value }) {
+  const url = whatsappURL(value);
+  return url ? <a className="crm-whatsapp" href={url} target="_blank" rel="noopener noreferrer" title="Abrir conversa no WhatsApp">{value} ↗ WhatsApp</a> : null;
+}
+function EditorTags({ value, catalogo, onChange }) {
+  const [text, setText] = useState("");
+  const selected = normalizarTags(value);
+  const available = normalizarTags(catalogo).filter(t => !selected.some(x => x.toLocaleLowerCase("pt-BR") === t.toLocaleLowerCase("pt-BR")));
+  function add() {
+    if (!text.trim()) return;
+    onChange(normalizarTags([...selected, ...normalizarTags(text)]));
+    setText("");
+  }
+  return <div className="crm-tag-editor">
+    <div className="crm-tag-list">{selected.map(t => <span className="crm-tag" key={t}>{t}<button type="button" aria-label={`Remover tag ${t}`} onClick={() => onChange(selected.filter(x => x !== t))}>×</button></span>)}</div>
+    <div className="crm-tag-create"><input aria-label="Nova tag" placeholder="Digite uma tag" value={text} onChange={e => setText(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); add(); } }} /><button type="button" disabled={!text.trim()} onClick={add}>+ Criar</button></div>
+    {!!available.length && <select aria-label="Selecionar tag existente" value="" onChange={e => { if (e.target.value) onChange(normalizarTags([...selected, e.target.value])); }}><option value="">Selecionar tag existente</option>{available.map(t => <option key={t} value={t}>{t}</option>)}</select>}
+  </div>;
+}
 
 function proximoCodigo(items) {
   const ultimo = items.reduce((max, item) => {
@@ -31,7 +66,6 @@ const fields = [
   ["origem", "Origem da oportunidade"],
   ["perfil", "Perfil do cliente"],
   ["linha", "Linha de interesse"],
-  ["potencial", "Potencial da oportunidade"],
   ["observacao", "Observação gerencial", "textarea"],
   ["probabilidade", "Probabilidade de fechamento (%)", "number"],
   ["contato", "Contato"],
@@ -82,6 +116,10 @@ export default function CRMComercial() {
       return [];
     }
   });
+  const [tagCatalog, setTagCatalog] = useState(() => {
+    try { return normalizarTags(JSON.parse(localStorage.getItem(TAG_KEY) || "[]")); } catch { return []; }
+  });
+  const catalogoTags = normalizarTags([...tagCatalog, ...items.flatMap(n => normalizarTags(n.tags))]);
   const [error, setError] = useState("");
   const [active, setActive] = useState(null);
   const [view, setView] = useState("funil");
@@ -118,6 +156,7 @@ export default function CRMComercial() {
   function open(n) {
     setDraft({
       ...n,
+      tags: normalizarTags(n.tags),
       produtos: Array.isArray(n.produtos)
         ? n.produtos.map((produto) => ({ ...produto }))
         : [],
@@ -258,6 +297,7 @@ export default function CRMComercial() {
     const saved = {
       ...draft,
       titulo: draft.titulo.trim(),
+      tags: normalizarTags(draft.tags),
       encerramento: draft.status === "aberto" ? null : { ...draft.encerramento, data: draft.encerramento?.data || new Date().toISOString() },
       valor: produtos.length
         ? calcularTotalProdutos(produtos)
@@ -275,6 +315,9 @@ export default function CRMComercial() {
         JSON.stringify(nextItems)
       );
       setItems(nextItems);
+      const nextTags = normalizarTags([...catalogoTags, ...saved.tags]);
+      setTagCatalog(nextTags);
+      try { localStorage.setItem(TAG_KEY, JSON.stringify(nextTags)); } catch { /* Tags remain stored with the deal. */ }
       setError("");
       setDraft(null);
     } catch {
@@ -580,6 +623,8 @@ export default function CRMComercial() {
                           {n.produtos.length} itens cadastrados
                         </small>
                       )}
+                      {!!normalizarTags(n.tags).length && <div className="crm-tag-list">{normalizarTags(n.tags).map(t => <span className="crm-tag" key={t}>{t}</span>)}</div>}
+                      <ContatoLink value={n.contato} />
                       {/* CONDIÇÃO NO CARD */}
                       {!!n.pagamento?.codigo && (
                         <p>
@@ -740,7 +785,9 @@ export default function CRMComercial() {
                           : "Não definida"}
                       </span>
                     </label>
-                    {fields.map(([key, label, type]) => (
+                    {fields.map(([key, label, type]) => key === "tags" || key === "contato" ? (
+                      <div className="crm-custom-field" key={key}><span>{label}</span>{key === "tags" ? <EditorTags key={draft.id} value={draft.tags} catalogo={catalogoTags} onChange={v => change("tags", v)} /> : <div className="crm-contact-editor"><input type="tel" aria-label="Telefone do contato" placeholder="(48) 99999-9999" value={draft.contato ?? ""} onChange={e => change("contato", e.target.value)} /><ContatoLink value={draft.contato} /></div>}</div>
+                    ) : (
                       <label key={key}>
                         {label}
                         {type === "textarea" ? (
