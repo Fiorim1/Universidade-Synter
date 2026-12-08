@@ -10,6 +10,7 @@ import CRMTarefas from "../components/CRMTarefas";
 import CRMPagamentos from "../components/CRMPagamentos";
 import "../styles/CRMComercial.css";
 import "../styles/CRMComercialAbas.css";
+import CRMRelatorios, { FiltrosCRM, EncerramentoCRM, filtrarCRM, filtrosIniciais } from "../components/CRMRelatorios";
 const KEY = "synter-crm-comercial-v1";
 const SEQUENCE_KEY = `${KEY}-sequence`;
 
@@ -85,6 +86,7 @@ export default function CRMComercial() {
   const [active, setActive] = useState(null);
   const [view, setView] = useState("funil");
   const [search, setSearch] = useState("");
+  const [filtros, setFiltros] = useState(filtrosIniciais);
   const [draft, setDraft] = useState(null);
   const [tab, setTab] = useState("Gerais");
   const [note, setNote] = useState("");
@@ -94,15 +96,7 @@ export default function CRMComercial() {
       : view === "perdidos"
       ? "perdido"
       : null;
-  const visible = items.filter(
-    (n) =>
-      (!target || n.status === target) &&
-      String(n.titulo || "")
-        .toLocaleLowerCase("pt-BR")
-        .includes(
-          search.trim().toLocaleLowerCase("pt-BR")
-        )
-  );
+  const visible = filtrarCRM(items, filtros, search, target);
   const totalNegocios = visible.reduce(
     (total, negocio) =>
       total + (Number(negocio.valor) || 0),
@@ -111,6 +105,7 @@ export default function CRMComercial() {
   function changeView(next) {
     setView(next);
     setSearch("");
+    setFiltros(filtrosIniciais);
   }
   useEffect(() => {
     try {
@@ -192,30 +187,23 @@ export default function CRMComercial() {
     }));
   }
   function move(id, status) {
-    setItems((old) =>
-      old.map((n) =>
-        n.id === id && n.status !== status
-          ? {
-              ...n,
-              status,
-              historico: [
-                ...(n.historico || []),
-                {
-                  texto: `Etapa alterada para ${
-                    columns.find((c) => c[0] === status)?.[1]
-                  }`,
-                  data: new Date().toISOString(),
-                },
-              ],
-            }
-          : n
-      )
-    );
+    const n = items.find(item => item.id === id);
+    if (!n || n.status === status) return;
+    open({ ...n, status, encerramento: {} });
+  }
+  function mudarStatus(status) {
+    setDraft(d => d.status === status ? d : { ...d, status, encerramento: {} });
+    setTab("Gerais");
   }
   function save(e) {
     e.preventDefault();
     if (!draft.titulo.trim()) {
       setTab("Gerais");
+      return;
+    }
+    if (draft.status !== "aberto" && (!draft.encerramento?.motivo || !draft.encerramento?.relato?.trim())) {
+      setTab("Gerais");
+      alert("Informe o motivo e o relato do encerramento.");
       return;
     }
     const produtos = draft.produtos || [];
@@ -270,6 +258,7 @@ export default function CRMComercial() {
     const saved = {
       ...draft,
       titulo: draft.titulo.trim(),
+      encerramento: draft.status === "aberto" ? null : { ...draft.encerramento, data: draft.encerramento?.data || new Date().toISOString() },
       valor: produtos.length
         ? calcularTotalProdutos(produtos)
         : draft.valor,
@@ -431,7 +420,9 @@ export default function CRMComercial() {
           >
             Negócios perdidos
           </button>
+          <button aria-pressed={view === "relatorios"} onClick={() => changeView("relatorios")}>Relatórios comerciais</button>
         </nav>
+        {view === "relatorios" ? <CRMRelatorios items={items} /> : <>
         <div className="crm-section-heading">
           <div className="crm-heading-text">
             <h2>
@@ -480,6 +471,7 @@ export default function CRMComercial() {
             />
           </label>
         </div>
+        <FiltrosCRM items={items} filtros={filtros} onChange={setFiltros} />
         {/* RESUMO */}
         <div className="crm-summary">
           Total de negócios:{" "}
@@ -637,6 +629,7 @@ export default function CRMComercial() {
               );
             })}
         </div>
+        </>}
       </main>
       <Footer />
       {/* PAINEL LATERAL */}
@@ -681,7 +674,7 @@ export default function CRMComercial() {
                   key={id}
                   className={`crm-stage ${id}`}
                   aria-pressed={draft.status === id}
-                  onClick={() => change("status", id)}
+                  onClick={() => mudarStatus(id)}
                 >
                   {label}
                 </button>
@@ -708,6 +701,7 @@ export default function CRMComercial() {
                 {tab === "Gerais" ? (
                   <>
                     <h3>SOBRE O NEGÓCIO</h3>
+                    {draft.status !== "aberto" && <EncerramentoCRM status={draft.status} value={draft.encerramento || {}} onChange={v => change("encerramento", v)} />}
                     <label>
                       Valor (BRL)
                       <input
