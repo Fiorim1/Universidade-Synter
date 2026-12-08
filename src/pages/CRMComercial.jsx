@@ -53,6 +53,18 @@ function moeda(valor) {
     currency: "BRL",
   });
 }
+function DocIcon({ name }) {
+  const paths = {
+    upload: "M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4",
+    plus: "M12 5v14M5 12h14",
+    folder: "M3 7V5h7l2 2h9v13H3z",
+    file: "M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h7",
+    download: "M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4",
+    trash: "M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7",
+  };
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
+}
+
 export default function CRMComercial() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [items, setItems] = useState(() => {
@@ -309,6 +321,7 @@ export default function CRMComercial() {
   }
   async function attach(e) {
     const files = Array.from(e.target.files || []);
+    e.target.value = "";
     const result = [];
     const negocioId = draft.id;
     for (const f of files) {
@@ -842,48 +855,44 @@ export default function CRMComercial() {
                     onChange={(tarefas) => change("tarefas", tarefas)}
                   />
                 ) : tab === "Documentos" ? (
-                  <h3>DOCUMENTOS</h3>
-                ) : null}
-                {/* ARQUIVOS SOMENTE EM DOCUMENTOS */}
-                {tab === "Documentos" && (
-                  <>
-                    <h3>ARQUIVOS</h3>
-                    <label>
-                      Adicionar arquivo
-                      <input
-                        type="file"
-                        multiple
-                        onChange={attach}
-                      />
-                    </label>
+                  <div className="crm-docs">
+                    <h3>DOCUMENTOS DO NEGÓCIO</h3>
+                    <p>Organize os arquivos da negociação em um único lugar.</p>
+                    <div className="crm-doc-upload">
+                      <DocIcon name="upload" />
+                      <strong>Adicionar documentos</strong>
+                      <p>Propostas, contratos, orçamentos e outros arquivos.</p>
+                      <button type="button" className="crm-doc-select"
+                        onClick={() => document.getElementById("crm-doc-input").click()}>
+                        <DocIcon name="plus" /> Selecionar arquivos
+                      </button>
+                      <input id="crm-doc-input" type="file" multiple hidden onChange={attach} />
+                      <small>Limite de 1 MB por arquivo</small>
+                    </div>
+                    <div className="crm-doc-heading">
+                      <h3>ARQUIVOS ANEXADOS</h3>
+                      <small>{(draft.arquivos || []).length} arquivo(s)</small>
+                    </div>
+                    {!(draft.arquivos || []).length && (
+                      <div className="crm-doc-empty"><DocIcon name="folder" />Nenhum documento anexado.</div>
+                    )}
                     {(draft.arquivos || []).map((f, i) => (
-                      <div
-                        className="crm-record"
-                        key={i}
-                      >
-                        <a
-                          href={f.data}
-                          download={f.nome}
-                        >
-                          {f.nome}
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            change(
-                              "arquivos",
-                              draft.arquivos.filter(
-                                (_, j) => j !== i
-                              )
-                            )
-                          }
-                        >
-                          Excluir
+                      <div className="crm-doc-card" key={i}>
+                        <div className="crm-doc-file-icon"><DocIcon name="file" /></div>
+                        <div className="crm-doc-info">
+                          <strong>{f.nome}</strong>
+                          <small>{f.nome.includes(".") ? f.nome.split(".").pop().toUpperCase() : "Arquivo"}</small>
+                        </div>
+                        <a className="crm-doc-action" href={f.data} download={f.nome} title="Baixar arquivo" aria-label={`Baixar ${f.nome}`}><DocIcon name="download" /></a>
+                        <button type="button" className="crm-doc-action crm-doc-delete" title="Excluir arquivo" aria-label={`Excluir ${f.nome}`}
+                          onClick={() => setDraft(d => ({ ...d, arquivos: (d.arquivos || []).filter((_, j) => j !== i) }))}>
+                          <DocIcon name="trash" />
                         </button>
                       </div>
                     ))}
-                  </>
-                )}
+                    <p className="crm-doc-hint">Clique em Salvar negócio para manter as alterações.</p>
+                  </div>
+                ) : null}
               </section>
               {/* ANOTAÇÕES E HISTÓRICO SOMENTE EM GERAIS */}
               {tab === "Gerais" && (
