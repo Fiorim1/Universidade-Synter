@@ -29,7 +29,6 @@ const tabs = [
   "Pagamentos",
   "Tarefas",
   "Produtos",
-  "Chamadas",
 ];
 const columns = [
   ["concluido", "Concluído"],
@@ -61,7 +60,6 @@ export default function CRMComercial() {
   const [draft, setDraft] = useState(null);
   const [tab, setTab] = useState("Gerais");
   const [note, setNote] = useState("");
-  const [entry, setEntry] = useState("");
   const target =
     view === "fechados"
       ? "concluido"
@@ -110,7 +108,6 @@ export default function CRMComercial() {
     });
     setTab("Gerais");
     setNote("");
-    setEntry("");
   }
   function add(status) {
     open({
@@ -274,20 +271,6 @@ export default function CRMComercial() {
       ],
     }));
     setNote("");
-  }
-  function addEntry() {
-    if (!entry.trim()) return;
-    setDraft((d) => ({
-      ...d,
-      registros: {
-        ...d.registros,
-        [tab]: [
-          ...(d.registros?.[tab] || []),
-          entry.trim(),
-        ],
-      },
-    }));
-    setEntry("");
   }
   function removerRegistro(aba, indice) {
     setDraft((d) => ({
@@ -676,7 +659,6 @@ export default function CRMComercial() {
                   aria-pressed={tab === t}
                   onClick={() => {
                     setTab(t);
-                    setEntry("");
                   }}
                 >
                   {t}
@@ -837,43 +819,7 @@ export default function CRMComercial() {
                   />
                 ) : tab === "Documentos" ? (
                   <h3>DOCUMENTOS</h3>
-                ) : (
-                  /* DEMAIS ABAS */
-                  <>
-                    <h3>{tab.toUpperCase()}</h3>
-                    <input
-                      placeholder={`Adicionar registro em ${tab.toLowerCase()}`}
-                      value={entry}
-                      onChange={(e) =>
-                        setEntry(e.target.value)
-                      }
-                    />
-                    <button
-                      type="button"
-                      onClick={addEntry}
-                    >
-                      Adicionar
-                    </button>
-                    {(draft.registros?.[tab] || []).map(
-                      (v, i) => (
-                        <div
-                          className="crm-record"
-                          key={i}
-                        >
-                          {v}
-                          <button
-                            type="button"
-                            onClick={() =>
-                              removerRegistro(tab, i)
-                            }
-                          >
-                            Excluir
-                          </button>
-                        </div>
-                      )
-                    )}
-                  </>
-                )}
+                ) : null}
                 {/* ARQUIVOS SOMENTE EM DOCUMENTOS */}
                 {tab === "Documentos" && (
                   <>
