@@ -13,7 +13,20 @@ import CRMPagamentos from "../components/CRMPagamentos";
 import "../styles/CRMComercial.css";
 import "../styles/CRMComercialAbas.css";
 import CRMRelatorios, { FiltrosCRM, EncerramentoCRM, filtrarCRM, filtrosIniciais } from "../components/CRMRelatorios";
-const KEY = "synter-crm-comercial-v1";
+import { CONDICOES_PAGAMENTO_SYNTER, textoCondicaoPagamento } from "../data/condicoesPagamentoSynter.js";
+function pagamentoIntegrado(texto) {
+  const raw = String(texto || "");
+  const c = CONDICOES_PAGAMENTO_SYNTER.find(([codigo, descricao]) => textoCondicaoPagamento(codigo, descricao) === raw);
+  return c ? {codigo:c[0], descricao:c[1], tipo:c[2]} : {codigo:"", descricao:raw, tipo:""};
+}
+function ProdutosIntegrados({negocio}) {
+  return <div className="crm-detail-fields"><h3>PRODUTOS DO ORÇAMENTO</h3><p>Consulta somente. Altere os produtos no módulo de orçamentos.</p>
+    {(negocio.produtos || []).map(p => <div className="crm-record" key={p.id}><div><strong>{p.referencia} — {p.descricao}</strong><p>{p.tipo}</p><p>{p.quantidade} × {moeda(p.valorUnitario)} = {moeda(p.subtotal ?? p.quantidade * p.valorUnitario)}</p><small>Preço de referência: {moeda(p.valorTabela)}</small></div></div>)}
+    <p>Subtotal: {moeda(negocio.subtotalProdutos)}</p><p>Frete: {moeda(negocio.frete)}</p><strong>Total: {moeda(negocio.valor)}</strong></div>;
+}
+function PagamentoIntegrado({negocio}) {
+  return <div className="crmpg-container"><h3>PAGAMENTOS</h3><p>Condição sincronizada com o orçamento.</p><div className="crmpg-valor"><span>VALOR TOTAL DO NEGÓCIO</span><strong>{moeda(negocio.valor)}</strong></div><div className="crmpg-selecionado"><strong>{negocio.condicaoPagamentoOrcamento || "Não definida"}</strong></div></div>;
+}
 
 
 function normalizarTags(value) {
@@ -107,11 +120,11 @@ function CRMConta({user}) {
   const lock=useRef(false);
   const catalogoTags=tags.map(t=>t.nome);
   const tagMeta=Object.fromEntries(tags.map(t=>[t.nome.toLocaleLowerCase("pt-BR"),t]));
-  const decode=r=>({...r.dados,id:r.id,owner_id:r.user_id,codigoComercial:`SYN-CRM-${String(r.codigo).padStart(7,"0")}`});
-  async function load(){const [a,b,c]=await Promise.all([supabase.from("crm_negocios").select("*").order("codigo",{ascending:false}).limit(1000),supabase.from("crm_tags").select("*").eq("user_id",user.id).order("nome"),supabase.from("crm_negocio_tags_privadas").select("negocio_id,tags").limit(1000)]);if(a.error||b.error||c.error)throw a.error||b.error||c.error;const m=new Map(c.data.map(x=>[x.negocio_id,x.tags]));return [a.data.map(r=>({...decode(r),tags:m.get(r.id)||[]})),b.data];}
+  const decode=r=>({...r.dados,id:r.id,owner_id:r.user_id,orcamento_id:r.orcamento_id,versao:r.versao,...(r.orcamento_id ? {pagamento:pagamentoIntegrado(r.dados.condicaoPagamentoOrcamento)} : {}),codigoComercial:`SYN-CRM-${String(r.codigo).padStart(7,"0")}`});
+  async function load(){const [a,b,c]=await Promise.all([supabase.from("crm_negocios").select("*").order("codigo",{ascending:false}).limit(1000),supabase.from("crm_tags").select("*").eq("user_id",user.id).order("nome"),supabase.from("crm_negocio_tags_privadas").select("negocio_id,tags").eq("user_id",user.id).limit(1000)]);if(a.error||b.error||c.error)throw a.error||b.error||c.error;const m=new Map(c.data.map(x=>[x.negocio_id,x.tags]));return [a.data.map(r=>({...decode(r),tags:m.get(r.id)||[]})),b.data];}
   async function criarTag(nome,cor){const {data,error}=await supabase.from("crm_tags").insert({nome,cor,user_id:user.id}).select().single();if(error){alert(error.message);return null;}setTags(old=>[...old,data]);return data.nome;}
-  async function excluirTag(nome){const t=tags.find(x=>x.nome===nome);if(!t)return;const {error}=await supabase.from("crm_tags").delete().eq("id",t.id);if(error){alert(error.message);return;}const clean=n=>n.owner_id===user.id?{...n,tags:normalizarTags(n.tags).filter(x=>x.toLocaleLowerCase("pt-BR")!==nome.toLocaleLowerCase("pt-BR"))}:n;setTags(old=>old.filter(x=>x.id!==t.id));setItems(old=>old.map(clean));setDraft(old=>old?clean(old):old);}
-  async function excluirNegocio(id){if(lock.current)return;lock.current=true;try{const {error}=await supabase.from("crm_negocios").delete().eq("id",id).select("id").single();if(error)throw error;setItems(old=>old.filter(x=>x.id!==id));}catch(e){alert(e.message);}finally{lock.current=false;}}
+  async function excluirTag(nome){const t=tags.find(x=>x.nome===nome);if(!t)return;const {error}=await supabase.from("crm_tags").delete().eq("id",t.id);if(error){alert(error.message);return;}const clean=n=>(n.owner_id===user.id||n.orcamento_id)?{...n,tags:normalizarTags(n.tags).filter(x=>x.toLocaleLowerCase("pt-BR")!==nome.toLocaleLowerCase("pt-BR"))}:n;setTags(old=>old.filter(x=>x.id!==t.id));setItems(old=>old.map(clean));setDraft(old=>old?clean(old):old);}
+  async function excluirNegocio(id){if(lock.current||items.find(n=>n.id===id)?.orcamento_id)return;lock.current=true;try{const {error}=await supabase.from("crm_negocios").delete().eq("id",id).select("id").single();if(error)throw error;setItems(old=>old.filter(x=>x.id!==id));}catch(e){alert(e.message);}finally{lock.current=false;}}
   const [error, setError] = useState("");
   const [active, setActive] = useState(null);
   const [view, setView] = useState("funil");
@@ -137,7 +150,7 @@ function CRMConta({user}) {
     setSearch("");
     setFiltros(filtrosIniciais);
   }
-  useEffect(()=>{let alive=true;load().then(([a,b])=>{if(alive){setItems(a);setTags(b);setReady(true);}}).catch(e=>{if(alive)setError(e.message);});return()=>{alive=false;};},[user.id]);
+  useEffect(()=>{let alive=true;let running=false;async function refresh(){if(running||lock.current)return;running=true;try{const [a,b]=await load();if(alive&&!lock.current){setItems(a);setTags(b);setReady(true);}}catch(e){if(alive)setError(e.message);}finally{running=false;}}refresh();const timer=setInterval(refresh,15000);window.addEventListener("focus",refresh);return()=>{alive=false;clearInterval(timer);window.removeEventListener("focus",refresh);};},[user.id,Boolean(draft)]);
   function open(n) {
     setDraft({
       ...n,
@@ -207,21 +220,21 @@ function CRMConta({user}) {
   }
   function move(id, status) {
     const n = items.find(item => item.id === id);
-    if (!n || n.status === status) return;
+    if (!n || n.orcamento_id || n.status === status) return;
     open({ ...n, status, encerramento: {} });
   }
   function mudarStatus(status) {
-    setDraft(d => d.status === status ? d : { ...d, status, encerramento: {} });
+    setDraft(d => d.orcamento_id || d.status === status ? d : { ...d, status, encerramento: {} });
     setTab("Gerais");
   }
   async function save(e) {
     e.preventDefault();
     if(lock.current||!ready)return;
-    if (!draft.titulo.trim()) {
+    if (!String(draft.titulo || "").trim()) {
       setTab("Gerais");
       return;
     }
-    if (draft.status !== "aberto" && (!draft.encerramento?.motivo || !draft.encerramento?.relato?.trim())) {
+    if (!draft.orcamento_id && draft.status !== "aberto" && (!draft.encerramento?.motivo || !draft.encerramento?.relato?.trim())) {
       setTab("Gerais");
       alert("Informe o motivo e o relato do encerramento.");
       return;
@@ -237,7 +250,7 @@ function CRMConta({user}) {
         Number(produto.desconto || 0) < 0 ||
         Number(produto.desconto || 0) > 100
     );
-    if (produtoInvalido) {
+    if (!draft.orcamento_id && produtoInvalido) {
       setTab("Produtos");
       alert(
         "Confira as quantidades e valores dos produtos."
@@ -277,20 +290,23 @@ function CRMConta({user}) {
     }
     const saved = {
       ...draft,
-      titulo: draft.titulo.trim(),
+      titulo: String(draft.titulo || "").trim(),
       tags: normalizarTags(draft.tags),
-      encerramento: draft.status === "aberto" ? null : { ...draft.encerramento, data: draft.encerramento?.data || new Date().toISOString() },
-      valor: produtos.length
+      encerramento: draft.status === "aberto" ? null : draft.orcamento_id && !draft.encerramento?.motivo ? (draft.encerramento || null) : { ...draft.encerramento, data: draft.encerramento?.data || new Date().toISOString() },
+      valor: draft.orcamento_id ? draft.valor : produtos.length
         ? calcularTotalProdutos(produtos)
         : draft.valor,
       historico,
     };
     lock.current=true;setBusy(true);
     try {
-      const {id,owner_id,codigoComercial,...dados}=saved;
-      const query=previous?supabase.from("crm_negocios").update({dados}).eq("id",id):supabase.from("crm_negocios").insert({id,user_id:user.id,dados});
-      const {data,error}=await query.select().single();if(error)throw error;
-      const row={...decode(data),tags:owner_id===user.id?normalizarTags(saved.tags):[]};setItems(old=>previous?old.map(n=>n.id===id?row:n):[...old,row]);setDraft(null);setError("");
+      const {id,owner_id,codigoComercial,orcamento_id,versao,...dados}=saved;
+      if(orcamento_id) delete dados.pagamento;
+      const query=versao != null?supabase.from("crm_negocios").update({dados}).eq("id",id).eq("versao",versao):supabase.from("crm_negocios").insert({id,user_id:user.id,dados});
+      const {data,error}=await query.select().maybeSingle();if(error)throw error;
+      if(!data){alert("O negócio foi atualizado por outro usuário ou pelo orçamento, ou você não tem permissão. Suas alterações continuam abertas; copie o que precisar antes de fechar e reabrir o negócio.");return;}
+      setDraft(null);setError("");
+      try {const [a,b]=await load();setItems(a);setTags(b);} catch(e){setError("Negócio salvo. Falha ao atualizar a lista: "+e.message);}
     }catch(e){alert("Não foi possível salvar: "+e.message);}finally{lock.current=false;setBusy(false);}
   }
   function addNote() {
@@ -574,7 +590,7 @@ function CRMConta({user}) {
                     <article
                       className="crm-card"
                       key={n.id}
-                      draggable
+                      draggable={!n.orcamento_id}
                       onDragStart={(e) => {
                         e.dataTransfer.setData(
                           "text/plain",
@@ -590,6 +606,7 @@ function CRMConta({user}) {
                       >
                         {n.titulo}
                       </button>
+                      {n.orcamento_id && <small>Compartilhado • {n.representanteNome} • {n.orcamentoStatus}</small>}
                       <p>
                         <strong>{moeda(n.valor)}</strong>
                       </p>
@@ -598,15 +615,13 @@ function CRMConta({user}) {
                           {n.produtos.length} itens cadastrados
                         </small>
                       )}
-                      {!!normalizarTags(n.tags).length && <div className="crm-tag-list">{normalizarTags(n.tags).map(t => <TagPill key={t} nome={t} meta={n.owner_id===user.id?tagMeta:{}}/>)}</div>}
+                      {!!normalizarTags(n.tags).length && <div className="crm-tag-list">{normalizarTags(n.tags).map(t => <TagPill key={t} nome={t} meta={(n.owner_id===user.id||n.orcamento_id)?tagMeta:{}}/>)}</div>}
                       <ContatoLink value={n.contato} />
                       {/* CONDIÇÃO NO CARD */}
-                      {!!n.pagamento?.codigo && (
+                      {!!(n.pagamento?.codigo || n.condicaoPagamentoOrcamento) && (
                         <p>
                           <small>
-                            Pagamento: {n.pagamento.codigo}
-                            {" - "}
-                            {n.pagamento.descricao}
+                            Pagamento: {n.orcamento_id ? n.condicaoPagamentoOrcamento : `${n.pagamento.codigo} - ${n.pagamento.descricao}`}
                           </small>
                         </p>
                       )}
@@ -614,7 +629,7 @@ function CRMConta({user}) {
                         <button onClick={() => edit(n)}>
                           Editar
                         </button>
-                        <button
+                        {!n.orcamento_id && <button
                           onClick={() => {
                             if (
                               window.confirm("Excluir negócio?")
@@ -624,10 +639,11 @@ function CRMConta({user}) {
                           }}
                         >
                           Excluir
-                        </button>
+                        </button>}
                       </div>
                       <select
                         aria-label="Mover negócio"
+                        disabled={!!n.orcamento_id}
                         value={n.status}
                         onChange={(e) =>
                           move(n.id, e.target.value)
@@ -667,6 +683,7 @@ function CRMConta({user}) {
                 aria-label="Título do negócio"
                 placeholder="Título do negócio"
                 value={draft.titulo}
+                readOnly={!!draft.orcamento_id}
                 onChange={(e) =>
                   change("titulo", e.target.value)
                 }
@@ -674,6 +691,7 @@ function CRMConta({user}) {
                 required
               />
               <small>{draft.codigoComercial}</small>
+              {draft.orcamento_id && <small>Compartilhado • {draft.representanteNome} • Status do orçamento: {draft.orcamentoStatus}</small>}
               <button
                 type="button"
                 onClick={() => setDraft(null)}
@@ -690,6 +708,7 @@ function CRMConta({user}) {
                   key={id}
                   className={`crm-stage ${id}`}
                   aria-pressed={draft.status === id}
+                  disabled={!!draft.orcamento_id}
                   onClick={() => mudarStatus(id)}
                 >
                   {label}
@@ -725,15 +744,14 @@ function CRMConta({user}) {
                         min="0"
                         step="0.01"
                         value={draft.valor ?? ""}
-                        readOnly={!!draft.produtos?.length}
+                        readOnly={!!draft.orcamento_id || !!draft.produtos?.length}
                         onChange={(e) =>
                           change("valor", e.target.value)
                         }
                       />
                       {!!draft.produtos?.length && (
                         <small>
-                          Valor calculado automaticamente
-                          pela aba Produtos.
+                          {draft.orcamento_id ? "Valor sincronizado com o orçamento, incluindo frete." : "Valor calculado automaticamente pela aba Produtos."}
                         </small>
                       )}
                     </label>
@@ -751,13 +769,13 @@ function CRMConta({user}) {
                     <label>
                       Condição de pagamento
                       <span>
-                        {draft.pagamento?.codigo
+                        {draft.orcamento_id ? (draft.condicaoPagamentoOrcamento || "Não definida") : draft.pagamento?.codigo
                           ? `${draft.pagamento.codigo} - ${draft.pagamento.descricao}`
                           : "Não definida"}
                       </span>
                     </label>
                     {fields.map(([key, label, type]) => key === "tags" || key === "contato" ? (
-                      <div className="crm-custom-field" key={key}><span>{label}</span>{key === "tags" ? <EditorTags key={draft.id} value={draft.tags} catalogo={catalogoTags} meta={tagMeta} onCreate={criarTag} onDelete={excluirTag} disabled={draft.owner_id!==user.id} onChange={v => change("tags", v)} /> : <EditorContato key={draft.id} value={draft.contato} onChange={v => change("contato", v)}/>}</div>
+                      <div className="crm-custom-field" key={key}><span>{label}</span>{key === "tags" ? <EditorTags key={draft.id} value={draft.tags} catalogo={catalogoTags} meta={tagMeta} onCreate={criarTag} onDelete={excluirTag} disabled={!draft.orcamento_id && draft.owner_id!==user.id} onChange={v => change("tags", v)} /> : draft.orcamento_id ? <span><ContatoLink value={draft.contato}/>{!whatsappURL(draft.contato) && draft.contato}</span> : <EditorContato key={draft.id} value={draft.contato} onChange={v => change("contato", v)}/>}</div>
                     ) : (
                       <label key={key}>
                         {label}
@@ -783,6 +801,7 @@ function CRMConta({user}) {
                                 : undefined
                             }
                             value={draft[key] ?? ""}
+                            readOnly={!!draft.orcamento_id && key === "origem"}
                             onChange={(e) =>
                               change(key, e.target.value)
                             }
@@ -794,10 +813,10 @@ function CRMConta({user}) {
                 ) : tab === "Produtos" ? (
                   /* ABA PRODUTOS */
                   <>
-                    <CRMProdutos
+                    {draft.orcamento_id ? <ProdutosIntegrados negocio={draft}/> : <CRMProdutos
                       produtos={draft.produtos || []}
                       onChange={atualizarProdutos}
-                    />
+                    />}
                     {!!draft.registros?.Produtos?.length && (
                       <>
                         <h3>REGISTROS ANTERIORES</h3>
@@ -828,11 +847,11 @@ function CRMConta({user}) {
                 ) : tab === "Pagamentos" ? (
                   /* NOVA ABA PAGAMENTOS */
                   <>
-                    <CRMPagamentos
+                    {draft.orcamento_id ? <PagamentoIntegrado negocio={draft}/> : <CRMPagamentos
                       pagamento={draft.pagamento}
                       valorNegocio={draft.valor}
                       onChange={atualizarPagamento}
-                    />
+                    />}
                     {!!draft.registros?.Pagamentos?.length && (
                       <>
                         <h3>REGISTROS ANTERIORES</h3>
