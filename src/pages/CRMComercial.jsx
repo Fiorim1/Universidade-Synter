@@ -56,7 +56,6 @@ function EditorContato({value, onChange}) {
 }
 
 const fields = [
-  ["responsavel", "Atribuído a"],
   ["tags", "Tags"],
   ["prazo", "Prazo", "datetime-local"],
   ["origem", "Origem da oportunidade"],
@@ -98,7 +97,7 @@ function DocIcon({ name }) {
 
 export default function CRMComercial(){
  const {user,loading}=useAuth();
- if(loading)return <p>Carregando sessão...</p>;
+ if(loading && !user)return <div className="synter-crm"><Header/><section className="crm-hero"><div className="crm-container crm-hero-inner"><h1>CRM Comercial</h1><p>Organize suas oportunidades e acompanhe seus negócios em um único lugar.</p></div></section></div>;
  if(!user)return <p>Entre na sua conta para acessar o CRM.</p>;
  return <CRMConta key={user.id} user={user}/>;
 }
@@ -372,7 +371,7 @@ function CRMConta({user}) {
     return () =>
       window.removeEventListener("keydown", handler);
   }, [drawerOpen]);
-  if(!ready)return <div className="synter-crm"><Header/><p role="status">{error||"Carregando CRM..."}</p><button onClick={()=>window.location.reload()}>Tentar novamente</button></div>;
+
   return (
     <div className="synter-crm">
       <Header />
@@ -434,7 +433,14 @@ function CRMConta({user}) {
           </button>
           <button aria-pressed={view === "relatorios"} onClick={() => changeView("relatorios")}>Relatórios comerciais</button>
         </nav>
-        {view === "relatorios" ? <CRMRelatorios items={items} /> : <>
+        {!ready ? <div aria-busy={!error}>
+          {error ? <div className="crm-error" role="alert">{error}<button type="button" onClick={()=>window.location.reload()}>Tentar novamente</button></div> : <>
+            <div className="crm-section-heading"><div className="crm-heading-text"><h2>{view === "relatorios" ? "INTELIGÊNCIA COMERCIAL" : view === "fechados" ? "NEGÓCIOS FECHADOS" : view === "perdidos" ? "NEGÓCIOS PERDIDOS" : "FUNIL DE VENDAS"}</h2></div></div>
+            <div className="crm-board" role="status" aria-label="Sincronizando dados comerciais">
+              {(view === "relatorios" ? [["resumo","Resumo comercial"]] : columns.filter(([id])=>!target||id===target)).map(([id,label])=><section key={id} className="crm-column"><div className="crm-column-heading"><h3 className={`crm-status ${id}`}>{label}</h3></div><div aria-hidden="true" style={{height:48,background:"rgba(128,128,128,.12)",borderRadius:8,marginTop:12}} /></section>)}
+            </div>
+          </>}
+        </div> : view === "relatorios" ? <CRMRelatorios items={items} /> : <>
         <div className="crm-section-heading">
           <div className="crm-heading-text">
             <h2>
