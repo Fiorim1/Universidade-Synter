@@ -33,6 +33,7 @@ import x1ExcluirSenha from "../assets/x1exclusaosenhauser.png";
 import x1ConfigAudio from "../assets/x1configsom.png";
 import x1CadUser from "../assets/x1cadastrouser.png";
 import x1CadAdm from "../assets/x1cadadm.png";
+import resets2proneo from "../assets/resets2proneo.png"
 
 // ========================================
 // NOVA CAPA — CARREGAMENTO OPCIONAL
@@ -93,7 +94,7 @@ const videos = [
     descricao:
       "Aprenda o passo a passo para realizar corretamente o reset da fechadura digital Syrius S2 Pro Neo.",
     video: "https://youtube.com/shorts/mhr5Qkbd-5c",
-    capa: capaResetS2,
+    capa: resets2proneo,
   },
   {
     id: 21,
