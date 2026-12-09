@@ -1456,3 +1456,5 @@ and (max-height: 700px) {
 .synter-crm .crm-contact-display .crm-whatsapp {display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#eee;min-width:0;}
 .synter-crm .crm-contact-display .crm-whatsapp svg {color:#64c6a0;flex-shrink:0;}
 .synter-crm .crm-contact-display button {background:transparent;border:0;color:#aaa;padding:5px;cursor:pointer;}
+
+.synter-crm .crm-tag-row{display:flex;align-items:center;gap:6px}.synter-crm .crm-tag-row .crm-tag-option{flex:1;min-width:0}.synter-crm .crm-tag-trash{background:transparent;border:0;color:#aaa;padding:6px;cursor:pointer}.synter-crm .crm-tag-trash:hover{color:#ef9292}.synter-crm .crm-tag-trash svg{width:16px;height:16px}

@@ -1,4 +1,6 @@
-import { useState, useEffect } from "react";
+import { useAuth } from "../context/AuthContext";
+import { supabase } from "../services/supabaseClient";
+import { useState, useEffect, useRef } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import UserProfileButton from "../components/UserProfileButton";
@@ -12,8 +14,7 @@ import "../styles/CRMComercial.css";
 import "../styles/CRMComercialAbas.css";
 import CRMRelatorios, { FiltrosCRM, EncerramentoCRM, filtrarCRM, filtrosIniciais } from "../components/CRMRelatorios";
 const KEY = "synter-crm-comercial-v1";
-const SEQUENCE_KEY = `${KEY}-sequence`;
-const TAG_KEY = `${KEY}-tags`;
+
 
 function normalizarTags(value) {
   const values = Array.isArray(value) ? value : String(value || "").split(/[,;]+/);
@@ -29,7 +30,7 @@ function whatsappURL(value) {
   else if (!raw.startsWith("+") && !/^55\d{10,11}$/.test(digits)) return null;
   return /^[1-9]\d{9,14}$/.test(digits) ? `https://wa.me/${digits}` : null;
 }
-const categoriasTags = ["A fazer", "Em andamento", "Concluídos"];
+
 const coresTags = ["#e6a34d", "#ed7777", "#62b5eb", "#db8ebc", "#64c6a0", "#a6a0ee"];
 function TagPill({ nome, meta, onRemove }) {
   const cor = meta?.[nome.toLocaleLowerCase("pt-BR")]?.cor || coresTags[0];
@@ -39,49 +40,21 @@ function ContatoLink({ value }) {
   const url = whatsappURL(value);
   return url ? <a className="crm-whatsapp" href={url} target="_blank" rel="noopener noreferrer" title="Abrir WhatsApp" aria-label={`Abrir WhatsApp de ${value}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M20 11.5a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4Z"/><path d="M9 8c-2 2 3 7 5 6l1-1-2-1-1 1-2-2 1-1-1-2Z"/></svg>{value}</a> : null;
 }
-function EditorTags({ value, catalogo, meta, onCreate, onChange }) {
-  const [open, setOpen] = useState(false);
-  const [text, setText] = useState("");
-  const [categoria, setCategoria] = useState(categoriasTags[0]);
-  const [cor, setCor] = useState(coresTags[0]);
-  const selected = normalizarTags(value);
-  const names = normalizarTags(catalogo);
-  const key = t => t.toLocaleLowerCase("pt-BR");
-  const exists = names.find(t => key(t) === key(text.trim()));
-  function toggle(t) { onChange(selected.some(x => key(x) === key(t)) ? selected.filter(x => key(x) !== key(t)) : [...selected, t]); }
-  function add() {
-    const nome = text.trim();
-    if (!nome) return;
-    if (!exists) { if (!onCreate(nome, categoria, cor)) return; }
-    const t = exists || nome;
-    if (!selected.some(x => key(x) === key(t))) onChange([...selected, t]);
-    setText("");
-  }
-  return <div className="crm-tag-editor">
-    <div className="crm-tag-trigger"><div className="crm-tag-list">{selected.map(t => <TagPill key={t} nome={t} meta={meta} onRemove={() => toggle(t)} />)}</div><button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{selected.length ? "Selecionar tags" : "Selecionar ou criar tags"} <span>{open ? "⌃" : "⌄"}</span></button></div>
-    {open && <div className="crm-tag-menu">
-      <input aria-label="Buscar ou criar tag" placeholder="Buscar ou criar tag..." value={text} onChange={e => setText(e.target.value)} onKeyDown={e => {if(e.key === "Enter") {e.preventDefault(); add();}}}/>
-      {categoriasTags.map(c => <section className="crm-tag-group" key={c}><small>{c}</small>{names.filter(t => (meta[key(t)]?.categoria || categoriasTags[0]) === c && key(t).includes(key(text))).map(t => <button className="crm-tag-option" type="button" key={t} aria-pressed={selected.some(x => key(x) === key(t))} onClick={() => toggle(t)}><TagPill nome={t} meta={meta}/><span>{selected.some(x => key(x) === key(t)) ? "✓" : ""}</span></button>)}</section>)}
-      {text.trim() && !exists && <div className="crm-tag-new"><small>CRIAR NOVA TAG</small><select aria-label="Categoria da tag" value={categoria} onChange={e => setCategoria(e.target.value)}>{categoriasTags.map(c => <option key={c}>{c}</option>)}</select><div className="crm-tag-colors">{coresTags.map(c => <button key={c} type="button" aria-label={`Cor ${c}`} aria-pressed={cor === c} style={{background:c}} onClick={() => setCor(c)}>{cor === c ? "✓" : ""}</button>)}</div><button type="button" className="crm-tag-save" onClick={add}>+ Criar e selecionar</button></div>}
-      <button type="button" className="crm-tag-done" onClick={() => setOpen(false)}>Concluir seleção</button>
-    </div>}
-  </div>;
+function EditorTags({ value, catalogo, meta, onCreate, onDelete, onChange, disabled }) {
+  const [open,setOpen]=useState(false), [text,setText]=useState(""), [cor,setCor]=useState(coresTags[2]), [busy,setBusy]=useState(false);
+  const selected=normalizarTags(value), key=t=>t.toLocaleLowerCase("pt-BR"), names=normalizarTags(catalogo);
+  const exists=names.find(t=>key(t)===key(text.trim()));
+  const toggle=t=>onChange(selected.some(x=>key(x)===key(t))?selected.filter(x=>key(x)!==key(t)):[...selected,t]);
+  async function add(){if(busy||!text.trim()||disabled)return;setBusy(true);try{const t=exists||await onCreate(text.trim(),cor);if(t&&!selected.some(x=>key(x)===key(t)))onChange([...selected,t]);if(t)setText("");}finally{setBusy(false);}}
+  return <div className="crm-tag-editor"><div className="crm-tag-trigger"><div className="crm-tag-list">{selected.map(t=><TagPill key={t} nome={t} meta={meta} onRemove={disabled||busy?undefined:()=>toggle(t)}/>)}</div>{!disabled&&<button type="button" onClick={()=>setOpen(!open)} aria-expanded={open}>Selecionar tags <span>{open?"⌃":"⌄"}</span></button>}</div>
+  {open&&!disabled&&<div className="crm-tag-menu"><input maxLength={80} placeholder="Buscar ou criar tag..." value={text} onChange={e=>setText(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();add();}}}/><small>MINHAS TAGS</small>{names.filter(t=>key(t).includes(key(text))).map(t=><div className="crm-tag-row" key={t}><button type="button" className="crm-tag-option" disabled={busy} aria-pressed={selected.some(x=>key(x)===key(t))} onClick={()=>toggle(t)}><TagPill nome={t} meta={meta}/><span>{selected.some(x=>key(x)===key(t))?"✓":""}</span></button><button type="button" className="crm-tag-trash" disabled={busy} aria-label={`Excluir ${t}`} onClick={async()=>{if(!window.confirm(`Excluir a tag ${t} de todos os seus negócios?`))return;setBusy(true);try{await onDelete(t);}finally{setBusy(false);}}}><DocIcon name="trash"/></button></div>)}
+  {text.trim()&&!exists&&<div className="crm-tag-new"><small>CRIAR NOVA TAG</small><div className="crm-tag-colors">{coresTags.map(c=><button type="button" key={c} style={{background:c}} aria-label={`Cor ${c}`} aria-pressed={cor===c} onClick={()=>setCor(c)}>{cor===c?"✓":""}</button>)}</div><button type="button" disabled={busy} onClick={add}>+ Criar e selecionar</button></div>}<button type="button" className="crm-tag-done" onClick={()=>setOpen(false)}>Concluir seleção</button></div>}</div>;
 }
 function EditorContato({value, onChange}) {
   const [editing, setEditing] = useState(false);
   return <div className="crm-contact-editor">{whatsappURL(value) && !editing ? <div className="crm-contact-display"><ContatoLink value={value}/><button type="button" onClick={() => setEditing(true)} aria-label="Editar telefone">✎</button></div> : <input type="tel" aria-label="Telefone do contato" placeholder="(48) 99999-9999" value={value ?? ""} onChange={e => onChange(e.target.value)} onBlur={() => setEditing(false)} onKeyDown={e => {if(e.key === "Enter") {e.preventDefault(); e.currentTarget.blur();}}}/>}</div>;
 }
 
-function proximoCodigo(items) {
-  const ultimo = items.reduce((max, item) => {
-    const match = /^SYN-CRM-(\d+)$/.exec(item.codigoComercial || "");
-    return match ? Math.max(max, Number(match[1])) : max;
-  }, 0);
-  const contador = Number(localStorage.getItem(SEQUENCE_KEY)) || 0;
-  const next = Math.max(ultimo, contador) + 1;
-  localStorage.setItem(SEQUENCE_KEY, String(next));
-  return `SYN-CRM-${String(next).padStart(7, "0")}`;
-}
 const fields = [
   ["responsavel", "Atribuído a"],
   ["tags", "Tags"],
@@ -123,34 +96,23 @@ function DocIcon({ name }) {
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
 }
 
-export default function CRMComercial() {
-  const [profileOpen, setProfileOpen] = useState(false);
-  const [items, setItems] = useState(() => {
-    try {
-      const data = JSON.parse(
-        localStorage.getItem(KEY) || "[]"
-      );
-      if (!Array.isArray(data)) return [];
-      return data.map((item) => item.codigoComercial ? item : {
-        ...item,
-        codigoComercial: proximoCodigo(data),
-      });
-    } catch {
-      return [];
-    }
-  });
-  const [tagCatalog, setTagCatalog] = useState(() => {
-    try { return normalizarTags(JSON.parse(localStorage.getItem(TAG_KEY) || "[]")); } catch { return []; }
-  });
-  const [tagMeta, setTagMeta] = useState(() => { try { return JSON.parse(localStorage.getItem(TAG_KEY + "-meta") || "{}") || {}; } catch { return {}; } });
-  function criarTag(nome, categoria, cor) {
-    const next = normalizarTags([...catalogoTags, nome]);
-    const meta = {...tagMeta, [nome.toLocaleLowerCase("pt-BR")]: {categoria, cor}};
-    try { localStorage.setItem(TAG_KEY + "-meta", JSON.stringify(meta)); localStorage.setItem(TAG_KEY, JSON.stringify(next)); }
-    catch { alert("Não foi possível salvar a tag."); return false; }
-    setTagMeta(meta); setTagCatalog(next); return true;
-  }
-  const catalogoTags = normalizarTags([...tagCatalog, ...items.flatMap(n => normalizarTags(n.tags))]);
+export default function CRMComercial(){
+ const {user,loading}=useAuth();
+ if(loading)return <p>Carregando sessão...</p>;
+ if(!user)return <p>Entre na sua conta para acessar o CRM.</p>;
+ return <CRMConta key={user.id} user={user}/>;
+}
+function CRMConta({user}) {
+  const [profileOpen,setProfileOpen]=useState(false);
+  const [items,setItems]=useState([]), [tags,setTags]=useState([]), [ready,setReady]=useState(false), [busy,setBusy]=useState(false);
+  const lock=useRef(false);
+  const catalogoTags=tags.map(t=>t.nome);
+  const tagMeta=Object.fromEntries(tags.map(t=>[t.nome.toLocaleLowerCase("pt-BR"),t]));
+  const decode=r=>({...r.dados,id:r.id,owner_id:r.user_id,codigoComercial:`SYN-CRM-${String(r.codigo).padStart(7,"0")}`});
+  async function load(){const [a,b,c]=await Promise.all([supabase.from("crm_negocios").select("*").order("codigo",{ascending:false}).limit(1000),supabase.from("crm_tags").select("*").eq("user_id",user.id).order("nome"),supabase.from("crm_negocio_tags_privadas").select("negocio_id,tags").limit(1000)]);if(a.error||b.error||c.error)throw a.error||b.error||c.error;const m=new Map(c.data.map(x=>[x.negocio_id,x.tags]));return [a.data.map(r=>({...decode(r),tags:m.get(r.id)||[]})),b.data];}
+  async function criarTag(nome,cor){const {data,error}=await supabase.from("crm_tags").insert({nome,cor,user_id:user.id}).select().single();if(error){alert(error.message);return null;}setTags(old=>[...old,data]);return data.nome;}
+  async function excluirTag(nome){const t=tags.find(x=>x.nome===nome);if(!t)return;const {error}=await supabase.from("crm_tags").delete().eq("id",t.id);if(error){alert(error.message);return;}const clean=n=>n.owner_id===user.id?{...n,tags:normalizarTags(n.tags).filter(x=>x.toLocaleLowerCase("pt-BR")!==nome.toLocaleLowerCase("pt-BR"))}:n;setTags(old=>old.filter(x=>x.id!==t.id));setItems(old=>old.map(clean));setDraft(old=>old?clean(old):old);}
+  async function excluirNegocio(id){if(lock.current)return;lock.current=true;try{const {error}=await supabase.from("crm_negocios").delete().eq("id",id).select("id").single();if(error)throw error;setItems(old=>old.filter(x=>x.id!==id));}catch(e){alert(e.message);}finally{lock.current=false;}}
   const [error, setError] = useState("");
   const [active, setActive] = useState(null);
   const [view, setView] = useState("funil");
@@ -176,14 +138,7 @@ export default function CRMComercial() {
     setSearch("");
     setFiltros(filtrosIniciais);
   }
-  useEffect(() => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(items));
-      setError("");
-    } catch {
-      setError("Não foi possível salvar os dados.");
-    }
-  }, [items]);
+  useEffect(()=>{let alive=true;load().then(([a,b])=>{if(alive){setItems(a);setTags(b);setReady(true);}}).catch(e=>{if(alive)setError(e.message);});return()=>{alive=false;};},[user.id]);
   function open(n) {
     setDraft({
       ...n,
@@ -203,15 +158,10 @@ export default function CRMComercial() {
     setNote("");
   }
   function add(status) {
-    let codigoComercial;
-    try {
-      codigoComercial = proximoCodigo(items);
-    } catch {
-      setError("Não foi possível gerar o código do negócio.");
-      return;
-    }
+    if(!ready)return;
     open({
-      codigoComercial,
+      codigoComercial: "Gerado ao salvar",
+      owner_id: user.id,
       id: crypto.randomUUID(),
       titulo: "",
       status,
@@ -265,8 +215,9 @@ export default function CRMComercial() {
     setDraft(d => d.status === status ? d : { ...d, status, encerramento: {} });
     setTab("Gerais");
   }
-  function save(e) {
+  async function save(e) {
     e.preventDefault();
+    if(lock.current||!ready)return;
     if (!draft.titulo.trim()) {
       setTab("Gerais");
       return;
@@ -335,27 +286,13 @@ export default function CRMComercial() {
         : draft.valor,
       historico,
     };
-    const nextItems = previous
-      ? items.map((n) =>
-          n.id === saved.id ? saved : n
-        )
-      : [...items, saved];
+    lock.current=true;setBusy(true);
     try {
-      localStorage.setItem(
-        KEY,
-        JSON.stringify(nextItems)
-      );
-      setItems(nextItems);
-      const nextTags = normalizarTags([...catalogoTags, ...saved.tags]);
-      setTagCatalog(nextTags);
-      try { localStorage.setItem(TAG_KEY, JSON.stringify(nextTags)); } catch { /* Tags remain stored with the deal. */ }
-      setError("");
-      setDraft(null);
-    } catch {
-      alert(
-        "Não foi possível salvar o negócio. Verifique o espaço de armazenamento."
-      );
-    }
+      const {id,owner_id,codigoComercial,...dados}=saved;
+      const query=previous?supabase.from("crm_negocios").update({dados}).eq("id",id):supabase.from("crm_negocios").insert({id,user_id:user.id,dados});
+      const {data,error}=await query.select().single();if(error)throw error;
+      const row={...decode(data),tags:owner_id===user.id?normalizarTags(saved.tags):[]};setItems(old=>previous?old.map(n=>n.id===id?row:n):[...old,row]);setDraft(null);setError("");
+    }catch(e){alert("Não foi possível salvar: "+e.message);}finally{lock.current=false;setBusy(false);}
   }
   function addNote() {
     if (!note.trim()) return;
@@ -390,7 +327,7 @@ export default function CRMComercial() {
     for (const f of files) {
       if (f.size > 1024 * 1024) {
         alert(
-          "Limite de 1 MB por arquivo nesta versão local."
+          "Limite de 1 MB por arquivo."
         );
         continue;
       }
@@ -435,6 +372,7 @@ export default function CRMComercial() {
     return () =>
       window.removeEventListener("keydown", handler);
   }, [drawerOpen]);
+  if(!ready)return <div className="synter-crm"><Header/><p role="status">{error||"Carregando CRM..."}</p><button onClick={()=>window.location.reload()}>Tentar novamente</button></div>;
   return (
     <div className="synter-crm">
       <Header />
@@ -654,7 +592,7 @@ export default function CRMComercial() {
                           {n.produtos.length} itens cadastrados
                         </small>
                       )}
-                      {!!normalizarTags(n.tags).length && <div className="crm-tag-list">{normalizarTags(n.tags).map(t => <TagPill key={t} nome={t} meta={tagMeta}/>)}</div>}
+                      {!!normalizarTags(n.tags).length && <div className="crm-tag-list">{normalizarTags(n.tags).map(t => <TagPill key={t} nome={t} meta={n.owner_id===user.id?tagMeta:{}}/>)}</div>}
                       <ContatoLink value={n.contato} />
                       {/* CONDIÇÃO NO CARD */}
                       {!!n.pagamento?.codigo && (
@@ -675,11 +613,7 @@ export default function CRMComercial() {
                             if (
                               window.confirm("Excluir negócio?")
                             ) {
-                              setItems((old) =>
-                                old.filter(
-                                  (x) => x.id !== n.id
-                                )
-                              );
+                              excluirNegocio(n.id);
                             }
                           }}
                         >
@@ -817,7 +751,7 @@ export default function CRMComercial() {
                       </span>
                     </label>
                     {fields.map(([key, label, type]) => key === "tags" || key === "contato" ? (
-                      <div className="crm-custom-field" key={key}><span>{label}</span>{key === "tags" ? <EditorTags key={draft.id} value={draft.tags} catalogo={catalogoTags} meta={tagMeta} onCreate={criarTag} onChange={v => change("tags", v)} /> : <EditorContato key={draft.id} value={draft.contato} onChange={v => change("contato", v)}/>}</div>
+                      <div className="crm-custom-field" key={key}><span>{label}</span>{key === "tags" ? <EditorTags key={draft.id} value={draft.tags} catalogo={catalogoTags} meta={tagMeta} onCreate={criarTag} onDelete={excluirTag} disabled={draft.owner_id!==user.id} onChange={v => change("tags", v)} /> : <EditorContato key={draft.id} value={draft.contato} onChange={v => change("contato", v)}/>}</div>
                     ) : (
                       <label key={key}>
                         {label}
@@ -1027,7 +961,7 @@ export default function CRMComercial() {
               </button>
               <button
                 type="submit"
-                className="crm-save"
+                className="crm-save" disabled={busy}
               >
                 Salvar negócio
               </button>
