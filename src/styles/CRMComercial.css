@@ -1458,3 +1458,28 @@ and (max-height: 700px) {
 .synter-crm .crm-contact-display button {background:transparent;border:0;color:#aaa;padding:5px;cursor:pointer;}
 
 .synter-crm .crm-tag-row{display:flex;align-items:center;gap:6px}.synter-crm .crm-tag-row .crm-tag-option{flex:1;min-width:0}.synter-crm .crm-tag-trash{background:transparent;border:0;color:#aaa;padding:6px;cursor:pointer}.synter-crm .crm-tag-trash:hover{color:#ef9292}.synter-crm .crm-tag-trash svg{width:16px;height:16px}
+
+/* TAGS — USABILIDADE MOBILE */
+@media screen and (max-width: 768px) {
+  .synter-crm .crm-drawer .crm-tag-editor { gap: 6px; width: 100%; }
+  .synter-crm .crm-drawer .crm-tag-trigger { padding: 6px 10px; }
+  .synter-crm .crm-drawer .crm-tag-list { gap: 8px; margin: 0; }
+  .synter-crm .crm-drawer .crm-tag-list:empty { display: none; }
+  .synter-crm .crm-drawer .crm-tag { font-size: 13px; padding: 6px 10px; min-height: 30px; }
+  .synter-crm .crm-drawer .crm-tag-list .crm-tag { padding-right: 0; }
+  .synter-crm .crm-drawer .crm-tag button { min-width: 44px; min-height: 44px; padding: 0; font-size: 20px; border: 0; background: transparent; }
+  .synter-crm .crm-drawer .crm-tag-trigger > button { min-height: 44px; padding: 8px 2px; font-size: 14px; }
+  .synter-crm .crm-drawer .crm-tag-menu { display: flex; flex-direction: column; gap: 6px; padding: 10px; max-height: min(48dvh, 360px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .synter-crm .crm-drawer .crm-tag-menu > * { flex-shrink: 0; }
+  .synter-crm .crm-drawer .crm-tag-menu > input { position: sticky; top: -10px; z-index: 2; background: #202022; }
+  .synter-crm .crm-drawer .crm-tag-menu > small { font-size: 11px; letter-spacing: .6px; padding: 6px 2px; color: #aaa; }
+  .synter-crm .crm-drawer .crm-tag-row { gap: 4px; min-height: 48px; }
+  .synter-crm .crm-drawer .crm-tag-row .crm-tag-option { min-height: 48px; padding: 7px; border-radius: 8px; gap: 8px; }
+  .synter-crm .crm-drawer .crm-tag-trash { flex: 0 0 44px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 8px; }
+  .synter-crm .crm-drawer .crm-tag-trash svg { width: 19px; height: 19px; }
+  .synter-crm .crm-drawer .crm-tag-new { gap: 10px; padding-top: 8px; border-top: 1px solid #383838; }
+  .synter-crm .crm-drawer .crm-tag-colors { gap: 8px; }
+  .synter-crm .crm-drawer .crm-tag-colors button { width: 44px; height: 44px; min-height: 44px; padding: 0; }
+  .synter-crm .crm-drawer .crm-tag-new > button { min-height: 44px; }
+  .synter-crm .crm-drawer .crm-tag-done { position: sticky; bottom: -10px; z-index: 2; min-height: 46px; background: #f5f5f5; color: #111; font-weight: 700; box-shadow: 0 -5px 10px #1b1b1d; }
+}
