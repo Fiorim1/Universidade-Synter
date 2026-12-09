@@ -85,13 +85,13 @@ import F25 from "../assets/f25.png";
 import F26 from "../assets/f26.png";
 import F27 from "../assets/f27.png";
 import F28 from "../assets/f28.png";
-import DOB304_1 from "../assets/image(20261209-183329).webp";
-import DOB304_2 from "../assets/image(20261209-183753).webp";
-import DOB304_3 from "../assets/image(20261209-184119).webp";
-import DOB304_4 from "../assets/image(20261209-184141).webp";
-import DOB304_5 from "../assets/image(20261209-184355).webp";
-import DOB304_6 from "../assets/image(20261209-184547).webp";
-import DOB304_7 from "../assets/image(20261209-184719).webp";
+import DOB304_1 from "../assets/image(20261209-191835).webp";
+import DOB304_2 from "../assets/image(20261209-192203).webp";
+import DOB304_3 from "../assets/image(20261209-194717).webp";
+import DOB304_4 from "../assets/image(20261209-194843).webp";
+import DOB304_5 from "../assets/image(20261209-194923).webp";
+import DOB304_6 from "../assets/image(20261209-195047).webp";
+import DOB304_7 from "../assets/image(20261209-195140).webp";
 /* ==========================================
    MANUAIS PDF
 ========================================== */
@@ -399,8 +399,8 @@ const PRODUTOS = [
   { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_5, title: "Pino simples, raio 16 — 3″ × 2½″", acabamento: "Polido / Escovado / Preto", pdf: null },
   { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_6, title: "Pino simples, canto reto — ½″", acabamento: "Polido / Escovado / Preto", pdf: null },
   { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_6, title: "Pino simples, canto reto — 2″", acabamento: "Polido / Escovado / Preto", pdf: null },
-  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_7, title: "Pino pivotante — 150 kg", acabamento: "Escovado / Preto (sob consulta)", pdf: null },
-  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_7, title: "Pino pivotante — 300 kg", acabamento: "Escovado / Preto (sob consulta)", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_7, title: "Pino pivotante — 150 kg", acabamento: "Escovado / Preto", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_7, title: "Pino pivotante — 300 kg", acabamento: "Escovado / Preto", pdf: null },
   /* FERRAGENS */
   {
     categoria: "ferragens",
