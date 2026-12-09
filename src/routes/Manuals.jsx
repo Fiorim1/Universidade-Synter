@@ -85,6 +85,13 @@ import F25 from "../assets/f25.png";
 import F26 from "../assets/f26.png";
 import F27 from "../assets/f27.png";
 import F28 from "../assets/f28.png";
+import DOB304_1 from "../assets/image(20261209-183329).webp";
+import DOB304_2 from "../assets/image(20261209-183753).webp";
+import DOB304_3 from "../assets/image(20261209-184119).webp";
+import DOB304_4 from "../assets/image(20261209-184141).webp";
+import DOB304_5 from "../assets/image(20261209-184355).webp";
+import DOB304_6 from "../assets/image(20261209-184547).webp";
+import DOB304_7 from "../assets/image(20261209-184719).webp";
 /* ==========================================
    MANUAIS PDF
 ========================================== */
@@ -378,6 +385,22 @@ const PRODUTOS = [
     title: "Fechadura Rolete",
     pdf: null,
   },
+  /* DOBRADIÇAS — INOX 304 PREMIUM */
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_1, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_2, title: "Com rolamento, canto reto — 3½″ × 3″", acabamento: "Polido / Escovado", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_2, title: "Com rolamento, canto reto — 3″ × 2½″", acabamento: "Polido / Escovado", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_3, title: "Com rolamento, raio 16 — 3½″ × 3″", acabamento: "Polido / Escovado", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_3, title: "Com rolamento, raio 16 — 3″ × 2½″", acabamento: "Polido / Escovado", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_4, title: "Pino simples, canto reto — 2½″", acabamento: "Polido / Escovado / Preto", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_4, title: "Pino simples, canto reto — 3″", acabamento: "Polido / Escovado / Preto", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_4, title: "Pino simples, canto reto — 3½″", acabamento: "Polido / Escovado / Preto", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_4, title: "Pino simples, canto reto — 3″ × 2½″", acabamento: "Polido / Escovado / Preto", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_4, title: "Pino simples, canto reto — 3″ × 3″", acabamento: "Polido / Escovado / Preto", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_5, title: "Pino simples, raio 16 — 3″ × 2½″", acabamento: "Polido / Escovado / Preto", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_6, title: "Pino simples, canto reto — ½″", acabamento: "Polido / Escovado / Preto", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_6, title: "Pino simples, canto reto — 2″", acabamento: "Polido / Escovado / Preto", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_7, title: "Pino pivotante — 150 kg", acabamento: "Escovado / Preto (sob consulta)", pdf: null },
+  { categoria: "dobradicas", linha: "INOX 304 PREMIUM", image: DOB304_7, title: "Pino pivotante — 300 kg", acabamento: "Escovado / Preto (sob consulta)", pdf: null },
   /* FERRAGENS */
   {
     categoria: "ferragens",
@@ -555,11 +578,13 @@ const CATEGORIAS = [
   { id: "todos", nome: "Todos" },
   { id: "digitais", nome: "Digitais" },
   { id: "mecanicos", nome: "Mecânicos" },
+  { id: "dobradicas", nome: "Dobradiças" },
   { id: "ferragens", nome: "Ferragens" },
 ];
 const NOMES_CATEGORIAS = {
   digitais: "Produtos Digitais",
   mecanicos: "Produtos Mecânicos",
+  dobradicas: "Dobradiças",
   ferragens: "Ferragens",
 };
 /* ==========================================
@@ -627,6 +652,7 @@ function BotaoManualMobile({ produto }) {
       </span>
       <span className="manual-mobile-item-info">
         <strong>{produto.title}</strong>
+        {produto.linha && <small>{produto.linha}</small>}
         <small>
           {produto.pdf
             ? "Manual disponível"
@@ -678,7 +704,7 @@ function Manuals() {
               categoria === "todos" ||
               item.categoria === categoria
           )
-          .map((item) => identificarLinha(item.title))
+          .map((item) => (item.linha || identificarLinha(item.title)))
       ),
     ].sort((a, b) => a.localeCompare(b, "pt-BR"));
   }, [categoria]);
@@ -688,7 +714,7 @@ function Manuals() {
   const produtosDesktop = useMemo(() => {
     const termo = normalizar(busca.trim());
     return PRODUTOS.filter((item) =>
-      normalizar(item.title).includes(termo)
+      normalizar([item.title, item.linha, item.acabamento, item.categoria].filter(Boolean).join(" ")).includes(termo)
     );
   }, [busca]);
   /* ========================================
@@ -704,7 +730,7 @@ function Manuals() {
       }
       if (
         linha !== "todas" &&
-        identificarLinha(item.title) !== linha
+        (item.linha || identificarLinha(item.title)) !== linha
       ) {
         return false;
       }
@@ -949,6 +975,8 @@ function Manuals() {
                     ? "digials-products"
                     : grupo.id === "mecanicos"
                     ? "mechanical-products"
+                    : grupo.id === "dobradicas"
+                    ? "hinge-products"
                     : "ironwork"
                 }
               >
@@ -982,6 +1010,7 @@ function Manuals() {
                     )}
                   </div>
                 )}
+                {grupo.id === "dobradicas" && <h5 className="manuals-hinge-line">LINHA INOX 304 PREMIUM</h5>}
                 <div className="cards-manuals">
                   {produtosGrupo.map((produto) => (
                     <CardsDashboard

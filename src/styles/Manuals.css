@@ -980,3 +980,7 @@
     transition: none;
   }
 }
+/* DOBRADIÇAS */
+.manuals-page .hinge-products { width: 100%; min-width: 0; margin-bottom: 75px; }
+.manuals-page .manuals-hinge-line { margin: 0 0 20px; font-size: 13px; letter-spacing: 1px; color: #ddd; }
+@media (max-width: 750px) { .manuals-page .hinge-products { margin-bottom: 52px; } }
