@@ -1437,3 +1437,22 @@ and (max-height: 700px) {
 .synter-crm .crm-whatsapp { display:inline-block; color:#81d9a5; text-decoration:underline; font-size:13px; overflow-wrap:anywhere; margin:4px 0; }
 .synter-crm .crm-whatsapp:hover { color:#b1f3cc; }
 @media(max-width:768px) { .synter-crm .crm-custom-field { grid-template-columns: minmax(0,1fr); margin:0; } .synter-crm .crm-tag-create button { min-height:44px; } }
+
+/* TAGS — SELETOR AGRUPADO */
+.synter-crm .crm-tag { border:0; border-radius:999px; background:color-mix(in srgb,var(--tag-color) 20%,#191919); color:var(--tag-color); padding:4px 9px; font-size:12px; }
+.synter-crm .crm-tag i { width:7px;height:7px;border-radius:50%;background:var(--tag-color);flex-shrink:0; }
+.synter-crm .crm-tag-trigger,.synter-crm .crm-tag-menu {border:1px solid #383838;border-radius:9px;background:#1b1b1d;padding:8px;min-width:0;}
+.synter-crm .crm-tag-trigger > button,.synter-crm .crm-tag-option {display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:0;color:#bbb;text-align:left;padding:8px;cursor:pointer;}
+.synter-crm .crm-tag-menu {box-shadow:0 8px 24px #0005;display:grid;gap:8px;}
+.synter-crm .crm-tag-menu input,.synter-crm .crm-tag-menu select {width:100%;box-sizing:border-box;}
+.synter-crm .crm-tag-group {border-bottom:1px solid #333;padding:5px 0 8px;}
+.synter-crm .crm-tag-group small,.synter-crm .crm-tag-new small {display:block;color:#aaa;font-size:11px;padding:4px 8px;}
+.synter-crm .crm-tag-option:hover,.synter-crm .crm-tag-option[aria-pressed=true] {background:#292929;border-radius:6px;}
+.synter-crm .crm-tag-new {display:grid;gap:8px;}
+.synter-crm .crm-tag-colors {display:flex;flex-wrap:wrap;gap:8px;}
+.synter-crm .crm-tag-colors button {width:28px;height:28px;padding:0;border-radius:50%;color:#111;border:1px solid #555;cursor:pointer;}
+.synter-crm .crm-tag-save,.synter-crm .crm-tag-done {width:100%;padding:9px;border-radius:6px;cursor:pointer;}
+.synter-crm .crm-contact-display {display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #383838;border-radius:8px;background:#1b1b1d;padding:5px 10px;}
+.synter-crm .crm-contact-display .crm-whatsapp {display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#eee;min-width:0;}
+.synter-crm .crm-contact-display .crm-whatsapp svg {color:#64c6a0;flex-shrink:0;}
+.synter-crm .crm-contact-display button {background:transparent;border:0;color:#aaa;padding:5px;cursor:pointer;}

@@ -29,24 +29,47 @@ function whatsappURL(value) {
   else if (!raw.startsWith("+") && !/^55\d{10,11}$/.test(digits)) return null;
   return /^[1-9]\d{9,14}$/.test(digits) ? `https://wa.me/${digits}` : null;
 }
+const categoriasTags = ["A fazer", "Em andamento", "Concluídos"];
+const coresTags = ["#e6a34d", "#ed7777", "#62b5eb", "#db8ebc", "#64c6a0", "#a6a0ee"];
+function TagPill({ nome, meta, onRemove }) {
+  const cor = meta?.[nome.toLocaleLowerCase("pt-BR")]?.cor || coresTags[0];
+  return <span className="crm-tag" style={{"--tag-color": cor}}><i aria-hidden="true" />{nome}{onRemove && <button type="button" aria-label={`Remover ${nome}`} onClick={onRemove}>×</button>}</span>;
+}
 function ContatoLink({ value }) {
   const url = whatsappURL(value);
-  return url ? <a className="crm-whatsapp" href={url} target="_blank" rel="noopener noreferrer" title="Abrir conversa no WhatsApp">{value} ↗ WhatsApp</a> : null;
+  return url ? <a className="crm-whatsapp" href={url} target="_blank" rel="noopener noreferrer" title="Abrir WhatsApp" aria-label={`Abrir WhatsApp de ${value}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M20 11.5a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4Z"/><path d="M9 8c-2 2 3 7 5 6l1-1-2-1-1 1-2-2 1-1-1-2Z"/></svg>{value}</a> : null;
 }
-function EditorTags({ value, catalogo, onChange }) {
+function EditorTags({ value, catalogo, meta, onCreate, onChange }) {
+  const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
+  const [categoria, setCategoria] = useState(categoriasTags[0]);
+  const [cor, setCor] = useState(coresTags[0]);
   const selected = normalizarTags(value);
-  const available = normalizarTags(catalogo).filter(t => !selected.some(x => x.toLocaleLowerCase("pt-BR") === t.toLocaleLowerCase("pt-BR")));
+  const names = normalizarTags(catalogo);
+  const key = t => t.toLocaleLowerCase("pt-BR");
+  const exists = names.find(t => key(t) === key(text.trim()));
+  function toggle(t) { onChange(selected.some(x => key(x) === key(t)) ? selected.filter(x => key(x) !== key(t)) : [...selected, t]); }
   function add() {
-    if (!text.trim()) return;
-    onChange(normalizarTags([...selected, ...normalizarTags(text)]));
+    const nome = text.trim();
+    if (!nome) return;
+    if (!exists) { if (!onCreate(nome, categoria, cor)) return; }
+    const t = exists || nome;
+    if (!selected.some(x => key(x) === key(t))) onChange([...selected, t]);
     setText("");
   }
   return <div className="crm-tag-editor">
-    <div className="crm-tag-list">{selected.map(t => <span className="crm-tag" key={t}>{t}<button type="button" aria-label={`Remover tag ${t}`} onClick={() => onChange(selected.filter(x => x !== t))}>×</button></span>)}</div>
-    <div className="crm-tag-create"><input aria-label="Nova tag" placeholder="Digite uma tag" value={text} onChange={e => setText(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); add(); } }} /><button type="button" disabled={!text.trim()} onClick={add}>+ Criar</button></div>
-    {!!available.length && <select aria-label="Selecionar tag existente" value="" onChange={e => { if (e.target.value) onChange(normalizarTags([...selected, e.target.value])); }}><option value="">Selecionar tag existente</option>{available.map(t => <option key={t} value={t}>{t}</option>)}</select>}
+    <div className="crm-tag-trigger"><div className="crm-tag-list">{selected.map(t => <TagPill key={t} nome={t} meta={meta} onRemove={() => toggle(t)} />)}</div><button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{selected.length ? "Selecionar tags" : "Selecionar ou criar tags"} <span>{open ? "⌃" : "⌄"}</span></button></div>
+    {open && <div className="crm-tag-menu">
+      <input aria-label="Buscar ou criar tag" placeholder="Buscar ou criar tag..." value={text} onChange={e => setText(e.target.value)} onKeyDown={e => {if(e.key === "Enter") {e.preventDefault(); add();}}}/>
+      {categoriasTags.map(c => <section className="crm-tag-group" key={c}><small>{c}</small>{names.filter(t => (meta[key(t)]?.categoria || categoriasTags[0]) === c && key(t).includes(key(text))).map(t => <button className="crm-tag-option" type="button" key={t} aria-pressed={selected.some(x => key(x) === key(t))} onClick={() => toggle(t)}><TagPill nome={t} meta={meta}/><span>{selected.some(x => key(x) === key(t)) ? "✓" : ""}</span></button>)}</section>)}
+      {text.trim() && !exists && <div className="crm-tag-new"><small>CRIAR NOVA TAG</small><select aria-label="Categoria da tag" value={categoria} onChange={e => setCategoria(e.target.value)}>{categoriasTags.map(c => <option key={c}>{c}</option>)}</select><div className="crm-tag-colors">{coresTags.map(c => <button key={c} type="button" aria-label={`Cor ${c}`} aria-pressed={cor === c} style={{background:c}} onClick={() => setCor(c)}>{cor === c ? "✓" : ""}</button>)}</div><button type="button" className="crm-tag-save" onClick={add}>+ Criar e selecionar</button></div>}
+      <button type="button" className="crm-tag-done" onClick={() => setOpen(false)}>Concluir seleção</button>
+    </div>}
   </div>;
+}
+function EditorContato({value, onChange}) {
+  const [editing, setEditing] = useState(false);
+  return <div className="crm-contact-editor">{whatsappURL(value) && !editing ? <div className="crm-contact-display"><ContatoLink value={value}/><button type="button" onClick={() => setEditing(true)} aria-label="Editar telefone">✎</button></div> : <input type="tel" aria-label="Telefone do contato" placeholder="(48) 99999-9999" value={value ?? ""} onChange={e => onChange(e.target.value)} onBlur={() => setEditing(false)} onKeyDown={e => {if(e.key === "Enter") {e.preventDefault(); e.currentTarget.blur();}}}/>}</div>;
 }
 
 function proximoCodigo(items) {
@@ -119,6 +142,14 @@ export default function CRMComercial() {
   const [tagCatalog, setTagCatalog] = useState(() => {
     try { return normalizarTags(JSON.parse(localStorage.getItem(TAG_KEY) || "[]")); } catch { return []; }
   });
+  const [tagMeta, setTagMeta] = useState(() => { try { return JSON.parse(localStorage.getItem(TAG_KEY + "-meta") || "{}") || {}; } catch { return {}; } });
+  function criarTag(nome, categoria, cor) {
+    const next = normalizarTags([...catalogoTags, nome]);
+    const meta = {...tagMeta, [nome.toLocaleLowerCase("pt-BR")]: {categoria, cor}};
+    try { localStorage.setItem(TAG_KEY + "-meta", JSON.stringify(meta)); localStorage.setItem(TAG_KEY, JSON.stringify(next)); }
+    catch { alert("Não foi possível salvar a tag."); return false; }
+    setTagMeta(meta); setTagCatalog(next); return true;
+  }
   const catalogoTags = normalizarTags([...tagCatalog, ...items.flatMap(n => normalizarTags(n.tags))]);
   const [error, setError] = useState("");
   const [active, setActive] = useState(null);
@@ -623,7 +654,7 @@ export default function CRMComercial() {
                           {n.produtos.length} itens cadastrados
                         </small>
                       )}
-                      {!!normalizarTags(n.tags).length && <div className="crm-tag-list">{normalizarTags(n.tags).map(t => <span className="crm-tag" key={t}>{t}</span>)}</div>}
+                      {!!normalizarTags(n.tags).length && <div className="crm-tag-list">{normalizarTags(n.tags).map(t => <TagPill key={t} nome={t} meta={tagMeta}/>)}</div>}
                       <ContatoLink value={n.contato} />
                       {/* CONDIÇÃO NO CARD */}
                       {!!n.pagamento?.codigo && (
@@ -786,7 +817,7 @@ export default function CRMComercial() {
                       </span>
                     </label>
                     {fields.map(([key, label, type]) => key === "tags" || key === "contato" ? (
-                      <div className="crm-custom-field" key={key}><span>{label}</span>{key === "tags" ? <EditorTags key={draft.id} value={draft.tags} catalogo={catalogoTags} onChange={v => change("tags", v)} /> : <div className="crm-contact-editor"><input type="tel" aria-label="Telefone do contato" placeholder="(48) 99999-9999" value={draft.contato ?? ""} onChange={e => change("contato", e.target.value)} /><ContatoLink value={draft.contato} /></div>}</div>
+                      <div className="crm-custom-field" key={key}><span>{label}</span>{key === "tags" ? <EditorTags key={draft.id} value={draft.tags} catalogo={catalogoTags} meta={tagMeta} onCreate={criarTag} onChange={v => change("tags", v)} /> : <EditorContato key={draft.id} value={draft.contato} onChange={v => change("contato", v)}/>}</div>
                     ) : (
                       <label key={key}>
                         {label}
