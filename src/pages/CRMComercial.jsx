@@ -8,7 +8,7 @@ import Profile from "../components/Profile";
 import CRMProdutos, {
   calcularTotalProdutos,
 } from "../components/CRMProdutos";
-import CRMTarefas from "../components/CRMTarefas";
+import { CRMTarefas } from "../components/CRMTarefas";
 import CRMPagamentos from "../components/CRMPagamentos";
 import "../styles/CRMComercial.css";
 import "../styles/CRMComercialAbas.css";
