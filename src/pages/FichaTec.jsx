@@ -94,6 +94,9 @@ import DOB304_4 from "../assets/image(20261209-194843).png";
 import DOB304_5 from "../assets/image(20261209-194923).png";
 import DOB304_6 from "../assets/image(20261209-195047).png";
 import DOB304_7 from "../assets/image(20261209-195140).png";
+import DOB201_1 from "../assets/image(20261211-132734).webp";
+import DOB201_2 from "../assets/image(20261211-132812).webp";
+import DOB201_3 from "../assets/image(20261211-132835).webp";
 // ==========================================
 // PDFS — NAVIS
 // ==========================================
@@ -384,6 +387,11 @@ const DOBRADICAS = [
   { linha: "INOX 304 PREMIUM", image: DOB304_6, title: "Pino simples, canto reto — 2″", acabamento: "Polido / Escovado / Preto" },
   { linha: "INOX 304 PREMIUM", image: DOB304_7, title: "Pino pivotante — 150 kg", acabamento: "Escovado / Preto" },
   { linha: "INOX 304 PREMIUM", image: DOB304_7, title: "Pino pivotante — 300 kg", acabamento: "Escovado / Preto" },
+  { linha: "MÁXIMA INOX", image: DOB201_1, title: "Com rolamento, canto reto — 3″ × 2½″", acabamento: "Polido / Escovado", material: "Inox 201" },
+  { linha: "MÁXIMA INOX", image: DOB201_1, title: "Com rolamento, canto reto — 3½″ × 3″", acabamento: "Polido / Escovado", material: "Inox 201" },
+  { linha: "MÁXIMA INOX", image: DOB201_2, title: "Com rolamento, raio 16 — 3″ × 2½″", acabamento: "Polido / Escovado", material: "Inox 201" },
+  { linha: "MÁXIMA INOX", image: DOB201_2, title: "Com rolamento, raio 16 — 3½″ × 3″", acabamento: "Polido / Escovado", material: "Inox 201" },
+  { linha: "MÁXIMA INOX", image: DOB201_3, title: "Sobrepor, canto reto — 4″ × 3″", acabamento: "Polido / Escovado", material: "Inox 201" },
 ];
 
 const FERRAGENS = [
@@ -506,43 +514,29 @@ function SecaoProdutos({
   produtos,
   abrirFicha,
 }) {
-  const linhas = agruparEmLinhas(produtos);
+  const grupos = titulo === "Dobradiças"
+    ? [...new Set(produtos.map(p => p.linha))].map(nome => ({ nome, produtos: produtos.filter(p => p.linha === nome) }))
+    : [{ nome: null, produtos }];
   return (
     <div className={classe}>
-      <div className="title">
-        <h4>{titulo}</h4>
-      </div>
+      <div className="title"><h4>{titulo}</h4></div>
       <div className="line" />
-      {titulo === "Dobradiças" && (
-        <h5 className="manuals-hinge-line" style={{ margin: "20px 0 16px" }}>LINHA INOX 304 PREMIUM</h5>
-      )}
-      <div className="cards-manuals">
-        {linhas.map((linha, indiceLinha) => (
-          <div
-            key={`${classe}-${indiceLinha}`}
-            className={`cards-manuals-${indiceLinha + 1}`}
-          >
-            {linha.map((produto) =>
-              produto.ficha ? (
-                <CartaoFichaDisponivel
-                  key={produto.title}
-                  produto={produto}
-                  onClick={() =>
-                    abrirFicha(produto.ficha)
-                  }
-                />
-              ) : (
-                <CardsDashboard
-                  key={produto.title}
-                  image={produto.image}
-                  title={produto.title}
-                  desc="Ficha técnica em breve"
-                />
-              )
-            )}
+      {grupos.map(grupo => (
+        <div key={grupo.nome || classe}>
+          {grupo.nome && <h5 className="manuals-hinge-line" style={{ margin: "20px 0 16px" }}>LINHA {grupo.nome}</h5>}
+          <div className="cards-manuals">
+            {agruparEmLinhas(grupo.produtos).map((linha, indiceLinha) => (
+              <div key={`${classe}-${indiceLinha}`} className={`cards-manuals-${indiceLinha + 1}`}>
+                {linha.map(produto => produto.ficha ? (
+                  <CartaoFichaDisponivel key={produto.title} produto={produto} onClick={() => abrirFicha(produto.ficha)} />
+                ) : (
+                  <CardsDashboard key={produto.title} image={produto.image} title={produto.title} desc="Ficha técnica em breve" />
+                ))}
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   );
 }
@@ -939,7 +933,7 @@ function FiltroFichasMobile({ abrirFicha }) {
     if (linha !== "todas" && descobrirLinha(produto) !== linha) return false;
     if (disponibilidade === "pdf" && !produto.ficha) return false;
     if (disponibilidade === "breve" && produto.ficha) return false;
-    if (busca.trim() && !normalizarFiltro([produto.title, produto.linha, produto.acabamento, produto.categoria].filter(Boolean).join(" ")).includes(normalizarFiltro(busca.trim()))) return false;
+    if (busca.trim() && !normalizarFiltro([produto.title, produto.linha, produto.acabamento, produto.material, produto.categoria].filter(Boolean).join(" ")).includes(normalizarFiltro(busca.trim()))) return false;
     return true;
   });
   function reiniciarResultados() { setQuantidadeVisivel(3); }
@@ -1031,7 +1025,7 @@ function FiltroFichasMobile({ abrirFicha }) {
         {produtosFiltrados.slice(0, quantidadeVisivel).map((produto) => {
           const disponivel = Boolean(produto.ficha);
           return (
-            <div key={`${produto.categoria}-${produto.title}`} className="ficha-mobile-item">
+            <div key={`${produto.categoria}-${produto.linha || ""}-${produto.title}`} className="ficha-mobile-item">
               <span className="ficha-mobile-foto"><img src={produto.image} alt="" loading="lazy" /></span>
               <span className="ficha-mobile-item-texto">
                 <strong>{produto.title}</strong>
