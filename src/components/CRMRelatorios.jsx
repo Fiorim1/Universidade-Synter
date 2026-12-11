@@ -6,7 +6,7 @@ const ganhos = ["Preço competitivo", "Qualidade", "Atendimento", "Pagamento", "
 const money = v => Number(v || 0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const sum = a => a.reduce((t,n)=>t+(Number(n.valor)||0),0);
 const norm = v => String(v ?? "").toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-export function filtrarCRM(items=[],f=filtrosIniciais,search="",target=null){
+export function filtrarCRM(items = [], f = filtrosIniciais, search = "", target = null){
  items = Array.isArray(items) ? items.filter(n => n && typeof n === "object") : [];
  f = {...filtrosIniciais, ...(f || {})};
  search = String(search ?? "");
@@ -16,9 +16,9 @@ export function filtrarCRM(items=[],f=filtrosIniciais,search="",target=null){
  return (!target || n.status===target) && (!f.status || n.status===f.status) && norm([n.titulo,n.codigoComercial,n.contato,n.responsavel].join(" ")).includes(norm(search.trim())) && (f.min==="" || Number(n.valor||0)>=Number(f.min)) && (f.max==="" || Number(n.valor||0)<=Number(f.max)) && (!f.inicio || day && day>=f.inicio) && (!f.fim || day && day<=f.fim) && ["responsavel","linha","perfil","origem"].every(k=>!f[k] || n[k]===f[k]) && (!f.motivo || n.encerramento?.motivo===f.motivo);
  }).sort((a,b)=>f.ordem==="maior"?Number(b.valor||0)-Number(a.valor||0):f.ordem==="menor"?Number(a.valor||0)-Number(b.valor||0):f.ordem==="antigos"?String(a.criado).localeCompare(String(b.criado)):String(b.criado).localeCompare(String(a.criado)));
 }
-export function FiltrosCRM({items,filtros,onChange,initialOpen=true}){
+export function FiltrosCRM({items,filtros:f,onChange,initialOpen=true}){
  items = Array.isArray(items) ? items.filter(n => n && typeof n === "object") : [];
- const f = {...filtrosIniciais, ...(filtros || {})};
+ f = {...filtrosIniciais, ...(f || {})};
  const [section,setSection]=useState("");
  const set=(k,v)=>onChange({...f,[k]:v});
  const select=(k,label,options)=><label key={k}>{label}<select value={f[k]} onChange={e=>set(k,e.target.value)}><option value="">Todos</option>{options.map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>;
