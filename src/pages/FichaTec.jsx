@@ -88,12 +88,12 @@ import F28 from "../assets/f28.png";
 
 // IMAGENS — DOBRADIÇAS
 import DOB304_1 from "../assets/image(20261209-191835).png";
-import DOB304_2 from "../assets/image(20261209-192203).webp";
-import DOB304_3 from "../assets/image(20261209-194717).webp";
-import DOB304_4 from "../assets/image(20261209-194843).webp";
-import DOB304_5 from "../assets/image(20261209-194923).webp";
-import DOB304_6 from "../assets/image(20261209-195047).webp";
-import DOB304_7 from "../assets/image(20261209-195140).webp";
+import DOB304_2 from "../assets/image(20261209-192203).png";
+import DOB304_3 from "../assets/image(20261209-194717).png";
+import DOB304_4 from "../assets/image(20261209-194843).png";
+import DOB304_5 from "../assets/image(20261209-194923).png";
+import DOB304_6 from "../assets/image(20261209-195047).png";
+import DOB304_7 from "../assets/image(20261209-195140).png";
 // ==========================================
 // PDFS — NAVIS
 // ==========================================
