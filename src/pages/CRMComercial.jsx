@@ -765,14 +765,44 @@ function CRMConta({user}) {
                           : "Não registrado"}
                       </span>
                     </label>
-                    {/* RESUMO DO PAGAMENTO */}
+                    {/* CONDIÇÃO DE PAGAMENTO — SINCRONIZADA COM A ABA PAGAMENTOS */}
                     <label>
                       Condição de pagamento
-                      <span>
-                        {draft.orcamento_id ? (draft.condicaoPagamentoOrcamento || "Não definida") : draft.pagamento?.codigo
-                          ? `${draft.pagamento.codigo} - ${draft.pagamento.descricao}`
-                          : "Não definida"}
-                      </span>
+                      {draft.orcamento_id ? (
+                        <span>{draft.condicaoPagamentoOrcamento || "Não definida"}</span>
+                      ) : (
+                        <select
+                          aria-label="Condição de pagamento"
+                          value={draft.pagamento?.codigo || ""}
+                          onChange={(e) => {
+                            const condicao = CONDICOES_PAGAMENTO_SYNTER.find(
+                              ([codigo]) => codigo === e.target.value
+                            );
+                            atualizarPagamento({
+                              ...draft.pagamento,
+                              codigo: condicao?.[0] || "",
+                              descricao: condicao?.[1] || "",
+                              tipo: condicao?.[2] || "",
+                              ...(condicao ? { base: "SIGA/MATA410", atualizacao: "22/10/2026" } : {}),
+                            });
+                          }}
+                          style={{ width: "100%", minWidth: 0 }}
+                        >
+                          <option value="">Não definida</option>
+                          {draft.pagamento?.codigo && !CONDICOES_PAGAMENTO_SYNTER.some(
+                            ([codigo]) => codigo === draft.pagamento.codigo
+                          ) && (
+                            <option value={draft.pagamento.codigo}>
+                              {textoCondicaoPagamento(draft.pagamento.codigo, draft.pagamento.descricao)}
+                            </option>
+                          )}
+                          {CONDICOES_PAGAMENTO_SYNTER.map(([codigo, descricao]) => (
+                            <option key={codigo} value={codigo}>
+                              {textoCondicaoPagamento(codigo, descricao)}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     </label>
                     {fields.map(([key, label, type]) => key === "tags" || key === "contato" ? (
                       <div className="crm-custom-field" key={key}><span>{label}</span>{key === "tags" ? <EditorTags key={draft.id} value={draft.tags} catalogo={catalogoTags} meta={tagMeta} onCreate={criarTag} onDelete={excluirTag} disabled={!draft.orcamento_id && draft.owner_id!==user.id} onChange={v => change("tags", v)} /> : draft.orcamento_id ? <span><ContatoLink value={draft.contato}/>{!whatsappURL(draft.contato) && draft.contato}</span> : <EditorContato key={draft.id} value={draft.contato} onChange={v => change("contato", v)}/>}</div>
