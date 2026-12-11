@@ -87,20 +87,24 @@ import F27 from "../assets/f27.png";
 import F28 from "../assets/f28.png";
 
 // IMAGENS — DOBRADIÇAS
-
-import DOB304_1 from "../assets/image(20261209-191835).png";
-import DOB304_2 from "../assets/image(20261209-192203).png";
-import DOB304_3 from "../assets/image(20261209-194717).png";
-import DOB304_4 from "../assets/image(20261209-194843).png";
-import DOB304_5 from "../assets/image(20261209-194923).png";
-import DOB304_6 from "../assets/image(20261209-195047).png";
-import DOB304_7 from "../assets/image(20261209-195140).png";
-
-import DOB201_1 from "../assets/image(20261211-132734).png";
-import DOB201_2 from "../assets/image(20261211-132812).png";
-import DOB201_3 from "../assets/image(20261211-132835).png";
-
-
+import DOB304_1 from "../assets/image(20261209-191835).webp";
+import DOB304_2 from "../assets/image(20261209-192203).webp";
+import DOB304_3 from "../assets/image(20261209-194717).webp";
+import DOB304_4 from "../assets/image(20261209-194843).webp";
+import DOB304_5 from "../assets/image(20261209-194923).webp";
+import DOB304_6 from "../assets/image(20261209-195047).webp";
+import DOB304_7 from "../assets/image(20261209-195140).webp";
+import DOB201_1 from "../assets/image(20261211-132734).webp";
+import DOB201_2 from "../assets/image(20261211-132812).webp";
+import DOB201_3 from "../assets/image(20261211-132835).webp";
+import DOBBASIC_1 from "../assets/image(20261211-134815).webp";
+import DOBBASIC_2 from "../assets/image(20261211-135035).webp";
+import DOBBASIC_3 from "../assets/image(20261211-135143).webp";
+import DOBBASIC_4 from "../assets/image(20261211-135238).webp";
+import DOBBASIC_5 from "../assets/image(20261211-135434).webp";
+import DOBBASIC_6 from "../assets/image(20261211-135538).webp";
+import DOBBASIC_7 from "../assets/image(20261211-135702).webp";
+import DOBBASIC_8 from "../assets/image(20261211-135933).webp";
 // ==========================================
 // PDFS — NAVIS
 // ==========================================
@@ -396,6 +400,15 @@ const DOBRADICAS = [
   { linha: "MÁXIMA INOX", image: DOB201_2, title: "Com rolamento, raio 16 — 3″ × 2½″", acabamento: "Polido / Escovado", material: "Inox 201" },
   { linha: "MÁXIMA INOX", image: DOB201_2, title: "Com rolamento, raio 16 — 3½″ × 3″", acabamento: "Polido / Escovado", material: "Inox 201" },
   { linha: "MÁXIMA INOX", image: DOB201_3, title: "Sobrepor, canto reto — 4″ × 3″", acabamento: "Polido / Escovado", material: "Inox 201" },
+  { linha: "AÇO BASIC", image: DOBBASIC_1, title: "Com anéis, canto reto — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
+  { linha: "AÇO BASIC", image: DOBBASIC_2, title: "Com anéis, raio 16 — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
+  { linha: "AÇO BASIC", image: DOBBASIC_3, title: "Pino luxo, canto reto — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
+  { linha: "AÇO BASIC", image: DOBBASIC_4, title: "Pino luxo, raio 16 — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
+  { linha: "AÇO BASIC", image: DOBBASIC_5, title: "Sobrepor, canto reto — 4″ × 3″", acabamento: "Cromado", material: "Aço cromado", disponibilidade: "Sob consulta" },
+  { linha: "AÇO BASIC", image: DOBBASIC_6, title: "Pino simples, canto reto — 3″", acabamento: "Zincado", material: "Aço zincado" },
+  { linha: "AÇO BASIC", image: DOBBASIC_6, title: "Pino simples, canto reto — 3″ × 2½″", acabamento: "Zincado", material: "Aço zincado" },
+  { linha: "AÇO BASIC", image: DOBBASIC_7, title: "Pino simples, raio 16 — 3″ × 2½″", acabamento: "Zincado", material: "Aço zincado" },
+  { linha: "AÇO BASIC", image: DOBBASIC_8, title: "Linha pesada – 2 mm, raio 16 — 3″ × 2½″", acabamento: "Zincado", material: "Aço zincado" },
 ];
 
 const FERRAGENS = [
