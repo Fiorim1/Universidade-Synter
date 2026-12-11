@@ -1488,3 +1488,47 @@ and (max-height: 700px) {
  .synter-crm .crm-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; padding-bottom:10px; margin-bottom:12px; }
  .synter-crm .crm-tabs button { min-height:40px; }
 }
+
+
+/* CONDIÇÃO DE PAGAMENTO — ABA GERAIS */
+.synter-crm .crm-drawer .crm-detail-fields > label > select[aria-label="Condição de pagamento"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 10px 34px 10px 12px;
+  border: 1px solid #393939;
+  border-radius: 8px;
+  background-color: #1b1b1d;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  color: #eee;
+  color-scheme: dark;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.synter-crm .crm-drawer .crm-detail-fields > label > select[aria-label="Condição de pagamento"]:hover {
+  border-color: #666;
+}
+.synter-crm .crm-drawer .crm-detail-fields > label > select[aria-label="Condição de pagamento"]:focus-visible {
+  outline: 2px solid #93d9f7;
+  outline-offset: 2px;
+}
+.synter-crm .crm-drawer .crm-detail-fields > label > select[aria-label="Condição de pagamento"] option {
+  background: #1b1b1d;
+  color: #eee;
+}
+@media (max-width: 768px) {
+  .synter-crm .crm-drawer .crm-detail-fields > label > select[aria-label="Condição de pagamento"] {
+    min-height: 46px;
+    padding-right: 36px !important;
+    font-size: 16px !important;
+  }
+}
