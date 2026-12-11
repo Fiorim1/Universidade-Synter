@@ -85,6 +85,15 @@ import F25 from "../assets/f25.png";
 import F26 from "../assets/f26.png";
 import F27 from "../assets/f27.png";
 import F28 from "../assets/f28.png";
+
+// IMAGENS — DOBRADIÇAS
+import DOB304_1 from "../assets/image(20261209-191835).webp";
+import DOB304_2 from "../assets/image(20261209-192203).webp";
+import DOB304_3 from "../assets/image(20261209-194717).webp";
+import DOB304_4 from "../assets/image(20261209-194843).webp";
+import DOB304_5 from "../assets/image(20261209-194923).webp";
+import DOB304_6 from "../assets/image(20261209-195047).webp";
+import DOB304_7 from "../assets/image(20261209-195140).webp";
 // ==========================================
 // PDFS — NAVIS
 // ==========================================
@@ -359,6 +368,24 @@ const PRODUTOS_MECANICOS = [
 // ==========================================
 // FERRAGENS
 // ==========================================
+const DOBRADICAS = [
+  { linha: "INOX 304 PREMIUM", image: DOB304_1, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_2, title: "Com rolamento, canto reto — 3½″ × 3″", acabamento: "Polido / Escovado" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_2, title: "Com rolamento, canto reto — 3″ × 2½″", acabamento: "Polido / Escovado" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_3, title: "Com rolamento, raio 16 — 3½″ × 3″", acabamento: "Polido / Escovado" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_3, title: "Com rolamento, raio 16 — 3″ × 2½″", acabamento: "Polido / Escovado" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_4, title: "Pino simples, canto reto — 2½″", acabamento: "Polido / Escovado / Preto" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_4, title: "Pino simples, canto reto — 3″", acabamento: "Polido / Escovado / Preto" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_4, title: "Pino simples, canto reto — 3½″", acabamento: "Polido / Escovado / Preto" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_4, title: "Pino simples, canto reto — 3″ × 2½″", acabamento: "Polido / Escovado / Preto" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_4, title: "Pino simples, canto reto — 3″ × 3″", acabamento: "Polido / Escovado / Preto" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_5, title: "Pino simples, raio 16 — 3″ × 2½″", acabamento: "Polido / Escovado / Preto" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_6, title: "Pino simples, canto reto — ½″", acabamento: "Polido / Escovado / Preto" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_6, title: "Pino simples, canto reto — 2″", acabamento: "Polido / Escovado / Preto" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_7, title: "Pino pivotante — 150 kg", acabamento: "Escovado / Preto" },
+  { linha: "INOX 304 PREMIUM", image: DOB304_7, title: "Pino pivotante — 300 kg", acabamento: "Escovado / Preto" },
+];
+
 const FERRAGENS = [
   {
     image: F1,
@@ -486,6 +513,9 @@ function SecaoProdutos({
         <h4>{titulo}</h4>
       </div>
       <div className="line" />
+      {titulo === "Dobradiças" && (
+        <h5 className="manuals-hinge-line" style={{ margin: "20px 0 16px" }}>LINHA INOX 304 PREMIUM</h5>
+      )}
       <div className="cards-manuals">
         {linhas.map((linha, indiceLinha) => (
           <div
@@ -876,6 +906,7 @@ function IconeSynter() {
 const CATALOGO_FICHAS = [
   ...PRODUTOS_DIGITAIS.map((produto) => ({ ...produto, categoria: "digitais" })),
   ...PRODUTOS_MECANICOS.map((produto) => ({ ...produto, categoria: "mecanicos" })),
+  ...DOBRADICAS.map((produto) => ({ ...produto, categoria: "dobradicas" })),
   ...FERRAGENS.map((produto) => ({ ...produto, categoria: "ferragens" })),
 ];
 function normalizarFiltro(valor) {
@@ -885,6 +916,7 @@ function normalizarFiltro(valor) {
     .toLowerCase();
 }
 function descobrirLinha(produto) {
+  if (produto.linha) return produto.linha;
   if (produto.categoria === "ferragens") return "Ferragens";
   const nome = produto.title;
   if (/^Controladora/i.test(nome)) return "Controladoras";
@@ -907,7 +939,7 @@ function FiltroFichasMobile({ abrirFicha }) {
     if (linha !== "todas" && descobrirLinha(produto) !== linha) return false;
     if (disponibilidade === "pdf" && !produto.ficha) return false;
     if (disponibilidade === "breve" && produto.ficha) return false;
-    if (busca.trim() && !normalizarFiltro(produto.title).includes(normalizarFiltro(busca.trim()))) return false;
+    if (busca.trim() && !normalizarFiltro([produto.title, produto.linha, produto.acabamento, produto.categoria].filter(Boolean).join(" ")).includes(normalizarFiltro(busca.trim()))) return false;
     return true;
   });
   function reiniciarResultados() { setQuantidadeVisivel(3); }
@@ -944,6 +976,7 @@ function FiltroFichasMobile({ abrirFicha }) {
           ["todas", "Todas"],
           ["digitais", "Digitais"],
           ["mecanicos", "Mecânicos"],
+          ["dobradicas", "Dobradiças"],
           ["ferragens", "Ferragens"],
         ].map(([valor, nome]) => (
           <button
@@ -986,6 +1019,7 @@ function FiltroFichasMobile({ abrirFicha }) {
         {[
           ["digitais", "Produtos Digitais", "digials-products"],
           ["mecanicos", "Produtos Mecânicos", "mechanical-products"],
+          ["dobradicas", "Dobradiças", "mechanical-products"],
           ["ferragens", "Ferragens", "ironwork"],
         ].map(([id, titulo, classe]) => {
           const produtos = produtosFiltrados.filter(p => p.categoria === id);
