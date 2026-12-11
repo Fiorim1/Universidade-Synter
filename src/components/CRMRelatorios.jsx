@@ -6,14 +6,19 @@ const ganhos = ["Preço competitivo", "Qualidade", "Atendimento", "Pagamento", "
 const money = v => Number(v || 0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const sum = a => a.reduce((t,n)=>t+(Number(n.valor)||0),0);
 const norm = v => String(v ?? "").toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-export function filtrarCRM(items,f,search="",target=null){
+export function filtrarCRM(items=[],f=filtrosIniciais,search="",target=null){
+ items = Array.isArray(items) ? items.filter(n => n && typeof n === "object") : [];
+ f = {...filtrosIniciais, ...(f || {})};
+ search = String(search ?? "");
  return items.filter(n=>{
  const date = f.dataTipo === "encerramento" ? n.encerramento?.data : n.criado;
  const day = date ? new Date(date).toLocaleDateString("sv-SE") : "";
  return (!target || n.status===target) && (!f.status || n.status===f.status) && norm([n.titulo,n.codigoComercial,n.contato,n.responsavel].join(" ")).includes(norm(search.trim())) && (f.min==="" || Number(n.valor||0)>=Number(f.min)) && (f.max==="" || Number(n.valor||0)<=Number(f.max)) && (!f.inicio || day && day>=f.inicio) && (!f.fim || day && day<=f.fim) && ["responsavel","linha","perfil","origem"].every(k=>!f[k] || n[k]===f[k]) && (!f.motivo || n.encerramento?.motivo===f.motivo);
  }).sort((a,b)=>f.ordem==="maior"?Number(b.valor||0)-Number(a.valor||0):f.ordem==="menor"?Number(a.valor||0)-Number(b.valor||0):f.ordem==="antigos"?String(a.criado).localeCompare(String(b.criado)):String(b.criado).localeCompare(String(a.criado)));
 }
-export function FiltrosCRM({items,filtros:f,onChange,initialOpen=true}){
+export function FiltrosCRM({items,filtros,onChange,initialOpen=true}){
+ items = Array.isArray(items) ? items.filter(n => n && typeof n === "object") : [];
+ const f = {...filtrosIniciais, ...(filtros || {})};
  const [section,setSection]=useState("");
  const set=(k,v)=>onChange({...f,[k]:v});
  const select=(k,label,options)=><label key={k}>{label}<select value={f[k]} onChange={e=>set(k,e.target.value)}><option value="">Todos</option>{options.map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>;
@@ -27,6 +32,7 @@ export function EncerramentoCRM({status,value:v,onChange}){
 function group(items,key){const m=new Map();items.forEach(n=>{const k=key(n)||"Não informado";m.set(k,[...(m.get(k)||[]),n]);});return [...m].sort((a,b)=>b[1].length-a[1].length);}
 function Breakdown({title,items,by}){return <details className="crma-panel crma-expand" open={!window.matchMedia("(max-width: 750px)").matches}><summary>{title}</summary><div className="crma-expand-body">{group(items,by).map(([k,a])=><div className="crma-bar" key={k}><div><strong>{k}</strong><span>{a.length} • {money(sum(a))}</span></div><progress max={items.length||1} value={a.length}/></div>)}{!items.length&&<p>Sem registros.</p>}</div></details>}
 export default function CRMRelatorios({items}){
+ items = Array.isArray(items) ? items.filter(n => n && typeof n === "object") : [];
  const [f,setF]=useState(filtrosIniciais),[search,setSearch]=useState("");const a=filtrarCRM(items,f,search),w=a.filter(n=>n.status==="concluido"),l=a.filter(n=>n.status==="perdido"),o=a.filter(n=>n.status==="aberto");const rate=w.length+l.length?`${(100*w.length/(w.length+l.length)).toFixed(1)}%`:"—";
  const [mobileFiltersOpen]=useState(()=>!window.matchMedia("(max-width: 750px)").matches);
  function csv(){const rows=[["Código","Negócio","Status","Valor","Responsável","Contato","Linha","Perfil","Origem","Criação","Encerramento","Motivo","Fatores","Relato","Melhorias","Concorrente","Valor concorrente","Potencial","Próxima ação","Pagamento","Produtos","Anotações","Histórico"],...a.map(n=>{const e=n.encerramento||{};return [n.codigoComercial,n.titulo,n.status,n.valor,n.responsavel,n.contato,n.linha,n.perfil,n.origem,n.criado,e.data,e.motivo,(e.fatores||[]).join("; "),e.relato,e.melhoria,e.concorrente,e.valorConcorrente,e.potencial,e.acao,(n.condicaoPagamentoOrcamento || n.pagamento?.descricao),JSON.stringify(n.produtos||[]),JSON.stringify(n.notas||[]),JSON.stringify(n.historico||[])];})];const content=rows.map(r=>r.map(x=>{let v=String(x??"");if(/^[\s]*[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}).join(";")).join("\r\n");const url=URL.createObjectURL(new Blob(["\ufeff",content],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="Synter-relatorio-comercial.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
