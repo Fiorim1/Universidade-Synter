@@ -911,8 +911,8 @@ function CRMConta({user}) {
                   </>
                 ) : tab === "Tarefas" ? (
                   <CRMTarefas
-                    tarefas={draft.tarefas}
-                    anteriores={draft.registros?.Tarefas}
+                    tarefas={Array.isArray(draft.tarefas) ? draft.tarefas : Array.isArray(draft.registros?.Tarefas) && draft.registros.Tarefas.length ? undefined : []}
+                    anteriores={Array.isArray(draft.registros?.Tarefas) ? draft.registros.Tarefas : []}
                     onChange={(tarefas) => change("tarefas", tarefas)}
                   />
                 ) : tab === "Documentos" ? (
