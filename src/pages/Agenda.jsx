@@ -8,6 +8,14 @@ import {
 
 import { useNavigate } from "react-router-dom";
 
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import UserProfileButton from "../components/UserProfileButton";
+import Profile from "../components/Profile";
+import "../styles/Dashboard.css";
+import "../styles/DashboardHero.css";
+import "../styles/DashboardGrid.css";
+
 import agendaService from "../services/agendaService";
 
 import "../styles/Agenda.css";
@@ -410,7 +418,47 @@ function obterStatusLembrete(item) {
 // COMPONENTE PRINCIPAL
 // ========================================
 
+function IconeSynter() {
+  return (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m12 2 9 5-9 5-9-5 9-5Z" />
+      <path d="M3 7v10l9 5 9-5V7" />
+      <path d="M12 12v10" />
+    </svg>
+  );
+}
+
+function DestaqueDashboard({
+  icone,
+  titulo,
+  descricao,
+}) {
+  return (
+    <div className="synter-db-feature">
+      <span className="synter-db-feature-icon">
+        {icone}
+      </span>
+
+      <div className="synter-db-feature-text">
+        <strong>{titulo}</strong>
+        <span>{descricao}</span>
+      </div>
+    </div>
+  );
+}
+
 export default function Agenda() {
+  const [profileOpen, setProfileOpen] = useState(false);
   const navigate = useNavigate();
 
   const [compromissos, setCompromissos] =
@@ -1307,7 +1355,60 @@ export default function Agenda() {
   // ========================================
 
   return (
-    <main className="agenda-page">
+    <div className="dashboard-page synter-dashboard">
+      <Header />
+      <section className="synter-db-hero">
+        <div className="synter-db-hero-container">
+
+          <div className="synter-db-profile">
+            <UserProfileButton
+              onClick={() => setProfileOpen(true)}
+            />
+          </div>
+
+          <div className="synter-db-hero-content">
+
+            <div className="synter-db-eyebrow">
+              <IconeSynter />
+              <span>
+                GESTÃO DE COMPROMISSOS
+              </span>
+            </div>
+
+            <h1 className="synter-db-title">
+              Agenda Synter
+            </h1>
+
+            <p className="synter-db-description">
+              Organize seus compromissos e receba lembretes pelo WhatsApp.
+            </p>
+
+            <div className="synter-db-features">
+
+              <DestaqueDashboard
+                icone={<Icon name="calendar" />}
+                titulo="Organização"
+                descricao="Seus compromissos"
+              />
+
+              <DestaqueDashboard
+                icone={<Icon name="whatsapp" />}
+                titulo="Lembretes"
+                descricao="Integração WhatsApp"
+              />
+
+              <DestaqueDashboard
+                icone={<Icon name="clock" />}
+                titulo="Produtividade"
+                descricao="Gestão do seu tempo"
+              />
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main className="agenda-page dashboard-content">
       <div className="agenda-container">
 
         {/* CABEÇALHO */}
@@ -1326,27 +1427,6 @@ export default function Agenda() {
               Voltar ao dashboard
             </button>
 
-            <div className="agenda-heading">
-              <div className="agenda-heading-icon">
-                <Icon
-                  name="calendar"
-                  size={30}
-                />
-              </div>
-
-              <div>
-                <span className="agenda-eyebrow">
-                  UNIVERSIDADE SYNTER
-                </span>
-
-                <h1>Agenda Synter</h1>
-
-                <p>
-                  Organize seus compromissos
-                  e receba lembretes pelo WhatsApp.
-                </p>
-              </div>
-            </div>
           </div>
 
           <div className="agenda-header-actions">
@@ -2018,7 +2098,7 @@ export default function Agenda() {
 
         {/* RODAPÉ */}
 
-        <footer className="agenda-footer">
+        <div className="agenda-footer">
           <span>
             Universidade Synter — Agenda Synter
           </span>
@@ -2026,7 +2106,7 @@ export default function Agenda() {
           <span>
             Horário de Brasília
           </span>
-        </footer>
+        </div>
       </div>
 
       {/* MODAL DE CADASTRO E EDIÇÃO */}
@@ -2429,6 +2509,9 @@ export default function Agenda() {
           </section>
         </div>
       )}
-    </main>
+      </main>
+      <Footer />
+      {profileOpen && <Profile onClose={() => setProfileOpen(false)} />}
+    </div>
   );
 }
