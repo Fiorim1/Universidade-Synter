@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 import Header from "../components/Header";
@@ -24,6 +25,34 @@ import AppIcon from "../assets/app-icon.png";
 import QuestionIcon from "../assets/perguntas-icon.png";
 import SeletorIcon from "../assets/seletor-icon.svg";
 import CredenciadosIcon from "../assets/rede-credenciados-icon.svg";
+
+// ==========================================
+// ÍCONE AGENDA SYNTER
+// ==========================================
+
+const AgendaIcon = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="48"
+    height="48"
+    viewBox="0 0 48 48"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <rect x="7" y="10" width="34" height="32" rx="4"/>
+    <path d="M15 6v9"/>
+    <path d="M33 6v9"/>
+    <path d="M7 20h34"/>
+    <rect x="13" y="25" width="4" height="4" rx="0.6"/>
+    <rect x="22" y="25" width="4" height="4" rx="0.6"/>
+    <rect x="31" y="25" width="4" height="4" rx="0.6"/>
+    <rect x="13" y="33" width="4" height="4" rx="0.6"/>
+    <path d="m23 35 3 3 8-6"/>
+  </svg>
+`)}`;
 
 // ==========================================
 // ESTILOS
@@ -162,6 +191,7 @@ function Dashboard() {
           userId: null,
           role: null,
         });
+
         return;
       }
 
@@ -417,6 +447,18 @@ function Dashboard() {
             title="Vídeos de Instalação"
             desc="Acesse nossos vídeos de instalação"
             route="/videos"
+          />
+
+          {/* =================================
+              AGENDA SYNTER
+          ================================= */}
+
+          <CardsDashboard
+            image={AgendaIcon}
+            title="Agenda Synter"
+            desc="Organize seus compromissos e receba lembretes pelo WhatsApp."
+            route="/agenda"
+            enabled={true}
           />
 
         </div>

@@ -33,6 +33,12 @@ import Dashboard from "./pages/Dashboard.jsx";
 import DashboardSAC from "./pages/DashboardSAC.jsx";
 
 // ========================================
+// AGENDA SYNTER
+// ========================================
+
+import Agenda from "./pages/Agenda.jsx";
+
+// ========================================
 // APLICATIVO SYNTER
 // ========================================
 
@@ -212,6 +218,19 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* ====================================
+              AGENDA SYNTER
+          ==================================== */}
+
+          <Route
+            path="/agenda"
+            element={
+              <ProtectedRoute>
+                <Agenda />
               </ProtectedRoute>
             }
           />
