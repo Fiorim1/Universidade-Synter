@@ -13,7 +13,7 @@ import {
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
-import LockImage from "../assets/img3d";
+import LockImage from "../assets/img3d.png";
 
 import "../styles/Login.css";
 
