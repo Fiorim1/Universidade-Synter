@@ -1645,7 +1645,7 @@ export default function Agenda() {
 
           <div className="agenda-stat-card">
             <div className="agenda-stat-icon agenda-stat-whatsapp">
-              <img src={wppIcon} alt="Ícone WhatsApp" />
+              <img src={wppIcon} alt="Ícone WhatsApp" className="wppicon"/>
             </div>
 
             <div className="agenda-stat-content">
@@ -2114,10 +2114,7 @@ export default function Agenda() {
 
                   <section className="agenda-whatsapp-panel">
                     <div className="agenda-whatsapp-icon">
-                      <Icon
-                        name="whatsapp"
-                        size={27}
-                      />
+                      <img src={wppIcon} alt="Ícone WhatsApp" />
                     </div>
 
                     <div>
