@@ -7149,3 +7149,34 @@
   .tp-mobile-details { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; margin-top: 14px; padding: 10px 12px; border: 1px solid #383838; border-radius: 8px; background: #1b1b1b; color: #fff; font: inherit; font-size: 13px; cursor: pointer; box-sizing: border-box; }
   .tp-mobile-details:focus-visible, .tp-mobile-filter select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 }
+
+/* MOBILE — LISTA COMPACTA */
+@media (max-width: 750px) {
+  .tabela-precos-page .tp-faq-hero { min-height: 0 !important; height: auto !important; }
+  .tabela-precos-page .tp-faq-hero-container { min-height: 0 !important; height: auto !important; padding: 24px 16px 20px !important; }
+  .tabela-precos-page .tp-faq-eyebrow { margin-bottom: 8px !important; }
+  .tabela-precos-page .tp-faq-title { font-size: 28px; margin: 8px 0 !important; }
+  .tabela-precos-page .tp-faq-description { font-size: 12px; line-height: 1.5; margin: 8px 0 0 !important; }
+  .tabela-precos-page .tabela-precos-content { padding-top: 16px; }
+  .tabela-precos-page .tabela-precos-topo { margin-bottom: 14px; gap: 8px; }
+  .tabela-precos-page .tabela-precos-titulo-area { gap: 5px; }
+  .tabela-precos-page .tabela-precos-section-title { display: none; }
+  .tabela-precos-page .tabela-precos-info span { font-size: 15px; }
+  .tabela-precos-page .tabela-precos-total { padding: 8px 10px; }
+  .tabela-precos-page .tabela-precos-total span { font-size: 20px; }
+  .tabela-precos-page .tabela-precos-filtros { margin-bottom: 10px; }
+  .tabela-precos-page .tabela-precos-pesquisa input { height: 44px; }
+  .tp-mobile-filter { gap: 4px; margin-bottom: 14px; }
+  .tp-mobile-filter select { min-height: 44px; padding: 6px 10px; }
+  .tabela-precos-page .tabela-precos-content > .tabela-precos-categoria { display: none; }
+  .tp-mobile-cards { gap: 6px; }
+  .tp-mobile-card-compacto { display: grid; grid-template-columns: 54px minmax(0,1fr) 16px; align-items: center; gap: 10px; width: 100%; padding: 8px; border-radius: 9px; text-align: left; font: inherit; color: #fff; cursor: pointer; }
+  .tp-mobile-card-compacto .tp-mobile-image { height: 58px; border-radius: 6px; }
+  .tp-mobile-card-compacto .tabela-precos-produto-imagem { width: 48px !important; height: 52px !important; }
+  .tp-mobile-card-compacto h4 { margin: 0 0 3px; font-size: 13px; }
+  .tp-mobile-card-compacto p { font-size: 11px; }
+  .tp-mobile-price-compact { display: block; margin-top: 4px; font-size: 13px; }
+  .tp-mobile-price-compact small { font-size: 9px; font-weight: 400; }
+  .tp-mobile-chevron { color: #aaa; font-size: 23px; text-align: center; }
+  .tp-mobile-card-compacto:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
