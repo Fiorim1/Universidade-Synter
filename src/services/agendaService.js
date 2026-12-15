@@ -93,11 +93,104 @@ function normalizarDataHora(valor) {
 }
 
 // ========================================
+// NORMALIZAR TELEFONE WHATSAPP
+// ========================================
+
+function normalizarTelefoneWhatsApp(valor) {
+  let telefone = String(valor ?? "")
+    .replace(/\D/g, "");
+
+  if (telefone.length === 11) {
+    telefone = `55${telefone}`;
+  }
+
+  if (!/^55[1-9][0-9]9[0-9]{8}$/.test(telefone)) {
+    throw new Error(
+      "Informe um número de WhatsApp válido com DDD."
+    );
+  }
+
+  return `+${telefone}`;
+}
+
+// ========================================
+// CONSULTAR WHATSAPP DO USUÁRIO
+// ========================================
+
+export async function consultarWhatsApp() {
+  await obterUsuario();
+
+  const { data, error } = await supabase.rpc(
+    "agenda_consultar_whatsapp"
+  );
+
+  tratarErro(
+    error,
+    "Não foi possível consultar seu cadastro de WhatsApp."
+  );
+
+  if (!data || typeof data.cadastrado !== "boolean") {
+    throw new Error(
+      "Não foi possível verificar seu cadastro de WhatsApp."
+    );
+  }
+
+  return data;
+}
+
+// ========================================
+// CADASTRAR WHATSAPP DO USUÁRIO
+// ========================================
+
+export async function cadastrarWhatsApp(
+  telefone,
+  consentimento
+) {
+  await obterUsuario();
+
+  if (consentimento !== true) {
+    throw new Error(
+      "Autorize o recebimento dos lembretes pelo WhatsApp."
+    );
+  }
+
+  const telefoneNormalizado =
+    normalizarTelefoneWhatsApp(telefone);
+
+  const { data, error } = await supabase.rpc(
+    "agenda_cadastrar_whatsapp",
+    {
+      p_telefone: telefoneNormalizado,
+      p_consentimento: true,
+    }
+  );
+
+  tratarErro(
+    error,
+    "Não foi possível cadastrar seu WhatsApp."
+  );
+
+  if (
+    !data ||
+    data.cadastrado !== true ||
+    data.autorizado !== true
+  ) {
+    throw new Error(
+      "Não foi possível autorizar o recebimento dos lembretes."
+    );
+  }
+
+  return data;
+}
+
+// ========================================
 // VALIDAR COMPROMISSO
 // ========================================
 
 function prepararCompromisso(compromisso) {
-  const titulo = normalizarTexto(compromisso.titulo);
+  const titulo = normalizarTexto(
+    compromisso.titulo
+  );
 
   if (!titulo) {
     throw new Error(
@@ -424,6 +517,7 @@ export async function reagendarCompromisso(
       data_hora: normalizarDataHora(
         novaDataHora
       ),
+
       status: "agendado",
     })
     .eq("id", id)
@@ -532,6 +626,8 @@ export async function obterIndicadoresAgenda() {
 // ========================================
 
 const agendaService = {
+  consultarWhatsApp,
+  cadastrarWhatsApp,
   listarCompromissos,
   buscarCompromisso,
   listarCompromissosPorPeriodo,
