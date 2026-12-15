@@ -5671,9 +5671,18 @@
     }
 }
 
-.wppicon {
-    width: 50px;
-    height: 50px;
-    object-fit: contain;
+.agenda-stat-icon svg,
+.agenda-stat-icon .wppicon {
+    width: 24px;
+    height: 24px;
     flex-shrink: 0;
+    object-fit: contain;
+}
+
+@media (max-width: 750px) {
+    .agenda-stat-icon svg,
+    .agenda-stat-icon .wppicon {
+        width: 20px;
+        height: 20px;
+    }
 }
