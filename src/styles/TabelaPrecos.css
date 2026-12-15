@@ -7112,3 +7112,40 @@
     }
 
 }
+
+/* CATÁLOGO MOBILE — SYNTER */
+.tp-mobile-filter, .tp-mobile-cards { display: none; }
+@media (max-width: 750px) {
+  .tabela-precos-page .tp-faq-title { font-size: clamp(27px, 7vw, 36px); line-height: 1.15; letter-spacing: -1px; }
+  .tabela-precos-page .tp-faq-description { font-size: 14px; line-height: 1.65; color: #aaa; }
+  .tabela-precos-page .tabela-precos-topo { flex-direction: row; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .tabela-precos-page .tabela-precos-titulo-area { flex: 1; gap: 10px; }
+  .tabela-precos-page .tabela-precos-info span { font-size: 17px; line-height: 1.3; }
+  .tabela-precos-page .tabela-precos-total { width: auto; flex: 0 0 auto; padding: 12px; align-items: center; }
+  .tabela-precos-page .tabela-precos-total span { font-size: 24px; }
+  .tabela-precos-page .tabela-precos-total small { font-size: 9px; color: #aaa; }
+  .tabela-precos-page .tabela-precos-pesquisa { display: flex; border-radius: 12px; }
+  .tabela-precos-page .tabela-precos-search-icon { display: flex; width: 36px; }
+  .tabela-precos-page .tabela-precos-pesquisa input { flex: 1; width: 0; min-width: 0; font-size: 16px; }
+  .tabela-precos-page .tabela-precos-categorias, .tabela-precos-page .tabela-precos-table-wrapper { display: none; }
+  .tp-mobile-filter { display: grid; gap: 8px; margin-bottom: 26px; }
+  .tp-mobile-filter label { font-size: 12px; color: #aaa; }
+  .tp-mobile-filter select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #333; border-radius: 10px; background: #151515; color: #fff; color-scheme: dark; font: inherit; font-size: 16px; box-sizing: border-box; }
+  .tabela-precos-page .tabela-precos-resultados { gap: 28px; }
+  .tp-mobile-cards { display: grid; gap: 12px; min-width: 0; }
+  .tp-mobile-cards > h3 { font-size: 13px; color: #aaa; margin: 0 0 2px; }
+  .tp-mobile-card { min-width: 0; padding: 14px; background: #131313; border: 1px solid #292929; border-radius: 14px; box-sizing: border-box; }
+  .tp-mobile-card-main { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .tp-mobile-image { height: 100px; background: #f5f5f5; border-radius: 9px; display: grid; place-items: center; overflow: hidden; }
+  .tp-mobile-image .tabela-precos-produto-imagem { width: 78px !important; height: 90px !important; object-fit: contain; }
+  .tp-mobile-card-info { min-width: 0; overflow-wrap: anywhere; }
+  .tp-mobile-card-info small { font-size: 10px; color: #aaa; text-transform: uppercase; letter-spacing: .6px; }
+  .tp-mobile-card-info h4 { margin: 7px 0; color: #fff; font-size: 16px; line-height: 1.3; }
+  .tp-mobile-card-info p { margin: 0; font-size: 12px; color: #aaa; }
+  .tp-mobile-prices { display: grid; gap: 8px; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid #292929; }
+  .tp-mobile-prices > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; }
+  .tp-mobile-prices dt { color: #aaa; font-size: 12px; overflow-wrap: anywhere; }
+  .tp-mobile-prices dd { color: #fff; font-size: 15px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+  .tp-mobile-details { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; margin-top: 14px; padding: 10px 12px; border: 1px solid #383838; border-radius: 8px; background: #1b1b1b; color: #fff; font: inherit; font-size: 13px; cursor: pointer; box-sizing: border-box; }
+  .tp-mobile-details:focus-visible, .tp-mobile-filter select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}

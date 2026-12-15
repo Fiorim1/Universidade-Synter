@@ -405,6 +405,16 @@ function TabelaPrecos() {
             CATEGORIAS
         ==================================== */}
 
+        <div className="tp-mobile-filter">
+          <label htmlFor="tp-categoria">Categoria</label>
+          <select id="tp-categoria" value={categoriaSelecionada}
+            onChange={(evento) => setCategoriaSelecionada(evento.target.value)}>
+            <option value="todos">Todas as categorias</option>
+            {tabelaPrecosData.categorias.map((categoria) => (
+              <option key={categoria.id} value={categoria.id}>{categoria.titulo}</option>
+            ))}
+          </select>
+        </div>
         <section className="tabela-precos-categorias">
 
           <button
@@ -491,6 +501,34 @@ function TabelaPrecos() {
 
                   {/* TABELA */}
 
+                  <div className="tp-mobile-cards">
+                    <h3>{categoria.titulo}</h3>
+                    {categoria.produtos.map((produto) => {
+                      const campos = categoria.colunas.map((nome, indice) => ({ nome, valor: produto.linha[indice] }));
+                      const modelo = campos.find(({ nome }) => normalizarTexto(nome) === "modelo");
+                      const referencia = campos.find(({ nome }) => /referencia|codigo/.test(normalizarTexto(nome)));
+                      const titulo = modelo?.valor || referencia?.valor || produto.linha[0] || "Produto Synter";
+                      const precos = campos.filter(({ nome, valor }) => String(valor ?? "").trim().startsWith("R$") || /preco|valor/.test(normalizarTexto(nome)));
+                      return (
+                        <article className="tp-mobile-card" key={`${categoria.id}-${produto.indiceOriginal}`}>
+                          <div className="tp-mobile-card-main">
+                            <div className="tp-mobile-image"><ImagemProduto imagem={produto.imagem} alt={String(titulo)} /></div>
+                            <div className="tp-mobile-card-info">
+                              <small>{categoria.titulo}</small>
+                              <h4>{titulo}</h4>
+                              {referencia?.valor && <p>{referencia.valor}</p>}
+                            </div>
+                          </div>
+                          {precos.length > 0 && <dl className="tp-mobile-prices">
+                            {precos.map(({ nome, valor }, indice) => <div key={indice}><dt>{nome}</dt><dd>{valor}</dd></div>)}
+                          </dl>}
+                          <button type="button" className="tp-mobile-details" onClick={() => abrirProduto(categoria, produto)}>
+                            Ver detalhes <span aria-hidden="true">→</span>
+                          </button>
+                        </article>
+                      );
+                    })}
+                  </div>
                   <div className="tabela-precos-table-wrapper">
                     <table className="tabela-precos-table">
 
