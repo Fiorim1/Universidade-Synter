@@ -20,6 +20,8 @@ import agendaService from "../services/agendaService";
 
 import "../styles/Agenda.css";
 
+import wppIcon from "../assets/logowpp.png"
+
 // ========================================
 // CONFIGURAÇÕES DA AGENDA
 // ========================================
@@ -1643,7 +1645,7 @@ export default function Agenda() {
 
           <div className="agenda-stat-card">
             <div className="agenda-stat-icon agenda-stat-whatsapp">
-              <Icon name="whatsapp" size={25} />
+              <img src={wppIcon} alt="Ícone WhatsApp" />
             </div>
 
             <div className="agenda-stat-content">
