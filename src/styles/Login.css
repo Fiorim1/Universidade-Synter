@@ -840,3 +840,13 @@
         display: none;
     }
 }
+
+/* CENTRALIZAÇÃO DA FECHADURA 3D */
+
+@media (min-width: 851px) {
+    .login-lock-image {
+        top: 48%;
+        left: 47.5%;
+        transform: translate(-50%, -35%);
+    }
+}
