@@ -460,6 +460,50 @@ function DestaqueDashboard({
 export default function Agenda() {
   const [profileOpen, setProfileOpen] = useState(false);
   const navigate = useNavigate();
+  const [cadastroWhatsApp, setCadastroWhatsApp] = useState(null);
+  const [consultandoWhatsApp, setConsultandoWhatsApp] = useState(true);
+  const [telefoneWhatsApp, setTelefoneWhatsApp] = useState("");
+  const [consentimentoWhatsApp, setConsentimentoWhatsApp] = useState(false);
+  const [salvandoWhatsApp, setSalvandoWhatsApp] = useState(false);
+  const [erroWhatsApp, setErroWhatsApp] = useState("");
+
+  const consultarCadastroWhatsApp = useCallback(async () => {
+    setConsultandoWhatsApp(true);
+    setErroWhatsApp("");
+    try {
+      const cadastro = await agendaService.consultarWhatsApp();
+      setCadastroWhatsApp(cadastro);
+    } catch (error) {
+      setCadastroWhatsApp(null);
+      setErroWhatsApp(error.message || "Não foi possível consultar seu WhatsApp.");
+    } finally {
+      setConsultandoWhatsApp(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    consultarCadastroWhatsApp();
+  }, [consultarCadastroWhatsApp]);
+
+  const whatsappAutorizado = cadastroWhatsApp?.cadastrado === true &&
+    cadastroWhatsApp?.autorizado === true;
+
+  async function salvarCadastroWhatsApp(event) {
+    event.preventDefault();
+    if (salvandoWhatsApp) return;
+    setSalvandoWhatsApp(true);
+    setErroWhatsApp("");
+    try {
+      const cadastro = await agendaService.cadastrarWhatsApp(
+        telefoneWhatsApp, consentimentoWhatsApp
+      );
+      setCadastroWhatsApp(cadastro);
+    } catch (error) {
+      setErroWhatsApp(error.message || "Não foi possível cadastrar seu WhatsApp.");
+    } finally {
+      setSalvandoWhatsApp(false);
+    }
+  }
 
   const [compromissos, setCompromissos] =
     useState([]);
@@ -541,8 +585,8 @@ export default function Agenda() {
   );
 
   useEffect(() => {
-    carregarCompromissos();
-  }, [carregarCompromissos]);
+    if (whatsappAutorizado) carregarCompromissos();
+  }, [carregarCompromissos, whatsappAutorizado]);
 
   // ========================================
   // MENSAGENS TEMPORÁRIAS
@@ -1409,6 +1453,45 @@ export default function Agenda() {
       </section>
 
       <main className="agenda-page dashboard-content">
+      {!whatsappAutorizado ? (
+        <div className="agenda-container">
+          <section className="agenda-modal" style={{ margin: "24px auto", width: "100%", maxWidth: 480 }} aria-labelledby="agenda-whatsapp-titulo">
+            <div className="agenda-modal-header">
+              <div className="agenda-modal-heading">
+                <div className="agenda-modal-icon"><Icon name="whatsapp" size={25} /></div>
+                <div>
+                  <h2 id="agenda-whatsapp-titulo">Configure seu WhatsApp</h2>
+                  <p>Receba lembretes dos seus compromissos.</p>
+                </div>
+              </div>
+            </div>
+            <form className="agenda-form" onSubmit={salvarCadastroWhatsApp}>
+              {erroWhatsApp && <div className="agenda-form-error" role="alert">{erroWhatsApp}</div>}
+              {consultandoWhatsApp ? (
+                <p role="status">Consultando seu cadastro...</p>
+              ) : cadastroWhatsApp === null ? (
+                <button type="button" className="agenda-button agenda-button-secondary" onClick={consultarCadastroWhatsApp}>Tentar novamente</button>
+              ) : cadastroWhatsApp.cadastrado ? (
+                <p>Seu cadastro está sem autorização. Entre em contato com o administrador para regularizá-lo.</p>
+              ) : (
+                <>
+                  <div className="agenda-form-group">
+                    <label htmlFor="agenda-whatsapp-numero">Seu número de WhatsApp com DDD</label>
+                    <input id="agenda-whatsapp-numero" type="tel" autoComplete="tel" placeholder="(48) 99999-9999" value={telefoneWhatsApp} maxLength={22} required disabled={salvandoWhatsApp} onChange={(event) => setTelefoneWhatsApp(event.target.value)} />
+                  </div>
+                  <label style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                    <input type="checkbox" checked={consentimentoWhatsApp} required disabled={salvandoWhatsApp} onChange={(event) => setConsentimentoWhatsApp(event.target.checked)} />
+                    <span>Confirmo que este número é meu e autorizo o recebimento de lembretes da Agenda Synter pelo WhatsApp.</span>
+                  </label>
+                  <button type="submit" className="agenda-button agenda-button-primary" disabled={salvandoWhatsApp || !consentimentoWhatsApp || !telefoneWhatsApp.trim()}>{salvandoWhatsApp ? "Salvando..." : "Confirmar e continuar"}</button>
+                </>
+              )}
+              <button type="button" className="agenda-button agenda-button-secondary" disabled={salvandoWhatsApp} onClick={() => navigate("/dashboard")}>Voltar ao Dashboard</button>
+            </form>
+          </section>
+        </div>
+      ) : (
+      <>
       <div className="agenda-container">
 
         {/* CABEÇALHO */}
@@ -2508,6 +2591,8 @@ export default function Agenda() {
             </div>
           </section>
         </div>
+      )}
+      </>
       )}
       </main>
       <Footer />
