@@ -2114,7 +2114,7 @@ export default function Agenda() {
 
                   <section className="agenda-whatsapp-panel">
                     <div className="agenda-whatsapp-icon">
-                      <img src={wppIcon} alt="Ícone WhatsApp" />
+                      <img src={wppIcon} alt="Ícone WhatsApp" className="wppicon"/>
                     </div>
 
                     <div>
