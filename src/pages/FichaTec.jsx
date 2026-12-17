@@ -402,6 +402,11 @@ import premium304PP150300ESPT from "../assets/fichas-tecnicas/dobradicas/premium
 import SYNZPPMQE from "../assets/fichas-tecnicas/ferragens/SYNZPPMQE.pdf"
 import SYN201PPME from "../assets/fichas-tecnicas/ferragens/SYN201PPME.pdf"
 import SYN304FPCP from "../assets/fichas-tecnicas/ferragens/SYN304FPCP.pdf"
+import SYN304NPP from "../assets/fichas-tecnicas/ferragens/SYN304NPP.pdf"
+import SYN304NDFP from "../assets/fichas-tecnicas/ferragens/SYN304NDFP.pdf"
+import SYN304LGP from "../assets/fichas-tecnicas/ferragens/SYN304LGP.pdf"
+import SYN304GRP from "../assets/fichas-tecnicas/ferragens/SYN304GRP.pdf"
+import SYN304PCP from "../assets/fichas-tecnicas/ferragens/SYN304PCP.pdf"
 
 const DOBRADICAS = [
   { linha: "INOX 304 PREMIUM", image: DOB304_1, pdf: premium304RCR43PO, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado" },
@@ -427,7 +432,13 @@ const DOBRADICAS = [
   { linha: "AÇO BASIC", image: DOBBASIC_1, title: "Com anéis, canto reto — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
   { linha: "AÇO BASIC", image: DOBBASIC_2, title: "Com anéis, raio 16 — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
   { linha: "AÇO BASIC", image: DOBBASIC_3, title: "Pino luxo, canto reto — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
-  { linha: "AÇO BASIC", image: DOBBASIC_4, title: "Pino luxo, raio 16 — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
+  
+  { linha: "AÇO BASIC", 
+    image: DOBBASIC_4, 
+    title: "Pino luxo, raio 16 — 3″ × 2½″", 
+    acabamento: "Cromado", 
+    material: "Aço cromado", },
+
   { linha: "AÇO BASIC", image: DOBBASIC_5, title: "Sobrepor, canto reto — 4″ × 3″", acabamento: "Cromado", material: "Aço cromado", disponibilidade: "Sob consulta" },
   { linha: "AÇO BASIC", image: DOBBASIC_6, title: "Pino simples, canto reto — 3″", acabamento: "Zincado", material: "Aço zincado" },
   { linha: "AÇO BASIC", image: DOBBASIC_6, title: "Pino simples, canto reto — 3″ × 2½″", acabamento: "Zincado", material: "Aço zincado" },
@@ -450,16 +461,46 @@ const FERRAGENS = [
     material: "Zamac",
     pdf: SYN201PPME,
   },
-  { image: F3, title: "Porta Cadeado",
+  {
+    image: F3,
+    title: "Porta Cadeado",
     acabamento: "Polido",
     material: "Inox 304",
     pdf: SYN304FPCP,
+  },
+  {
+    image: F4,
+    title: "Números (fixação com parafuso)",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304NPP,
+  },
+  {
+    image: F5,
+    title: "Números (fixação com dupla face)",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304NDFP,
+  },
+  {
+    image: F6,
+    title: "Levantador de Guilhotina",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304LGP
+  },
+  { image: F7, 
+    title: "Gancho de Rede",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304GRP,
    },
-  { image: F4, title: "Números (fixação com parafuso)" },
-  { image: F5, title: "Números (fixação com dupla face)" },
-  { image: F6, title: "Levantador de Guilhotina" },
-  { image: F7, title: "Gancho de Rede" },
-  { image: F8, title: "Fecho Porta Cadeado" },
+  { image: F8, 
+    title: "Fecho Porta Cadeado",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304PCP,
+   },
   { image: F9, title: "Fecho Pino Bola" },
   { image: F10, title: "Fecho para Janela de Correr" },
   { image: F11, title: "Fecho Fio Redondo" },
@@ -580,15 +621,15 @@ function SecaoProdutos({
               <div key={`${classe}-${indiceLinha}`} className={`cards-manuals-${indiceLinha + 1}`}>
                 {linha.map(produto => (produto.ficha || produto.pdf) ? (
                   <CartaoFichaDisponivel key={produto.title} produto={produto} onClick={() => {
-  if (produto.pdf) {
-    const link = document.createElement("a");
-    link.href = produto.pdf;
-    link.download = "";
-    link.click();
-  } else {
-    abrirFicha(produto.ficha);
-  }
-}} />
+                    if (produto.pdf) {
+                      const link = document.createElement("a");
+                      link.href = produto.pdf;
+                      link.download = "";
+                      link.click();
+                    } else {
+                      abrirFicha(produto.ficha);
+                    }
+                  }} />
                 ) : (
                   <CardsDashboard key={produto.title} image={produto.image} title={produto.title} desc="Ficha técnica em breve" />
                 ))}
@@ -721,7 +762,7 @@ function ModalFichaTecnica({
           boxSizing: "border-box",
         }}
       >
-        
+
         <div
           style={{
             display: "flex",
@@ -783,7 +824,7 @@ function ModalFichaTecnica({
           para visualizar ou baixar a ficha
           técnica em PDF.
         </p>
-        
+
         <label
           htmlFor="ficha-acabamento"
           style={{
@@ -823,7 +864,7 @@ function ModalFichaTecnica({
             )
           )}
         </select>
-        
+
         <label
           htmlFor="ficha-maquina"
           style={{
@@ -867,7 +908,7 @@ function ModalFichaTecnica({
             </option>
           ))}
         </select>
-        
+
         {pdfSelecionado ? (
           <div
             style={{
@@ -1016,7 +1057,7 @@ function FiltroFichasMobile({ abrirFicha }) {
       <label className="ficha-mobile-busca">
         <span className="ficha-mobile-sr">Pesquisar por nome</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-          <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+          <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" />
         </svg>
         <input
           type="search"
@@ -1173,7 +1214,7 @@ function FichaTec() {
   return (
     <div className="ficha-tec-page">
       <Header />
-      
+
       <section className="ficha-tec-hero">
         <div className="ficha-tec-hero-container">
           <div className="ficha-tec-profile">
@@ -1201,7 +1242,7 @@ function FichaTec() {
           </div>
         </div>
       </section>
-      
+
       <main>
         <div className="manuals-container">
           <FiltroFichasMobile abrirFicha={setModalSelecionado} />
@@ -1209,7 +1250,7 @@ function FichaTec() {
         </div>
       </main>
       <Footer />
-      
+
       {configuracaoAtiva && (
         <ModalFichaTecnica
           key={modalSelecionado}
@@ -1222,7 +1263,7 @@ function FichaTec() {
           onClose={fecharFicha}
         />
       )}
-      
+
       {profileOpen && (
         <Profile
           onClose={() =>
