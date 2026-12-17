@@ -407,6 +407,13 @@ import SYN304NDFP from "../assets/fichas-tecnicas/ferragens/SYN304NDFP.pdf"
 import SYN304LGP from "../assets/fichas-tecnicas/ferragens/SYN304LGP.pdf"
 import SYN304GRP from "../assets/fichas-tecnicas/ferragens/SYN304GRP.pdf"
 import SYN304PCP from "../assets/fichas-tecnicas/ferragens/SYN304PCP.pdf"
+import SYN304FPBP from "../assets/fichas-tecnicas/ferragens/SYN304FPBP.pdf"
+import SYN304FJCPP from "../assets/fichas-tecnicas/ferragens/SYN304FJCPP.pdf"
+import SYN304FFRP from "../assets/fichas-tecnicas/ferragens/SYN304FFRP.pdf"
+import SYN304FCTP from "../assets/fichas-tecnicas/ferragens/SYN304FCTP.pdf"
+import SYN304CRP from "../assets/fichas-tecnicas/ferragens/SYN304CRP.pdf"
+import SYN304FCCSF from "../assets/fichas-tecnicas/ferragens/SYN304FCCSF.pdf"
+import SYN304FCCSP from "../assets/fichas-tecnicas/ferragens/SYN304FCCSP.pdf"
 
 const DOBRADICAS = [
   { linha: "INOX 304 PREMIUM", image: DOB304_1, pdf: premium304RCR43PO, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado" },
@@ -432,12 +439,14 @@ const DOBRADICAS = [
   { linha: "AÇO BASIC", image: DOBBASIC_1, title: "Com anéis, canto reto — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
   { linha: "AÇO BASIC", image: DOBBASIC_2, title: "Com anéis, raio 16 — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
   { linha: "AÇO BASIC", image: DOBBASIC_3, title: "Pino luxo, canto reto — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
-  
-  { linha: "AÇO BASIC", 
-    image: DOBBASIC_4, 
-    title: "Pino luxo, raio 16 — 3″ × 2½″", 
-    acabamento: "Cromado", 
-    material: "Aço cromado", },
+
+  {
+    linha: "AÇO BASIC",
+    image: DOBBASIC_4,
+    title: "Pino luxo, raio 16 — 3″ × 2½″",
+    acabamento: "Cromado",
+    material: "Aço cromado",
+  },
 
   { linha: "AÇO BASIC", image: DOBBASIC_5, title: "Sobrepor, canto reto — 4″ × 3″", acabamento: "Cromado", material: "Aço cromado", disponibilidade: "Sob consulta" },
   { linha: "AÇO BASIC", image: DOBBASIC_6, title: "Pino simples, canto reto — 3″", acabamento: "Zincado", material: "Aço zincado" },
@@ -489,26 +498,72 @@ const FERRAGENS = [
     material: "Inox 304",
     pdf: SYN304LGP
   },
-  { image: F7, 
+  {
+    image: F7,
     title: "Gancho de Rede",
     acabamento: "Polido",
     material: "Inox 304",
     pdf: SYN304GRP,
-   },
-  { image: F8, 
+  },
+  {
+    image: F8,
     title: "Fecho Porta Cadeado",
     acabamento: "Polido",
     material: "Inox 304",
     pdf: SYN304PCP,
-   },
-  { image: F9, title: "Fecho Pino Bola" },
-  { image: F10, title: "Fecho para Janela de Correr" },
-  { image: F11, title: "Fecho Fio Redondo" },
+  },
+  {
+    image: F9,
+    title: "Fecho Pino Bola",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304FPBP,
+  },
+  {
+    image: F10,
+    title: "Fecho para Janela de Correr",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304FJCPP,
+  },
+  {
+    image: F11,
+    title: "Fecho Fio Redondo",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304FFRP,
+  },
+
   { image: F12, title: "Fecho Fio Chato" },
-  { image: F13, title: "Fecho Concha Trava" },
-  { image: F14, title: "Cremona" },
-  { image: F15, title: "Concha Stand com Furo" },
-  { image: F16, title: "Concha Stand" },
+
+  {
+    image: F13,
+    title: "Fecho Concha Trava",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304FCTP,
+  },
+  {
+    image: F14,
+    title: "Cremona",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304CRP,
+  },
+  {
+    image: F15,
+    title: "Concha Stand com Furo",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304FCCSF
+  },
+  {
+    image: F16,
+    title: "Concha Stand",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304FCCSP
+  },
   { image: F17, title: "Borboleta para Guilhotina" },
   {
     image: F18,
