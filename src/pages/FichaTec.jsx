@@ -444,6 +444,9 @@ const FERRAGENS = [
   {
     image: F2,
     title: "Prendedor para Porta Magnético (fixação no piso ou parede)",
+    acabamento: "Escovado",
+    material: "Zamac",
+    pdf: SYN201PPME,
   },
   { image: F3, title: "Porta Cadeado" },
   { image: F4, title: "Números (fixação com parafuso)" },
