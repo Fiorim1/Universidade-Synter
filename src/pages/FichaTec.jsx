@@ -401,6 +401,7 @@ import premium304PP150300ESPT from "../assets/fichas-tecnicas/dobradicas/premium
 
 import SYNZPPMQE from "../assets/fichas-tecnicas/ferragens/SYNZPPMQE.pdf"
 import SYN201PPME from "../assets/fichas-tecnicas/ferragens/SYN201PPME.pdf"
+import SYN304FPCP from "../assets/fichas-tecnicas/ferragens/SYN304FPCP.pdf"
 
 const DOBRADICAS = [
   { linha: "INOX 304 PREMIUM", image: DOB304_1, pdf: premium304RCR43PO, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado" },
@@ -449,7 +450,11 @@ const FERRAGENS = [
     material: "Zamac",
     pdf: SYN201PPME,
   },
-  { image: F3, title: "Porta Cadeado" },
+  { image: F3, title: "Porta Cadeado",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304FPCP,
+   },
   { image: F4, title: "Números (fixação com parafuso)" },
   { image: F5, title: "Números (fixação com dupla face)" },
   { image: F6, title: "Levantador de Guilhotina" },
