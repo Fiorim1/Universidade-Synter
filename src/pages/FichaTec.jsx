@@ -400,6 +400,7 @@ import premium304PSCR2PO from "../assets/fichas-tecnicas/dobradicas/premium/304P
 import premium304PP150300ESPT from "../assets/fichas-tecnicas/dobradicas/premium/304PP150300ESPT.pdf";
 
 import SYNZPPMQE from "../assets/fichas-tecnicas/ferragens/SYNZPPMQE.pdf"
+import SYN201PPME from "../assets/fichas-tecnicas/ferragens/SYN201PPME.pdf"
 
 const DOBRADICAS = [
   { linha: "INOX 304 PREMIUM", image: DOB304_1, pdf: premium304RCR43PO, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado" },
