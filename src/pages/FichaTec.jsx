@@ -399,6 +399,8 @@ import premium304PSCR05P from "../assets/fichas-tecnicas/dobradicas/premium/304P
 import premium304PSCR2PO from "../assets/fichas-tecnicas/dobradicas/premium/304PSCR2PO.pdf";
 import premium304PP150300ESPT from "../assets/fichas-tecnicas/dobradicas/premium/304PP150300ESPT.pdf";
 
+import SYNZPPMQE from "../assets/fichas-tecnicas/ferragens/SYNZPPMQE.pdf"
+
 const DOBRADICAS = [
   { linha: "INOX 304 PREMIUM", image: DOB304_1, pdf: premium304RCR43PO, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado" },
   { linha: "INOX 304 PREMIUM", image: DOB304_2, pdf: premium304RCR353POES, title: "Com rolamento, canto reto — 3½″ × 3″", acabamento: "Polido / Escovado" },
@@ -435,6 +437,9 @@ const FERRAGENS = [
   {
     image: F1,
     title: "Prendedor para Porta Magnético (fixação no piso)",
+    acabamento: "Escovado",
+    material: "Zamac",
+    pdf: SYNZPPMQE,
   },
   {
     image: F2,
@@ -565,7 +570,16 @@ function SecaoProdutos({
             {agruparEmLinhas(grupo.produtos).map((linha, indiceLinha) => (
               <div key={`${classe}-${indiceLinha}`} className={`cards-manuals-${indiceLinha + 1}`}>
                 {linha.map(produto => (produto.ficha || produto.pdf) ? (
-                  <CartaoFichaDisponivel key={produto.title} produto={produto} onClick={() => produto.pdf ? window.open(produto.pdf, "_blank", "noopener,noreferrer") : abrirFicha(produto.ficha)} />
+                  <CartaoFichaDisponivel key={produto.title} produto={produto} onClick={() => {
+  if (produto.pdf) {
+    const link = document.createElement("a");
+    link.href = produto.pdf;
+    link.download = "";
+    link.click();
+  } else {
+    abrirFicha(produto.ficha);
+  }
+}} />
                 ) : (
                   <CardsDashboard key={produto.title} image={produto.image} title={produto.title} desc="Ficha técnica em breve" />
                 ))}
