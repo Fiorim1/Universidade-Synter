@@ -414,6 +414,12 @@ import SYN304FCTP from "../assets/fichas-tecnicas/ferragens/SYN304FCTP.pdf"
 import SYN304CRP from "../assets/fichas-tecnicas/ferragens/SYN304CRP.pdf"
 import SYN304FCCSF from "../assets/fichas-tecnicas/ferragens/SYN304FCCSF.pdf"
 import SYN304FCCSP from "../assets/fichas-tecnicas/ferragens/SYN304FCCSP.pdf"
+import SYN304BGP from "../assets/fichas-tecnicas/ferragens/SYN304BGP.pdf"
+import SYNZAPDP from "../assets/fichas-tecnicas/ferragens/SYNZAPDP.pdf"
+import SYN304ALP from "../assets/fichas-tecnicas/ferragens/SYN304ALP.pdf"
+import SYN304VCP from "../assets/fichas-tecnicas/ferragens/SYN304VCP.pdf"
+import SYN304TGP from "../assets/fichas-tecnicas/ferragens/SYN304TGP.pdf"
+import SYN304PPVP from "../assets/fichas-tecnicas/ferragens/SYN304PPVP.pdf"
 
 const DOBRADICAS = [
   { linha: "INOX 304 PREMIUM", image: DOB304_1, pdf: premium304RCR43PO, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado" },
@@ -562,23 +568,56 @@ const FERRAGENS = [
     title: "Concha Stand",
     acabamento: "Polido",
     material: "Inox 304",
-    pdf: SYN304FCCSP
+    pdf: SYN304FCCSP,
   },
-  { image: F17, title: "Borboleta para Guilhotina" },
+  {
+    image: F17,
+    title: "Borboleta para Guilhotina",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304BGP,
+  },
   {
     image: F18,
     title: "Amortecedor de Porta (fixação no piso)",
+    acabamento: "Escovado",
+    material: "Zamak",
+    pdf: SYNZAPDP,
   },
-  { image: F19, title: "Alça" },
+  {
+    image: F19,
+    title: "Alça",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304ALP,
+  },
   { image: F20, title: "Quartzo" },
   { image: F21, title: "Opala" },
   { image: F22, title: "Jaspe (com furo)" },
   { image: F23, title: "Jaspe" },
   { image: F24, title: "Jade Max" },
   { image: F25, title: "Jade" },
-  { image: F26, title: "Vara de Cremona" },
-  { image: F27, title: "Tarjeta" },
-  { image: F28, title: "Prendedor para Veneziana" },
+  {
+    image: F26,
+    title: "Vara de Cremona",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304VCP,
+  },
+  {
+    image: F27,
+    title: "Tarjeta",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304TGP
+  },
+  {
+    image: F28,
+    title: "Prendedor para Veneziana",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304PPVP,
+  },
 ];
 // ==========================================
 // AGRUPAR PRODUTOS
