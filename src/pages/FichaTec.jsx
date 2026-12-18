@@ -379,7 +379,7 @@ const PRODUTOS_DIGITAIS = [
     pdf: MODPGMRS485PDF,
   },
   {
-    imagem: BOTSAIMETSOB,
+    image: BOTSAIMETSOB,
     title: "BOTOEIRA DE SAÍDA METÁLICA SOBREPOR",
     pdf: BOTSAIMETSOBPDF,
   }
