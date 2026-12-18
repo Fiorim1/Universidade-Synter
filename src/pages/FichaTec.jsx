@@ -299,6 +299,7 @@ import MODRECRFIPPDF from "../assets/fichas-tecnicas/digital/MODRECRFIP.pdf";
 import TAGCHRFIDPDF from "../assets/fichas-tecnicas/digital/TAGCHRFID.pdf";
 import MODPORTARS485PDF from "../assets/fichas-tecnicas/digital/MODPORTARS485.pdf";
 import FECELETMAG180KGPDF from "../assets/fichas-tecnicas/digital/FECELETMAG180KG.pdf";
+import MODPGMRS485PDF from "../assets/fichas-tecnicas/digital/MODPGMRS485.pdf";
 // ==========================================
 // PRODUTOS DIGITAIS
 // ==========================================
@@ -371,6 +372,10 @@ const PRODUTOS_DIGITAIS = [
     title: "FECHADURA ELETROMAGNÉTICA 180KG",
     pdf: FECELETMAG180KGPDF,
   },
+  {
+    title: "MÓDULO PGM RS-485",
+    pdf: MODPGMRS485PDF,
+  }
 ];
 // ==========================================
 // PRODUTOS MECÂNICOS
