@@ -435,9 +435,9 @@ import BASPSR163025ZN from "../assets/fichas-tecnicas/dobradicas/acobasic/BASPSR
 import BASP2R163025ZN from "../assets/fichas-tecnicas/dobradicas/acobasic/BASP2R163025ZN.pdf";
 import BASACR3025CR from "../assets/fichas-tecnicas/dobradicas/acobasic/BASACR3025CR.pdf";
 import BASAR163025CR from "../assets/fichas-tecnicas/dobradicas/acobasic/BASAR163025CR.pdf";
+import BASSCR4030CR from "../assets/fichas-tecnicas/dobradicas/acobasic/BASSCR4030CR.pdf"
 
 const DOBRADICAS = [
-  
   { linha: "INOX 304 PREMIUM", image: DOB304_1, pdf: premium304RCR43PO, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado" },
   { linha: "INOX 304 PREMIUM", image: DOB304_2, pdf: premium304RCR353POES, title: "Com rolamento, canto reto — 3½″ × 3″", acabamento: "Polido / Escovado" },
   { linha: "INOX 304 PREMIUM", image: DOB304_2, pdf: premium304RCR325POES, title: "Com rolamento, canto reto — 3″ × 2½″", acabamento: "Polido / Escovado" },
@@ -453,7 +453,6 @@ const DOBRADICAS = [
   { linha: "INOX 304 PREMIUM", image: DOB304_6, pdf: premium304PSCR2PO, title: "Pino simples, canto reto — 2″", acabamento: "Polido / Escovado / Preto" },
   { linha: "INOX 304 PREMIUM", image: DOB304_7, pdf: premium304PP150300ESPT, title: "Pino pivotante — 150 kg", acabamento: "Escovado / Preto" },
   { linha: "INOX 304 PREMIUM", image: DOB304_7, pdf: premium304PP150300ESPT, title: "Pino pivotante — 300 kg", acabamento: "Escovado / Preto" },
-
   { linha: "MÁXIMA INOX", image: DOB201_1, title: "Com rolamento, canto reto — 3″ × 2½″", acabamento: "Polido / Escovado", material: "Inox 201" },
   { linha: "MÁXIMA INOX", image: DOB201_1, title: "Com rolamento, canto reto — 3½″ × 3″", acabamento: "Polido / Escovado", material: "Inox 201" },
   { linha: "MÁXIMA INOX", image: DOB201_2, title: "Com rolamento, raio 16 — 3″ × 2½″", acabamento: "Polido / Escovado", material: "Inox 201" },
