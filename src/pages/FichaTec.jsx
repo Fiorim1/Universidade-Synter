@@ -31,6 +31,7 @@ import DALASS3PRO from "../assets/dallass3pro.png";
 import DOMOUSS1 from "../assets/domuss1.png";
 import BOTSAIMETEMB42 from "../assets/BOTSAIMETEMB42.png";
 import TERACCTOUCH from "../assets/TERACCTOUCH.png";
+import LEITPROXRFID from "../assets/LEITPROXRFID.png";
 // ==========================================
 // IMAGENS — PRODUTOS MECÂNICOS
 // ==========================================
@@ -290,6 +291,7 @@ const FICHAS_CECI = {
 
 import BOTSAIMETEMB42PDF from "../assets/fichas-tecnicas/digital/BOTSAIMETEMB42PDF.pdf"
 import TERACCTOUCHPDF from "../assets/fichas-tecnicas/digital/TERACCTOUCH.pdf"
+import LEITPROXRFIDPDF from "../assets/fichas-tecnicas/digital/LEITPROXRFID.pdf"
 // ==========================================
 // PRODUTOS DIGITAIS
 // ==========================================
@@ -337,6 +339,11 @@ const PRODUTOS_DIGITAIS = [
     image: TERACCTOUCH,
     title: "TERMINAL DE ACESSO TOUCH",
     pdf: TERACCTOUCHPDF,
+  },
+  {
+    image: LEITPROXRFID,
+    title: "LEITOR DE PROXIMIDADE RFID ",
+    pdf: LEITPROXRFIDPDF,
   }
 ];
 // ==========================================
