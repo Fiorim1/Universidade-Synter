@@ -344,7 +344,11 @@ const PRODUTOS_DIGITAIS = [
     image: LEITPROXRFID,
     title: "LEITOR DE PROXIMIDADE RFID ",
     pdf: LEITPROXRFIDPDF,
-  }
+  },
+  {
+    title: "MÓDULO RECEPTOR RF IP",
+    pdf: MODRECRFIP
+  },
 ];
 // ==========================================
 // PRODUTOS MECÂNICOS
