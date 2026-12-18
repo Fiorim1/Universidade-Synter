@@ -292,6 +292,7 @@ const FICHAS_CECI = {
 import BOTSAIMETEMB42PDF from "../assets/fichas-tecnicas/digital/BOTSAIMETEMB42PDF.pdf"
 import TERACCTOUCHPDF from "../assets/fichas-tecnicas/digital/TERACCTOUCH.pdf"
 import LEITPROXRFIDPDF from "../assets/fichas-tecnicas/digital/LEITPROXRFID.pdf"
+import MODRECRFIPPDF from "../assets/fichas-tecnicas/digital/MODRECRFIP.pdf";
 // ==========================================
 // PRODUTOS DIGITAIS
 // ==========================================
@@ -347,7 +348,7 @@ const PRODUTOS_DIGITAIS = [
   },
   {
     title: "MÓDULO RECEPTOR RF IP",
-    pdf: MODRECRFIP
+    pdf: MODRECRFIPPDF,
   },
 ];
 // ==========================================
