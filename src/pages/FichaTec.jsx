@@ -85,6 +85,9 @@ import F25 from "../assets/f25.png";
 import F26 from "../assets/f26.png";
 import F27 from "../assets/f27.png";
 import F28 from "../assets/f28.png";
+import F29 from "../assets/f29.png";
+import F30 from "../assets/f30.png";
+import F31 from "../assets/f31.png";
 
 // IMAGENS — DOBRADIÇAS
 import DOB304_1 from "../assets/image(20261209-191835).png";
@@ -420,6 +423,8 @@ import SYN304ALP from "../assets/fichas-tecnicas/ferragens/SYN304ALP.pdf"
 import SYN304VCP from "../assets/fichas-tecnicas/ferragens/SYN304VCP.pdf"
 import SYN304TGP from "../assets/fichas-tecnicas/ferragens/SYN304TGP.pdf"
 import SYN304PPVP from "../assets/fichas-tecnicas/ferragens/SYN304PPVP.pdf"
+import SYN304DLP from "../assets/fichas-tecnicas/ferragens/SYN304DLP.pdf"
+import SYN304DBGP from "../assets/fichas-tecnicas/ferragens/SYN304DBGP.pdf"
 
 const DOBRADICAS = [
   { linha: "INOX 304 PREMIUM", image: DOB304_1, pdf: premium304RCR43PO, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado" },
@@ -617,6 +622,27 @@ const FERRAGENS = [
     acabamento: "Polido",
     material: "Inox 304",
     pdf: SYN304PPVP,
+  },
+  {
+    image: F29,
+    title: "Dobradiça Leme",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304DLP
+  },
+  {
+    image: F30,
+    title: "Basculante Gonzo",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304DBGP,
+  },
+  {
+    image: F31,
+    title: "Basculante Gonzo com Furo",
+    acabamento: "Polido",
+    material: "Inox 304",
+    pdf: SYN304DBGFP,
   },
 ];
 // ==========================================
