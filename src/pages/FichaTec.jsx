@@ -30,6 +30,7 @@ import DALASS2PRO from "../assets/dallas2pro.png";
 import DALASS3PRO from "../assets/dallass3pro.png";
 import DOMOUSS1 from "../assets/domuss1.png";
 import BOTSAIMETEMB42 from "../assets/BOTSAIMETEMB42.png";
+import TERACCTOUCH from "../assets/TERACCTOUCH.png";
 // ==========================================
 // IMAGENS — PRODUTOS MECÂNICOS
 // ==========================================
@@ -288,6 +289,7 @@ const FICHAS_CECI = {
 };
 
 import BOTSAIMETEMB42PDF from "../assets/fichas-tecnicas/digital/BOTSAIMETEMB42PDF.pdf"
+import TERACCTOUCHPDF from "../assets/fichas-tecnicas/digital/TERACCTOUCH.pdf"
 // ==========================================
 // PRODUTOS DIGITAIS
 // ==========================================
@@ -330,6 +332,11 @@ const PRODUTOS_DIGITAIS = [
     image: BOTSAIMETEMB42,
     title: "Botoeira de Saída Metálica Embutir 4x2",
     pdf: BOTSAIMETEMB42PDF,
+  },
+  {
+    image: TERACCTOUCH,
+    title: "TERMINAL DE ACESSO TOUCH",
+    pdf: TERACCTOUCHPDF,
   }
 ];
 // ==========================================
