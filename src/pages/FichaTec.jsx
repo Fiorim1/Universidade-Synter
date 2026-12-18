@@ -296,6 +296,7 @@ import TERACCTOUCHPDF from "../assets/fichas-tecnicas/digital/TERACCTOUCH.pdf"
 import LEITPROXRFIDPDF from "../assets/fichas-tecnicas/digital/LEITPROXRFID.pdf"
 import MODRECRFIPPDF from "../assets/fichas-tecnicas/digital/MODRECRFIP.pdf";
 import TAGCHRFIDPDF from "../assets/fichas-tecnicas/digital/TAGCHRFID.pdf";
+import MODPORTARS485PDF from "../assets/fichas-tecnicas/digital/MODPORTARS485.pdf";
 // ==========================================
 // PRODUTOS DIGITAIS
 // ==========================================
@@ -358,6 +359,10 @@ const PRODUTOS_DIGITAIS = [
     image:TAGCHRFID,
     title: "TAG CHAVEIRO RFID ",
     pdf: TAGCHRFIDPDF,
+  },
+  {
+    title: "MÓDULO PORTA RS-485",
+    pdf: MODPORTARS485PDF,
   }
 ];
 // ==========================================
