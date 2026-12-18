@@ -32,6 +32,7 @@ import DOMOUSS1 from "../assets/domuss1.png";
 import BOTSAIMETEMB42 from "../assets/BOTSAIMETEMB42.png";
 import TERACCTOUCH from "../assets/TERACCTOUCH.png";
 import LEITPROXRFID from "../assets/LEITPROXRFID.png";
+import MODRECRFIP from "../assets/MODRECRFIP.png";
 // ==========================================
 // IMAGENS — PRODUTOS MECÂNICOS
 // ==========================================
@@ -347,6 +348,7 @@ const PRODUTOS_DIGITAIS = [
     pdf: LEITPROXRFIDPDF,
   },
   {
+    image: MODRECRFIP,
     title: "MÓDULO RECEPTOR RF IP",
     pdf: MODRECRFIPPDF,
   },
