@@ -425,6 +425,7 @@ import SYN304TGP from "../assets/fichas-tecnicas/ferragens/SYN304TGP.pdf"
 import SYN304PPVP from "../assets/fichas-tecnicas/ferragens/SYN304PPVP.pdf"
 import SYN304DLP from "../assets/fichas-tecnicas/ferragens/SYN304DLP.pdf"
 import SYN304DBGP from "../assets/fichas-tecnicas/ferragens/SYN304DBGP.pdf"
+import SYN304DBGFP from "../assets/fichas-tecnicas/ferragens/SYN304DBGFP.pdf"
 
 const DOBRADICAS = [
   { linha: "INOX 304 PREMIUM", image: DOB304_1, pdf: premium304RCR43PO, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado" },
