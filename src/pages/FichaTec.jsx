@@ -34,6 +34,7 @@ import TERACCTOUCH from "../assets/TERACCTOUCH.png";
 import LEITPROXRFID from "../assets/LEITPROXRFID.png";
 import MODRECRFIP from "../assets/MODRECRFIP.png";
 import TAGCHRFID from "../assets/TAGCHRFID.png";
+import FECELETMAG180KG from "../assets/FECELETMAG180KG.png";
 // ==========================================
 // IMAGENS — PRODUTOS MECÂNICOS
 // ==========================================
@@ -297,6 +298,7 @@ import LEITPROXRFIDPDF from "../assets/fichas-tecnicas/digital/LEITPROXRFID.pdf"
 import MODRECRFIPPDF from "../assets/fichas-tecnicas/digital/MODRECRFIP.pdf";
 import TAGCHRFIDPDF from "../assets/fichas-tecnicas/digital/TAGCHRFID.pdf";
 import MODPORTARS485PDF from "../assets/fichas-tecnicas/digital/MODPORTARS485.pdf";
+import FECELETMAG180KGPDF from "../assets/fichas-tecnicas/digital/FECELETMAG180KG.pdf";
 // ==========================================
 // PRODUTOS DIGITAIS
 // ==========================================
@@ -363,7 +365,12 @@ const PRODUTOS_DIGITAIS = [
   {
     title: "MÓDULO PORTA RS-485",
     pdf: MODPORTARS485PDF,
-  }
+  },
+  {
+    image: FECELETMAG180KG,
+    title: "FECHADURA ELETROMAGNÉTICA 180KG",
+    pdf: FECELETMAG180KGPDF,
+  },
 ];
 // ==========================================
 // PRODUTOS MECÂNICOS
