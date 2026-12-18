@@ -35,6 +35,7 @@ import LEITPROXRFID from "../assets/LEITPROXRFID.png";
 import MODRECRFIP from "../assets/MODRECRFIP.png";
 import TAGCHRFID from "../assets/TAGCHRFID.png";
 import FECELETMAG180KG from "../assets/FECELETMAG180KG.png";
+import BOTSAIMETSOB from "../assets/BOTSAIMETSOB.png";
 // ==========================================
 // IMAGENS — PRODUTOS MECÂNICOS
 // ==========================================
@@ -300,6 +301,7 @@ import TAGCHRFIDPDF from "../assets/fichas-tecnicas/digital/TAGCHRFID.pdf";
 import MODPORTARS485PDF from "../assets/fichas-tecnicas/digital/MODPORTARS485.pdf";
 import FECELETMAG180KGPDF from "../assets/fichas-tecnicas/digital/FECELETMAG180KG.pdf";
 import MODPGMRS485PDF from "../assets/fichas-tecnicas/digital/MODPGMRS485.pdf";
+import BOTSAIMETSOBPDF from "../assets/fichas-tecnicas/digital/BOTSAIMETSOB.pdf";
 // ==========================================
 // PRODUTOS DIGITAIS
 // ==========================================
@@ -375,6 +377,11 @@ const PRODUTOS_DIGITAIS = [
   {
     title: "MÓDULO PGM RS-485",
     pdf: MODPGMRS485PDF,
+  },
+  {
+    imagem: BOTSAIMETSOB,
+    title: "BOTOEIRA DE SAÍDA METÁLICA SOBREPOR",
+    pdf: BOTSAIMETSOBPDF,
   }
 ];
 // ==========================================
