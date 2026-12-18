@@ -29,6 +29,7 @@ import SYRIUSS2MAX from "../assets/syriuss2max.png";
 import DALASS2PRO from "../assets/dallas2pro.png";
 import DALASS3PRO from "../assets/dallass3pro.png";
 import DOMOUSS1 from "../assets/domuss1.png";
+import BOTSAIMETEMB42 from "../assets/BOTSAIMETEMB42.png";
 // ==========================================
 // IMAGENS — PRODUTOS MECÂNICOS
 // ==========================================
@@ -285,6 +286,8 @@ const FICHAS_CECI = {
     "55": ceciRoseta1055,
   },
 };
+
+import BOTSAIMETEMB42PDF from "../assets/fichas-tecnicas/digital/BOTSAIMETEMB42PDF.pdf"
 // ==========================================
 // PRODUTOS DIGITAIS
 // ==========================================
@@ -323,6 +326,11 @@ const PRODUTOS_DIGITAIS = [
     image: S2FACEID,
     title: "Controladora de Acesso S2 Face Id",
   },
+  {
+    image: BOTSAIMETEMB42,
+    title: "Botoeira de Saída Metálica Embutir 4x2",
+    pdf: BOTSAIMETEMB42PDF,
+  }
 ];
 // ==========================================
 // PRODUTOS MECÂNICOS
