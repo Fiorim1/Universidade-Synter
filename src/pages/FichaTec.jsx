@@ -427,7 +427,17 @@ import SYN304DLP from "../assets/fichas-tecnicas/ferragens/SYN304DLP.pdf"
 import SYN304DBGP from "../assets/fichas-tecnicas/ferragens/SYN304DBGP.pdf"
 import SYN304DBGFP from "../assets/fichas-tecnicas/ferragens/SYN304DBGFP.pdf"
 
+import BASPLR163025CR from "../assets/fichas-tecnicas/dobradicas/acobasic/BASPLR163025CR.pdf";
+import BASPSCR3ZN from "../assets/fichas-tecnicas/dobradicas/acobasic/BASPSCR3ZN.pdf";
+import BASPSCR3025ZN from "../assets/fichas-tecnicas/dobradicas/acobasic/BASPSCR3025ZN.pdf";
+import BASPLCR3025CR from "../assets/fichas-tecnicas/dobradicas/acobasic/BASPLCR3025CR.pdf";
+import BASPSR163025ZN from "../assets/fichas-tecnicas/dobradicas/acobasic/BASPSR163025ZN.pdf";
+import BASP2R163025ZN from "../assets/fichas-tecnicas/dobradicas/acobasic/BASP2R163025ZN.pdf";
+import BASACR3025CR from "../assets/fichas-tecnicas/dobradicas/acobasic/BASACR3025CR.pdf";
+import BASAR163025CR from "../assets/fichas-tecnicas/dobradicas/acobasic/BASAR163025CR.pdf";
+
 const DOBRADICAS = [
+  
   { linha: "INOX 304 PREMIUM", image: DOB304_1, pdf: premium304RCR43PO, title: "Com rolamento, canto reto — 4″ × 3″", acabamento: "Polido / Escovado" },
   { linha: "INOX 304 PREMIUM", image: DOB304_2, pdf: premium304RCR353POES, title: "Com rolamento, canto reto — 3½″ × 3″", acabamento: "Polido / Escovado" },
   { linha: "INOX 304 PREMIUM", image: DOB304_2, pdf: premium304RCR325POES, title: "Com rolamento, canto reto — 3″ × 2½″", acabamento: "Polido / Escovado" },
@@ -443,14 +453,33 @@ const DOBRADICAS = [
   { linha: "INOX 304 PREMIUM", image: DOB304_6, pdf: premium304PSCR2PO, title: "Pino simples, canto reto — 2″", acabamento: "Polido / Escovado / Preto" },
   { linha: "INOX 304 PREMIUM", image: DOB304_7, pdf: premium304PP150300ESPT, title: "Pino pivotante — 150 kg", acabamento: "Escovado / Preto" },
   { linha: "INOX 304 PREMIUM", image: DOB304_7, pdf: premium304PP150300ESPT, title: "Pino pivotante — 300 kg", acabamento: "Escovado / Preto" },
+
   { linha: "MÁXIMA INOX", image: DOB201_1, title: "Com rolamento, canto reto — 3″ × 2½″", acabamento: "Polido / Escovado", material: "Inox 201" },
   { linha: "MÁXIMA INOX", image: DOB201_1, title: "Com rolamento, canto reto — 3½″ × 3″", acabamento: "Polido / Escovado", material: "Inox 201" },
   { linha: "MÁXIMA INOX", image: DOB201_2, title: "Com rolamento, raio 16 — 3″ × 2½″", acabamento: "Polido / Escovado", material: "Inox 201" },
   { linha: "MÁXIMA INOX", image: DOB201_2, title: "Com rolamento, raio 16 — 3½″ × 3″", acabamento: "Polido / Escovado", material: "Inox 201" },
   { linha: "MÁXIMA INOX", image: DOB201_3, title: "Sobrepor, canto reto — 4″ × 3″", acabamento: "Polido / Escovado", material: "Inox 201" },
-  { linha: "AÇO BASIC", image: DOBBASIC_1, title: "Com anéis, canto reto — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
-  { linha: "AÇO BASIC", image: DOBBASIC_2, title: "Com anéis, raio 16 — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
-  { linha: "AÇO BASIC", image: DOBBASIC_3, title: "Pino luxo, canto reto — 3″ × 2½″", acabamento: "Cromado", material: "Aço cromado" },
+  {
+    linha: "AÇO BASIC",
+    image: DOBBASIC_1,
+    title: "Com anéis, canto reto — 3″ × 2½″",
+    acabamento: "Cromado",
+    material: "Aço cromado",
+    pdf: BASACR3025CR,
+  },
+  { linha: "AÇO BASIC", 
+    image: DOBBASIC_2, title: "Com anéis, raio 16 — 3″ × 2½″", 
+    acabamento: "Cromado", 
+    material: "Aço cromado",
+  pdf: BASAR163025CR },
+  {
+    linha: "AÇO BASIC",
+    image: DOBBASIC_3,
+    title: "Pino luxo, canto reto — 3″ × 2½″",
+    acabamento: "Cromado",
+    material: "Aço cromado",
+    pdf: BASPLCR3025CR,
+  },
 
   {
     linha: "AÇO BASIC",
@@ -458,13 +487,50 @@ const DOBRADICAS = [
     title: "Pino luxo, raio 16 — 3″ × 2½″",
     acabamento: "Cromado",
     material: "Aço cromado",
+    pdf: BASPLR163025CR,
   },
 
-  { linha: "AÇO BASIC", image: DOBBASIC_5, title: "Sobrepor, canto reto — 4″ × 3″", acabamento: "Cromado", material: "Aço cromado", disponibilidade: "Sob consulta" },
-  { linha: "AÇO BASIC", image: DOBBASIC_6, title: "Pino simples, canto reto — 3″", acabamento: "Zincado", material: "Aço zincado" },
-  { linha: "AÇO BASIC", image: DOBBASIC_6, title: "Pino simples, canto reto — 3″ × 2½″", acabamento: "Zincado", material: "Aço zincado" },
-  { linha: "AÇO BASIC", image: DOBBASIC_7, title: "Pino simples, raio 16 — 3″ × 2½″", acabamento: "Zincado", material: "Aço zincado" },
-  { linha: "AÇO BASIC", image: DOBBASIC_8, title: "Linha pesada – 2 mm, raio 16 — 3″ × 2½″", acabamento: "Zincado", material: "Aço zincado" },
+  {
+    linha: "AÇO BASIC",
+    image: DOBBASIC_5,
+    title: "Sobrepor, canto reto — 4″ × 3″",
+    acabamento: "Cromado",
+    material: "Aço cromado",
+    disponibilidade: "Sob consulta",
+    pdf: BASSCR4030CR,
+  },
+  {
+    linha: "AÇO BASIC",
+    image: DOBBASIC_6,
+    title: "Pino simples, canto reto — 3″",
+    acabamento: "Zincado",
+    material: "Aço zincado",
+    pdf: BASPSCR3ZN,
+  },
+  {
+    linha: "AÇO BASIC",
+    image: DOBBASIC_6,
+    title: "Pino simples, canto reto — 3″ × 2½″",
+    acabamento: "Zincado",
+    material: "Aço zincado",
+    pdf: BASPSCR3025ZN,
+  },
+  {
+    linha: "AÇO BASIC",
+    image: DOBBASIC_7,
+    title: "Pino simples, raio 16 — 3″ × 2½″",
+    acabamento: "Zincado",
+    material: "Aço zincado",
+    pdf: BASPSR163025ZN,
+  },
+  {
+    linha: "AÇO BASIC",
+    image: DOBBASIC_8,
+    title: "Linha pesada – 2 mm, raio 16 — 3″ × 2½″",
+    acabamento: "Zincado",
+    material: "Aço zincado",
+    pdf: BASP2R163025ZN,
+  },
 ];
 
 const FERRAGENS = [
