@@ -87,7 +87,7 @@ import F27 from "../assets/f27.png";
 import F28 from "../assets/f28.png";
 import F29 from "../assets/f29.png";
 import F30 from "../assets/f30.png";
-import F31 from "../assets/f31.png"; // :)
+import F31 from "../assets/f31.png"; // :
 
 // IMAGENS — DOBRADIÇAS
 import DOB304_1 from "../assets/image(20261209-191835).png";
