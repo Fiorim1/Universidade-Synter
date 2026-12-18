@@ -33,6 +33,7 @@ import BOTSAIMETEMB42 from "../assets/BOTSAIMETEMB42.png";
 import TERACCTOUCH from "../assets/TERACCTOUCH.png";
 import LEITPROXRFID from "../assets/LEITPROXRFID.png";
 import MODRECRFIP from "../assets/MODRECRFIP.png";
+import TAGCHRFID from "../assets/TAGCHRFID.png";
 // ==========================================
 // IMAGENS — PRODUTOS MECÂNICOS
 // ==========================================
@@ -294,6 +295,7 @@ import BOTSAIMETEMB42PDF from "../assets/fichas-tecnicas/digital/BOTSAIMETEMB42P
 import TERACCTOUCHPDF from "../assets/fichas-tecnicas/digital/TERACCTOUCH.pdf"
 import LEITPROXRFIDPDF from "../assets/fichas-tecnicas/digital/LEITPROXRFID.pdf"
 import MODRECRFIPPDF from "../assets/fichas-tecnicas/digital/MODRECRFIP.pdf";
+import TAGCHRFIDPDF from "../assets/fichas-tecnicas/digital/TAGCHRFID.pdf";
 // ==========================================
 // PRODUTOS DIGITAIS
 // ==========================================
@@ -352,6 +354,11 @@ const PRODUTOS_DIGITAIS = [
     title: "MÓDULO RECEPTOR RF IP",
     pdf: MODRECRFIPPDF,
   },
+  {
+    image:TAGCHRFID,
+    title: "TAG CHAVEIRO RFID ",
+    pdf: TAGCHRFIDPDF,
+  }
 ];
 // ==========================================
 // PRODUTOS MECÂNICOS
